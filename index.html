@@ -606,11 +606,11 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  cloudStatus:"目前狀態",codeFilled:"已填同步碼（不顯示內容）",codeMissing:"尚未填同步碼，請在下面補填",saveCodeSync:"儲存同步碼並立即同步",sqlRef:"SQL（雲端安全強化，雇主執行一次）",goFillCode:"去補填",
  codeJoinNote:"上面這格填「目前正在用的同步碼」：第一次設定、或雇主換好新碼後，其他人跟著填同一組新碼。⚠️ 不要直接在這格填一組全新的碼想換密碼——雲端資料是用舊碼加密的，會打不開。換密碼請用下面「更換同步碼」。",
  changeCodeTitle:"🔐 更換同步碼（換密碼）",
- changeCodeNote:"只有管理員 Linda 可以設定與修改共同同步碼，其他雇主和幫手都不可以。步驟：① 填舊同步碼和新同步碼，按下面按鈕，雲端資料會自動用新碼重新加密，資料不會遺失。② 換好後，請 Bella 和另一位雇主在上面那格填同一組新碼，按「儲存同步碼並立即同步」。③ 大家都顯示「已同步」就完成了。更換時請其他人先不要操作。新碼建議字母加數字、10 位以上，不要用生日或電話。已批准的裝置填新碼後不用重新審核；新裝置仍要管理員批准。",
+ changeCodeNote:"只有管理員 Linda 可以設定與修改共同同步碼，其他雇主和幫手都不可以。步驟：① 填舊同步碼和新同步碼，按下面按鈕，雲端資料會自動用新碼重新加密，資料不會遺失。② 換好後，請 Bella 和另一位雇主在上面那格填同一組新碼，按「儲存同步碼並立即同步」。③ 大家都顯示「已同步」就完成了。更換時請其他人先不要操作。新碼字母加數字、10 位以上（11、123 這種短連續可以），不要只用名字加年份、生日、電話或 123456 這種長連續。已批准的裝置填新碼後不用重新審核；新裝置仍要管理員批准。",
  oldCode:"舊同步碼（目前正在用的）",newCode:"新同步碼（字母加數字，建議 10 位以上）",newCodeAgain:"再填一次新同步碼",
  changeCodeBtn:"🔐 更換同步碼並重新加密雲端資料",
  errChangeFill:"請填舊同步碼、新同步碼，並再填一次新同步碼",errCodeSame:"新同步碼不能和舊同步碼相同",
- errCodeMismatch:"兩次填的新同步碼不一樣，請重新確認",errCodeShort:"新同步碼不夠強：請用字母加數字、至少 10 位，不要用生日、電話或連續數字。",
+ errCodeMismatch:"兩次填的新同步碼不一樣，請重新確認",errCodeShort:"新同步碼還差一點：字母加數字、至少 10 位。",
  errOldCodeWrong:"舊同步碼不對，雲端資料沒有被改動。請確認舊碼後再試；如果剛才在上面填過新碼顯示不對，先在上面填回舊碼解鎖。",
  changeCodeOk:"✅ 同步碼已更換，雲端資料已用新碼重新加密。請通知 Bella 和另一位雇主在上面那格填同一組新碼同步。",
  changeCodeFail:"更換沒有完成，雲端資料和舊同步碼都沒有被改動。請檢查網路後再試一次。",
@@ -641,7 +641,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  waitNewCodeNote:"只有管理員能換共同同步碼。換碼後在這裡填同一組新碼即可，這台裝置的申請／批准狀態不會被取消，不用重新申請。",
  authApprovalNote:"🔐 新使用者（第四個人）或新裝置，填對同步碼後還要等管理員 Linda 批准才能進入；已批准的裝置不用重複審核。只有管理員尚未認領前，既有雇主帳號的新裝置不用批准，可直接進入認領。管理員不能註冊取得，只能由 Linda 首次認領或現任管理員移交。",
  errPendingUser:"這個用戶名已有申請在審核中，請等管理員批准後再登入",
- errUserBad:"用戶名請用 2–30 個英文字母、數字或 _ . -",errPassShort:"新帳號密碼至少 8 位、字母加數字，不要用生日或電話",
+ errUserBad:"用戶名請用 2–30 個英文字母、數字或 _ . -",errPassShort:"新帳號密碼還差一點：至少 8 位、字母加數字",
  errLocked:"登入失敗太多次，這台裝置先鎖定 {n} 分鐘，請稍後再試。若不是你本人操作，請通知雇主。",
  weakCodeBanner:"目前同步碼太簡單，容易被猜到。請到「紀錄」頁下方用「更換同步碼」換成字母加數字 10 位以上；已批准裝置填新碼後不用重新審核。",
  loginFailBanner:"異常提醒：最近 24 小時有 {n} 次登入失敗，請到「紀錄」頁看操作紀錄，確認是不是陌生人在試。",
@@ -660,10 +660,10 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  genCodeBtn:"🎲 產生強同步碼",genCodeToast:"已產生強同步碼並填好。請抄下來，只告訴 Bella 和另一位雇主，不要傳到公開群組。只有管理員能換碼。",
  stepUpTitle:"🔐 請再輸入你的密碼確認",stepUpBody:"這是敏感操作（批准新使用者／新裝置、移交管理員、匯出備份、停用帳號），就算手機已登入也要再確認一次密碼，防止別人拿你的手機操作。",
  stepUpBtn:"確認密碼",stepUpBad:"密碼不對，已取消操作。",
- changePassTitle:"🔑 更換我的密碼",changePassNote:"新密碼至少 8 位、字母加數字，不要跟同步碼、GitHub 或 Supabase 密碼相同。更換後，你其他裝置的登入會被撤銷，要重新申請管理員批准（這台裝置不用）。",
+ changePassTitle:"🔑 更換我的密碼",changePassNote:"新密碼至少 8 位、字母加數字（11、123 這種短連續可以）；不要只用名字加年份、生日、電話或 123456 這種長連續，也不要跟同步碼、GitHub 或 Supabase 密碼相同。更換後，你其他裝置的登入會被撤銷，要重新申請管理員批准（這台裝置不用）。",
  oldPass:"舊密碼",newPass:"新密碼（至少 8 位，字母加數字）",newPassAgain:"再填一次新密碼",changePassBtn:"更換密碼",
  errPassFill:"請填舊密碼、新密碼，並再填一次新密碼",errPassSame:"新密碼不能和舊密碼相同",errPassMismatch:"兩次填的新密碼不一樣",
- errPassWeak:"新密碼不夠強：至少 8 位、字母加數字，不要用生日、電話或連續數字。",errOldPassWrong:"舊密碼不對，沒有更換。",
+ errPassWeak:"新密碼還差一點：至少 8 位、字母加數字。",errPassSameCode:"新密碼不能跟同步碼相同，請換一組不同的。",errSecretPassPrefix:"新密碼",errSecretCodePrefix:"新同步碼",errSecretShort:"還差一點：至少 {n} 位（目前 {m} 位），字母加數字。",errSecretNoLetter:"還差一點：要包含英文字母（字母加數字）。",errSecretNoDigit:"還差一點：要包含數字（字母加數字）。",errSecretSeq:"還差一點：不要用 6 位以上連續字母或數字（如 123456、abcdef）；短的連續如 11、123 可以。",errSecretRepeat:"還差一點：不要把同一個字元重複 6 次以上（如 111111）。",errSecretCommon:"還差一點：不要只用名字或常見字加數字（如 linda、mama、password 加年份）；多加幾個字母或一個詞就可以。",errSecretDate:"還差一點：不要用生日或電話號碼當主要內容；多加幾個字母或一個詞就可以。",errOldPassWrong:"舊密碼不對，沒有更換。",
  changePassOk:"✅ 密碼已更換。你其他裝置需要重新申請批准。",changePassConfirm:"確定更換密碼嗎？更換後你其他裝置會被撤銷登入。",
  usersSec:"👥 帳號管理（只有管理員看得到）",usersNote:"幫手離職、手機遺失或帳號外流時，管理員停用帳號並撤銷她的全部裝置，再用下方「更換同步碼」換新碼，三件事一起做才完整。管理員帳號不能停用；管理員只能移交給雇主帳號。",
  userDisable:"🚫 停用帳號",userEnable:"✅ 重新啟用",userDisabledTag:"🚫 已停用",userActiveTag:"✅ 使用中",youTag:"（你）",
@@ -837,11 +837,11 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  cloudStatus:"Status saat ini",codeFilled:"Kode sudah diisi (tidak ditampilkan)",codeMissing:"Kode belum diisi, silakan isi di bawah",saveCodeSync:"Simpan kode & sinkronkan sekarang",sqlRef:"SQL (penguatan keamanan cloud, majikan jalankan sekali)",goFillCode:"Isi kode",
  codeJoinNote:"Kotak di atas untuk kode yang sedang dipakai: pertama kali mengatur, atau setelah majikan mengganti kode, isi kode baru yang sama di sini lalu sinkronkan.",
  changeCodeTitle:"🔐 Ganti kode sinkronisasi",
- changeCodeNote:"Langkah: ① Isi kode lama dan kode baru, ketuk tombol di bawah; data cloud otomatis dienkripsi ulang dengan kode baru, data tidak hilang. ② Setelah selesai, minta Bella dan majikan lain mengisi kode baru yang sama di kotak di atas lalu sinkronkan. ③ Selesai jika semua menampilkan Tersinkron. Saat mengganti, minta yang lain jangan mengoperasikan dulu. Kode baru sebaiknya huruf + angka, 10 karakter atau lebih, jangan tanggal lahir / nomor telepon. Perangkat yang sudah disetujui tidak perlu ditinjau lagi setelah mengisi kode baru; perangkat baru tetap perlu persetujuan majikan.",
+ changeCodeNote:"Langkah: ① Isi kode lama dan kode baru, ketuk tombol di bawah; data cloud otomatis dienkripsi ulang dengan kode baru, data tidak hilang. ② Setelah selesai, minta Bella dan majikan lain mengisi kode baru yang sama di kotak di atas lalu sinkronkan. ③ Selesai jika semua menampilkan Tersinkron. Saat mengganti, minta yang lain jangan mengoperasikan dulu. Kode baru huruf + angka, 10 karakter atau lebih (urutan pendek seperti 11, 123 boleh), jangan hanya nama + tahun, tanggal lahir, nomor telepon, atau urutan panjang seperti 123456. Perangkat yang sudah disetujui tidak perlu ditinjau lagi setelah mengisi kode baru; perangkat baru tetap perlu persetujuan majikan.",
  oldCode:"Kode lama (yang sedang dipakai)",newCode:"Kode baru (huruf + angka, sebaiknya 10+ karakter)",newCodeAgain:"Isi lagi kode baru",
  changeCodeBtn:"🔐 Ganti kode & enkripsi ulang data cloud",
  errChangeFill:"Isi kode lama, kode baru, dan isi lagi kode baru",errCodeSame:"Kode baru tidak boleh sama dengan kode lama",
- errCodeMismatch:"Dua isian kode baru tidak sama, periksa lagi",errCodeShort:"Kode baru kurang kuat: gunakan huruf + angka, minimal 10 karakter, jangan tanggal lahir, nomor telepon, atau angka berurutan.",
+ errCodeMismatch:"Dua isian kode baru tidak sama, periksa lagi",errCodeShort:"Kode baru kurang sedikit: huruf + angka, minimal 10 karakter.",
  errOldCodeWrong:"Kode lama salah, data cloud tidak berubah. Periksa kode lama lalu coba lagi; jika tadi mengisi kode baru di atas dan salah, isi kembali kode lama di atas untuk membuka.",
  changeCodeOk:"✅ Kode sudah diganti dan data cloud dienkripsi ulang dengan kode baru. Beri tahu Bella dan majikan lain untuk mengisi kode baru yang sama di kotak di atas.",
  changeCodeFail:"Penggantian belum selesai; data cloud dan kode lama tidak berubah. Periksa jaringan lalu coba lagi.",
@@ -872,7 +872,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  waitNewCodeNote:"Hanya admin yang bisa mengganti kode bersama. Setelah diganti, isi kode baru yang sama di sini; status permohonan/persetujuan perangkat ini tidak dibatalkan dan tidak perlu memohon lagi.",
  authApprovalNote:"🔐 Pengguna baru (orang keempat) atau perangkat baru: setelah kode benar, tetap harus menunggu persetujuan admin Linda untuk masuk; perangkat yang sudah disetujui tidak perlu ditinjau ulang. Hanya sebelum admin diklaim, perangkat baru akun majikan yang sudah ada bisa langsung masuk untuk mengklaim tanpa persetujuan. Admin tidak bisa didapat lewat pendaftaran.",
  errPendingUser:"Nama pengguna ini sudah ada permohonan yang sedang ditinjau; tunggu persetujuan admin lalu masuk lagi",
- errUserBad:"Nama pengguna: 2–30 huruf, angka, atau _ . -",errPassShort:"Kata sandi akun baru minimal 8 karakter, huruf + angka, jangan tanggal lahir / nomor telepon",
+ errUserBad:"Nama pengguna: 2–30 huruf, angka, atau _ . -",errPassShort:"Kata sandi akun baru kurang sedikit: minimal 8 karakter, huruf + angka",
  errLocked:"Terlalu banyak gagal masuk; perangkat ini dikunci {n} menit, coba lagi nanti. Jika bukan kamu, beri tahu majikan.",
  weakCodeBanner:"Kode sinkronisasi saat ini terlalu sederhana dan mudah ditebak. Ganti di bagian bawah halaman Catatan menjadi huruf + angka 10 karakter atau lebih; perangkat yang sudah disetujui tidak perlu ditinjau lagi.",
  loginFailBanner:"Peringatan: ada {n} kali gagal masuk dalam 24 jam terakhir. Lihat catatan operasi di halaman Catatan untuk memastikan bukan orang asing yang mencoba.",
@@ -891,10 +891,10 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  genCodeBtn:"🎲 Buat kode sinkronisasi kuat",genCodeToast:"Kode kuat sudah dibuat dan terisi. Catat baik-baik, hanya beri tahu Bella dan majikan lain, jangan kirim ke grup publik.",
  stepUpTitle:"🔐 Masukkan lagi kata sandimu",stepUpBody:"Ini operasi sensitif (menyetujui perangkat / ekspor cadangan / menonaktifkan akun). Walaupun sudah masuk, kata sandi harus dikonfirmasi lagi agar orang lain tidak memakai HP-mu.",
  stepUpBtn:"Konfirmasi kata sandi",stepUpBad:"Kata sandi salah, operasi dibatalkan.",
- changePassTitle:"🔑 Ganti kata sandi saya",changePassNote:"Kata sandi baru minimal 8 karakter, huruf + angka, jangan sama dengan kode sinkronisasi. Setelah diganti, perangkat lain milikmu akan dicabut dan harus memohon persetujuan majikan lagi (perangkat ini tidak).",
+ changePassTitle:"🔑 Ganti kata sandi saya",changePassNote:"Kata sandi baru minimal 8 karakter, huruf + angka (urutan pendek seperti 11, 123 boleh); jangan hanya nama + tahun, tanggal lahir, nomor telepon, atau urutan panjang seperti 123456, dan jangan sama dengan kode sinkronisasi. Setelah diganti, perangkat lain milikmu akan dicabut dan harus memohon persetujuan majikan lagi (perangkat ini tidak).",
  oldPass:"Kata sandi lama",newPass:"Kata sandi baru (min. 8, huruf + angka)",newPassAgain:"Isi lagi kata sandi baru",changePassBtn:"Ganti kata sandi",
  errPassFill:"Isi kata sandi lama, kata sandi baru, dan isi lagi kata sandi baru",errPassSame:"Kata sandi baru tidak boleh sama dengan yang lama",errPassMismatch:"Dua isian kata sandi baru tidak sama",
- errPassWeak:"Kata sandi baru kurang kuat: minimal 8 karakter, huruf + angka, jangan tanggal lahir, nomor telepon, atau angka berurutan.",errOldPassWrong:"Kata sandi lama salah, tidak diganti.",
+ errPassWeak:"Kata sandi baru kurang sedikit: minimal 8 karakter, huruf + angka.",errPassSameCode:"Kata sandi baru tidak boleh sama dengan kode sinkronisasi, pakai yang berbeda.",errSecretPassPrefix:"Kata sandi baru ",errSecretCodePrefix:"Kode sinkronisasi baru ",errSecretShort:"kurang sedikit: minimal {n} karakter (sekarang {m}), huruf + angka.",errSecretNoLetter:"kurang sedikit: harus ada huruf (huruf + angka).",errSecretNoDigit:"kurang sedikit: harus ada angka (huruf + angka).",errSecretSeq:"kurang sedikit: jangan pakai 6 huruf/angka berurutan atau lebih (mis. 123456, abcdef); urutan pendek seperti 11, 123 boleh.",errSecretRepeat:"kurang sedikit: jangan ulangi karakter yang sama 6 kali atau lebih (mis. 111111).",errSecretCommon:"kurang sedikit: jangan hanya nama/kata umum + angka (mis. linda, mama, password + tahun); tambahkan beberapa huruf atau satu kata lagi.",errSecretDate:"kurang sedikit: jangan pakai tanggal lahir / nomor telepon sebagai isi utama; tambahkan beberapa huruf atau satu kata lagi.",errOldPassWrong:"Kata sandi lama salah, tidak diganti.",
  changePassOk:"✅ Kata sandi sudah diganti. Perangkat lain milikmu harus memohon persetujuan lagi.",changePassConfirm:"Yakin mengganti kata sandi? Perangkat lain milikmu akan dicabut.",
  usersSec:"👥 Pengelolaan akun (hanya admin)",usersNote:"Jika pembantu berhenti, HP hilang, atau akun bocor: nonaktifkan akun, cabut semua perangkatnya, lalu ganti kode sinkronisasi di bawah — ketiganya bersamaan baru lengkap. Tidak bisa menonaktifkan diri sendiri atau majikan terakhir.",
  userDisable:"🚫 Nonaktifkan akun",userEnable:"✅ Aktifkan lagi",userDisabledTag:"🚫 Dinonaktifkan",userActiveTag:"✅ Aktif",youTag:"(kamu)",
@@ -1899,25 +1899,69 @@ var AUDIT_LABEL={
  recovery_invalidate:["作廢恢復碼","Kode pemulihan dihanguskan"],
  recovery_reset:["用恢復碼重設密碼與同步碼","Reset kata sandi & kode dengan kode pemulihan"]};
 function auditLabel(type){var x=AUDIT_LABEL[type];return x?(lang==="id"?x[1]:x[0]):type}
-function hasSequence(s){
+/* Full-width letters/digits/symbols typed on a Chinese keyboard count
+   as the same characters as half-width ones, so a secret set with
+   full-width input still works when typed half-width later (and the
+   reverse for secrets set before this normalization existed:
+   verifyPass / decryptStateWith fall back to the raw input). */
+function normalizeSecret(v){
+  return String(v==null?"":v).replace(/[\uFF01-\uFF5E]/g,function(ch){
+    return String.fromCharCode(ch.charCodeAt(0)-0xFEE0);
+  }).replace(/\u3000/g," ");
+}
+/* Only a LONG run (6+) of consecutive letters or digits is blocked
+   (123456, abcdef). Short runs people naturally use — 11, 123, abcd —
+   are fine. The old 4-char rule also caught symbol runs like #$%& and
+   rejected passwords that followed every rule shown on screen, with
+   a generic "not strong enough" that never said which rule failed. */
+function hasLongSequence(s){
   s=String(s).toLowerCase();
-  for(var i=0;i+3<s.length;i++){
-    var a=s.charCodeAt(i),b=s.charCodeAt(i+1),c=s.charCodeAt(i+2),d=s.charCodeAt(i+3);
-    if(b===a+1&&c===b+1&&d===c+1)return true;
-    if(b===a-1&&c===b-1&&d===c-1)return true;
+  var run=1,dir=0;
+  for(var i=1;i<s.length;i++){
+    var a=s.charCodeAt(i-1),b=s.charCodeAt(i);
+    var aAlnum=(a>=48&&a<=57)||(a>=97&&a<=122);
+    var bAlnum=(b>=48&&b<=57)||(b>=97&&b<=122);
+    var d=(aAlnum&&bAlnum)?b-a:0;
+    if(d===1||d===-1){
+      if(d===dir)run++;else{dir=d;run=2}
+      if(run>=6)return true;
+    }else{dir=0;run=1}
   }
   return false;
 }
-var WEAK_WORDS=["password","qwerty","house","helper","linda","bella","123456","654321",
-  "111111","000000","abc123","iloveyou","welcome","admin","letmein","supabase","github"];
-function secretStrong(v,minLen){
-  v=String(v||"");
-  if(v.length<minLen||!/[A-Za-z]/.test(v)||!/[0-9]/.test(v))return false;
-  if(/^(.)\1+$/.test(v)||hasSequence(v))return false;
-  var low=v.toLowerCase();
-  for(var i=0;i<WEAK_WORDS.length;i++)if(low.indexOf(WEAK_WORDS[i])>=0)return false;
-  if(/^(19|20)\d{2}[-_./]?\d{2}[-_./]?\d{2}/.test(v))return false; /* date-like */
-  return true;
+var WEAK_WORDS=["password","qwerty","house","helper","househelper","linda","bella",
+  "mama","abc123","iloveyou","welcome","admin","letmein","supabase","github"];
+/* Returns "" when strong enough, otherwise the reason-key suffix so
+   the message can say exactly which rule failed. A name/common word
+   only blocks when it is basically the whole secret (word plus a few
+   digits, e.g. linda2026) — inside a longer passphrase it is fine.
+   Same for dates/phone numbers: blocked as the main content, fine
+   as part of something longer. */
+function secretWeakReason(v,minLen){
+  v=normalizeSecret(v);
+  if(v.length<minLen)return "Short";
+  if(!/[A-Za-z]/.test(v))return "NoLetter";
+  if(!/[0-9]/.test(v))return "NoDigit";
+  if(/(.)\1{5,}/.test(v))return "Repeat";
+  if(hasLongSequence(v))return "Seq";
+  var core=v.toLowerCase().replace(/[^a-z0-9]/g,"");
+  for(var i=0;i<WEAK_WORDS.length;i++){
+    var w=WEAK_WORDS[i];
+    if(new RegExp("^"+w+"\\d{0,4}$").test(core)||
+       new RegExp("^\\d{0,4}"+w+"$").test(core))return "Common";
+  }
+  if(/^(19|20)\d{6}[a-z]{0,2}$/.test(core)||
+     /^[a-z]{0,2}(19|20)\d{6}$/.test(core)||
+     /^09\d{8}[a-z]{0,2}$/.test(core)||
+     /^[a-z]{0,2}09\d{8}$/.test(core))return "Date";
+  return "";
+}
+function secretStrong(v,minLen){return !secretWeakReason(v,minLen)}
+function secretWeakMsg(v,minLen,prefixKey){
+  var r=secretWeakReason(v,minLen);
+  if(!r)return "";
+  return t(prefixKey)+t("errSecret"+r)
+    .replace("{n}",minLen).replace("{m}",normalizeSecret(v).length);
 }
 function codeStrong(code){return secretStrong(code,10)}
 function passStrong(p){return secretStrong(p,8)}
@@ -2226,7 +2270,7 @@ function unb64(s){var bin=atob(s),b=new Uint8Array(bin.length);for(var i=0;i<bin
    count travels with the payload; old 120k payloads still decrypt. */
 var KDF_ITER=600000;
 function deriveKey(code,salt,iter){
-  return crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]).then(function(km){
+  return crypto.subtle.importKey("raw",new TextEncoder().encode(normalizeSecret(code)),"PBKDF2",false,["deriveKey"]).then(function(km){
     return crypto.subtle.deriveKey({name:"PBKDF2",salt:salt,iterations:iter||120000,hash:"SHA-256"},km,
       {name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
   });
@@ -2259,9 +2303,29 @@ function encryptState(){
 function decryptStateWith(code,payload){
   if(!code||!(window.crypto&&crypto.subtle)||!validEncPayload(payload))
     return Promise.reject(new Error("locked"));
+  return decryptStateOnce(code,payload).catch(function(e){
+    /* data encrypted with a full-width code before normalization:
+       retry with the raw code so nobody is locked out */
+    if(normalizeSecret(code)===String(code))throw e;
+    return decryptStateRaw(code,payload);
+  });
+}
+function decryptStateOnce(code,payload){
   var iter=payload.iter;
   if(!(iter>=100000&&iter<=2000000))iter=120000;
   return deriveKey(code,unb64(payload.salt),iter).then(function(key){
+    return crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(payload.iv)},key,unb64(payload.ct));
+  }).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))});
+}
+function decryptStateRaw(code,payload){
+  var iter=payload.iter;
+  if(!(iter>=100000&&iter<=2000000))iter=120000;
+  return crypto.subtle.importKey("raw",new TextEncoder().encode(String(code)),
+    "PBKDF2",false,["deriveKey"]).then(function(km){
+    return crypto.subtle.deriveKey({name:"PBKDF2",salt:unb64(payload.salt),
+      iterations:iter,hash:"SHA-256"},km,{name:"AES-GCM",length:256},
+      false,["encrypt","decrypt"]);
+  }).then(function(key){
     return crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(payload.iv)},key,unb64(payload.ct));
   }).then(function(pt){return JSON.parse(new TextDecoder().decode(pt))});
 }
@@ -2903,7 +2967,16 @@ function badgeCount(){
 /* ===== view state ===== */
 var view={tab:"today",date:todayStr(),calMode:"month",cursor:todayStr().slice(0,7),authMode:"login",authRole:"helper",guideBi:false};
 function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");
-  clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("show")},2400)}
+  clearTimeout(el._t);
+  el._t=setTimeout(function(){el.classList.remove("show")},
+    Math.min(7000,2400+String(msg).length*70))}
+/* Validation errors also stay in the form (a toast alone disappears
+   before it can be read, and covers the fields it complains about) */
+function formErr(id,msg){
+  var e=document.getElementById(id);
+  if(e){e.textContent=msg||"";e.style.display=msg?"block":"none"}
+  if(msg)toast(msg);
+}
 function langToggleHtml(){
   return '<div class="langtog" role="group" aria-label="Language">'+
    '<button data-act="lang" data-v="zh" class="'+(lang==="zh"?"on":"")+'">中文</button>'+
@@ -3139,6 +3212,7 @@ function pbkdf2Bits(pass,salt,iter){
     });
 }
 function hashPass(p){
+  p=normalizeSecret(p);
   if(window.crypto&&crypto.subtle&&window.isSecureContext){
     var salt=crypto.getRandomValues(new Uint8Array(16));
     return pbkdf2Bits(p,salt,210000).then(function(bits){
@@ -3158,6 +3232,15 @@ function constEq(a,b){
 }
 function verifyPass(pass,stored){
   stored=String(stored||"");
+  var norm=normalizeSecret(pass);
+  return verifyPassOnce(norm,stored).then(function(ok){
+    /* passwords set before full-width normalization hashed the raw
+       input; accept that exact form too so nobody is locked out */
+    if(ok||norm===String(pass))return ok;
+    return verifyPassOnce(String(pass),stored);
+  });
+}
+function verifyPassOnce(pass,stored){
   if(stored.indexOf("pbk2$")===0){
     var parts=stored.split("$"),iter=parseInt(parts[1],10);
     if(!(iter>=50000&&iter<=2000000)||!parts[2]||!parts[3]||
@@ -3194,8 +3277,8 @@ function doAuth(){
   if(lockedMin){authErr(t("errLocked").replace("{n}",lockedMin));return}
   if(view.authMode==="register"){
     if(!/^[a-z0-9_.-]{2,30}$/.test(user)){authErr(t("errUserBad"));return}
-    if(!passStrong(pass)){authErr(t("errPassShort"));return}
-    if(pass===code){authErr(t("errPassShort"));return}
+    if(!passStrong(pass)){authErr(secretWeakMsg(pass,8,"errSecretPassPrefix"));return}
+    if(normalizeSecret(pass)===normalizeSecret(code)){authErr(t("errPassSameCode"));return}
   }
   var prevCode=syncCode();
   lsSet("hh_code",code);
@@ -3222,7 +3305,7 @@ function doAuth(){
       var dispName=cleanText(nameEl?nameEl.value:"",40)||user;
       var firstEver=Object.keys(state.users).length===0;
       if(firstEver&&cloudReady&&!codeStrong(code)){
-        go.disabled=false;authErr(t("errCodeShort"));return null;
+        go.disabled=false;authErr(secretWeakMsg(code,10,"errSecretCodePrefix"));return null;
       }
       if(!firstEver){
         /* a new account is only a request until an employer approves this
@@ -4334,6 +4417,7 @@ function recHtml(){
      '<label>'+t("oldPass")+'</label><input id="pw-old" maxlength="128" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">'+
      '<label>'+t("newPass")+'</label><input id="pw-new" maxlength="128" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false">'+
      '<label>'+t("newPassAgain")+'</label><input id="pw-again" maxlength="128" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false">'+
+     '<div class="err" id="pw-err"></div>'+
      '<div class="actions"><button class="abtn primary" data-act="changepass">🔑 '+t("changePassBtn")+'</button></div></div>';
   h+='<h2 class="sec" id="cloud-sec">☁️ '+t("cloudSec")+'</h2><div class="rowcard">'+
      '<div class="ttl">'+t("cloudStatus")+colon()+cloudStatusText()+'</div>'+
@@ -4356,6 +4440,7 @@ function recHtml(){
         '<input id="chg-new" maxlength="128" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" value="'+esc(changeDraft.nw)+'" placeholder="'+t("newCode")+'">'+
         '<label>'+t("newCodeAgain")+'</label>'+
         '<input id="chg-again" maxlength="128" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" value="'+esc(changeDraft.again)+'" placeholder="'+t("newCodeAgain")+'">'+
+        '<div class="err" id="chg-err"></div>'+
         '<div class="actions"><button class="abtn" data-act="gencode">'+t("genCodeBtn")+'</button>'+
         '<button class="abtn coral" data-act="changecode">'+t("changeCodeBtn")+'</button></div></div>')+
      (isAdmin()
@@ -4434,7 +4519,7 @@ function genRecoveryCode(){
   return out;
 }
 function normalizeRecoveryCode(v){
-  return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  return normalizeSecret(v).toUpperCase().replace(/[^A-Z0-9]/g,"");
 }
 function tryRecoveryCode(code,items){
   var norm=normalizeRecoveryCode(code);
@@ -4484,14 +4569,14 @@ function doRecoveryReset(){
   var email=(document.getElementById("rr-email").value||"").trim().toLowerCase();
   var code=document.getElementById("rr-code").value||"";
   var pass=document.getElementById("rr-pass").value||"";
-  var newCode=(document.getElementById("rr-newcode").value||"").trim();
-  var newCode2=(document.getElementById("rr-newcode2").value||"").trim();
+  var newCode=normalizeSecret((document.getElementById("rr-newcode").value||"").trim());
+  var newCode2=normalizeSecret((document.getElementById("rr-newcode2").value||"").trim());
   if(!user||!email||!normalizeRecoveryCode(code)||!pass||!newCode||!newCode2){
     recoveryErr(t("errRecoveryFill"));return}
-  if(!passStrong(pass)){recoveryErr(t("errPassWeak"));return}
-  if(!codeStrong(newCode)){recoveryErr(t("errCodeShort"));return}
   if(newCode!==newCode2){recoveryErr(t("errCodeMismatch"));return}
-  if(newCode===pass){recoveryErr(t("errPassWeak"));return}
+  if(!passStrong(pass)){recoveryErr(secretWeakMsg(pass,8,"errSecretPassPrefix"));return}
+  if(!codeStrong(newCode)){recoveryErr(secretWeakMsg(newCode,10,"errSecretCodePrefix"));return}
+  if(newCode===normalizeSecret(pass)){recoveryErr(t("errPassSameCode"));return}
   var locked=loginLockedMinutes();
   if(locked){recoveryErr(t("errLocked").replace("{n}",locked));return}
   if(!(window.crypto&&crypto.subtle)){recoveryErr(t("codeNeedChrome"));return}
@@ -5206,13 +5291,14 @@ document.addEventListener("click",function(e){
     var oldEl=document.getElementById("chg-old"),newEl=document.getElementById("chg-new"),
         againEl=document.getElementById("chg-again");
     var oldCode=oldEl?(oldEl.value||"").trim():"",
-        newCode=newEl?(newEl.value||"").trim():"",
-        againCode=againEl?(againEl.value||"").trim():"";
+        newCode=normalizeSecret(newEl?(newEl.value||"").trim():""),
+        againCode=normalizeSecret(againEl?(againEl.value||"").trim():"");
     changeDraft={old:oldCode,nw:newCode,again:againCode};
-    if(!oldCode||!newCode||!againCode){toast(t("errChangeFill"));return}
-    if(newCode===oldCode){toast(t("errCodeSame"));return}
-    if(newCode!==againCode){toast(t("errCodeMismatch"));return}
-    if(!codeStrong(newCode)){toast(t("errCodeShort"));return}
+    if(!oldCode||!newCode||!againCode){formErr("chg-err",t("errChangeFill"));return}
+    if(newCode===normalizeSecret(oldCode)){formErr("chg-err",t("errCodeSame"));return}
+    if(newCode!==againCode){formErr("chg-err",t("errCodeMismatch"));return}
+    if(!codeStrong(newCode)){formErr("chg-err",secretWeakMsg(newCode,10,"errSecretCodePrefix"));return}
+    formErr("chg-err","");
     if(!(window.crypto&&crypto.subtle)){toast(t("codeNeedChrome"));return}
     confirmModal(t("changeCodeConfirm"),function(){
       codeBusy=true;syncState="syncing";renderSyncPill();
@@ -5232,8 +5318,9 @@ document.addEventListener("click",function(e){
   }
   else if(act==="gencode"){
     if(!isAdmin())return;
-    var gen=randomToken(4)+"-"+randomToken(4)+"-"+randomToken(4);
-    if(!codeStrong(gen))gen=gen+"7";
+    var gen="";
+    for(var gi=0;gi<30&&!codeStrong(gen);gi++)
+      gen=randomToken(4)+"-"+randomToken(4)+"-"+randomToken(4);
     changeDraft.nw=gen;changeDraft.again=gen;
     var nEl=document.getElementById("chg-new"),aEl=document.getElementById("chg-again");
     if(nEl)nEl.value=gen;if(aEl)aEl.value=gen;
@@ -5244,12 +5331,14 @@ document.addEventListener("click",function(e){
     var oEl=document.getElementById("pw-old"),nwEl=document.getElementById("pw-new"),
         agEl=document.getElementById("pw-again");
     var oldP=oEl?oEl.value:"",newP=nwEl?nwEl.value:"",agP=agEl?agEl.value:"";
-    if(!oldP||!newP||!agP){toast(t("errPassFill"));return}
-    if(newP===oldP){toast(t("errPassSame"));return}
-    if(newP!==agP){toast(t("errPassMismatch"));return}
-    if(!passStrong(newP)||newP===syncCode()){toast(t("errPassWeak"));return}
+    if(!oldP||!newP||!agP){formErr("pw-err",t("errPassFill"));return}
+    if(normalizeSecret(newP)===normalizeSecret(oldP)){formErr("pw-err",t("errPassSame"));return}
+    if(normalizeSecret(newP)!==normalizeSecret(agP)){formErr("pw-err",t("errPassMismatch"));return}
+    if(!passStrong(newP)){formErr("pw-err",secretWeakMsg(newP,8,"errSecretPassPrefix"));return}
+    if(normalizeSecret(newP)===normalizeSecret(syncCode())){formErr("pw-err",t("errPassSameCode"));return}
+    formErr("pw-err","");
     verifyPass(oldP,u2.pass).then(function(ok){
-      if(!ok){recordLoginFail();toast(t("errOldPassWrong"));return}
+      if(!ok){recordLoginFail();formErr("pw-err",t("errOldPassWrong"));return}
       confirmModal(t("changePassConfirm"),function(){
         hashPass(newP).then(function(h){
           u2.pass=h;u2.updatedAt=new Date().toISOString();
