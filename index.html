@@ -412,7 +412,8 @@ details.fold .foldbody{margin-top:10px}
 .datenav .navbtn{flex:1 1 0}
 .task{scroll-margin-top:150px}
 .dayhero{scroll-margin-top:150px}
-.task.flash{outline:3px solid var(--sun);outline-offset:2px}
+.task.flash,.flash{outline:3px solid var(--sun);outline-offset:2px}
+#admin-claim,#cloud-sec{scroll-margin-top:150px}
 [data-act="jumptask"]{cursor:pointer}
 @media(prefers-color-scheme:dark){
  .zone-overdue{background:#2c1d18;border-color:#6b3a30}
@@ -560,7 +561,7 @@ function freqTagBiHtml(task){
 /* ===== i18n ===== */
 var I18N={
 zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",username:"用戶名",password:"密碼",
- nameOpt:"顯示名字（可不填）",roleQ:"我是…",employer:"雇主",helper:"幫手",admin:"管理員",adminTitle:"👑 管理員・安全中心（最高權限）",adminClaimTitle:"👑 設定管理員（最高權限・只限 Linda）",adminClaimNote:"目前還沒有管理員。請 Linda 本人用自己的雇主帳號在這台已批准的裝置認領：認領後只有管理員能批准第四位新使用者與新裝置、看所有人最後登錄時間、停用帳號、撤銷裝置、匯出備份，以及設定／修改共同同步碼；其他雇主和幫手都不可以。管理員只能有一位，之後只能由管理員本人移交。",adminClaimBtn:"👑 我是 Linda，認領管理員",adminClaimConfirm:"確定認領管理員嗎？認領後你就是唯一最高權限：新使用者、新裝置都要你批准，共同同步碼也只有你能改。請確認這是 Linda 本人的帳號。",adminClaimedToast:"👑 已認領管理員，最高權限生效",adminOnlyLinda:"🔒 管理員只能由 Linda 本人的雇主帳號認領，請 Linda 登入後到「紀錄」頁認領。",adminWaitClaim:"⚠️ 尚未設定管理員：請 Linda 登入後到「紀錄」頁認領管理員，之後新使用者與新裝置才由管理員批准。",adminIs:"管理員",adminYou:"你就是管理員（最高權限）",securityManagedBy:"安全設定、新使用者與新裝置批准、共同同步碼修改，都只有管理員可以操作。",adminTierNote:"權限分三級：👑 管理員（Linda，最高）批准新使用者／新裝置、看所有人最後登錄、停用帳號、撤銷裝置、改共同同步碼、匯出備份；👩 雇主看工作、批准遞延／無照片申請、催促與安排休假，不能改同步碼、不能批准裝置（只有管理員未認領前、或管理員本人新裝置恢復時，另一位雇主才能批准那一台）；🧕 幫手做工作、上傳照片、申請遞延／無照片說明。",allUsers:"👥 所有使用者・最後登錄時間",lastLogin:"最後登錄",lastSeen:"最後使用",neverLogin:"尚無登錄紀錄（下次登入會記錄）",loginCount:"登錄次數",approvedDevices:"已批准裝置",createdOn:"帳號建立",pendingApplicants:"🙋 等管理員批准（新使用者／新裝置）",allDevices:"📱 全部裝置",makeEmployer:"👩 設為雇主",makeHelper:"🧕 設為幫手",transferAdmin:"👑 移交管理員給她",transferConfirm:"確定把管理員（最高權限）移交給這個雇主帳號嗎？移交後你會變成一般雇主，不能再批准裝置或修改共同同步碼。",roleChangeConfirm:"確定更改這個帳號的權限等級嗎？",roleChangedToast:"✅ 權限已更改",adminTransferredToast:"👑 管理員已移交",onlyAdminCode:"🔒 共同同步碼只有管理員 {name} 可以設定與修改，其他雇主和幫手都不可以。需要換碼時請聯絡管理員。",relNow:"剛剛",relMin:"{n} 分鐘前",relHour:"{n} 小時前",relDay:"{n} 天前",goLogin:"登入開始",goReg:"註冊並開始",
+ nameOpt:"顯示名字（可不填）",roleQ:"我是…",employer:"雇主",helper:"幫手",admin:"管理員",adminTitle:"👑 管理員・安全中心（最高權限）",adminClaimTitle:"👑 設定管理員（最高權限・只限 mama／Linda）",adminClaimNote:"目前還沒有管理員。首次認領不用等批准：由 mama（Linda）本人首次登錄後，用自己的雇主帳號直接在這台裝置認領（新裝置也可以），認領後 mama 就是管理員；其他雇主不能認領。認領後只有管理員能批准第四位新使用者與新裝置、看所有人最後登錄時間、停用帳號、撤銷裝置、匯出備份，以及設定／修改共同同步碼。管理員只能有一位，之後只能由管理員本人移交給另一位雇主，不能自行再認領。",adminClaimBtn:"👑 我是 mama（Linda），認領管理員",adminClaimConfirm:"確定認領管理員嗎？認領後 mama 就是唯一最高權限：新使用者、新裝置都要你批准，共同同步碼也只有你能改，其他雇主不能再認領，只能由你移交。請確認這是 mama（Linda）本人的帳號。",adminClaimedToast:"👑 已認領管理員，最高權限生效",adminOnlyLinda:"🔒 管理員首次只能由 mama（Linda）本人的雇主帳號認領，其他雇主不能認領。請 mama 登入後到「紀錄」頁認領；認領後只能由管理員本人移交。",adminWaitClaim:"⚠️ 尚未設定管理員：首次認領不用等批准，請 mama（Linda）用雇主帳號登入後直接認領管理員（其他雇主不能認領），之後新使用者與新裝置才由管理員批准。",goClaimAdmin:"👑 去認領管理員",adminIs:"管理員",adminYou:"你就是管理員（最高權限）",securityManagedBy:"安全設定、新使用者與新裝置批准、共同同步碼修改，都只有管理員可以操作。",adminTierNote:"權限分三級：👑 管理員（Linda，最高）批准新使用者／新裝置、看所有人最後登錄、停用帳號、撤銷裝置、改共同同步碼、匯出備份；👩 雇主看工作、批准遞延／無照片申請、催促與安排休假，不能改同步碼、不能批准裝置（只有管理員未認領前、或管理員本人新裝置恢復時，另一位雇主才能批准那一台）；🧕 幫手做工作、上傳照片、申請遞延／無照片說明。",allUsers:"👥 所有使用者・最後登錄時間",lastLogin:"最後登錄",lastSeen:"最後使用",neverLogin:"尚無登錄紀錄（下次登入會記錄）",loginCount:"登錄次數",approvedDevices:"已批准裝置",createdOn:"帳號建立",pendingApplicants:"🙋 等管理員批准（新使用者／新裝置）",allDevices:"📱 全部裝置",makeEmployer:"👩 設為雇主",makeHelper:"🧕 設為幫手",transferAdmin:"👑 移交管理員給她",transferConfirm:"確定把管理員（最高權限）移交給這個雇主帳號嗎？移交後你會變成一般雇主，不能再批准裝置或修改共同同步碼。",roleChangeConfirm:"確定更改這個帳號的權限等級嗎？",roleChangedToast:"✅ 權限已更改",adminTransferredToast:"👑 管理員已移交",onlyAdminCode:"🔒 共同同步碼只有管理員 {name} 可以設定與修改，其他雇主和幫手都不可以。需要換碼時請聯絡管理員。",relNow:"剛剛",relMin:"{n} 分鐘前",relHour:"{n} 小時前",relDay:"{n} 天前",goLogin:"登入開始",goReg:"註冊並開始",
  userPh:"例如 linda",passPh:"設定一組密碼",namePh:"例如 Linda",
  errFill:"請填用戶名和密碼",errExist:"這個用戶名已註冊，請直接登入",errNoUser:"找不到這個用戶名，請先註冊",
  errPass:"密碼不對，請再試一次",syncCode:"家戶同步碼（大家用同一組）",syncCodePh:"填目前正在用的同步碼",
@@ -617,7 +618,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  changeCodeConfirm:"確定更換同步碼嗎？雲端資料會用新碼重新加密；換好後其他人也要填同一組新碼才能同步。",
  devTitle:"🔐 新使用者／新裝置審核（管理員批准）",devPendingBanner:"有新使用者或新裝置等管理員批准（第四個人、陌生人填碼、換新裝置都要管理員批准才能進）",
  devSec:"🔐 裝置審核與管理（只有管理員）",
- devSecNote:"第四位新使用者、新註冊帳號、新裝置（換手機／新設備）都要管理員批准才能進入，其他雇主和幫手不能批准；已批准裝置在管理員換同步碼後填新碼不用重新審核。批准前請核對裝置碼：請對方念出等待畫面上的裝置碼，確認是本人再批准；不認識的申請直接不批准。審核擋的是用這個程序進入，同步碼仍要保密，若外流請管理員用下方「更換同步碼」換新碼。只有兩個恢復例外，避免管理員被鎖在外面：管理員尚未認領前，已批准的雇主裝置可先批准；管理員本人換新裝置、且她已批准的裝置都不能用時，另一位已批准的雇主只能批准管理員那一台裝置幫她恢復，不能批准其他人。",
+ devSecNote:"第四位新使用者、新註冊帳號、新裝置（換手機／新設備）都要管理員批准才能進入，其他雇主和幫手不能批准（只有管理員尚未認領前，既有雇主帳號的新裝置不用批准，可直接進入認領管理員，避免沒人能批准的死鎖；新註冊帳號與幫手仍要批准）；已批准裝置在管理員換同步碼後填新碼不用重新審核。批准前請核對裝置碼：請對方念出等待畫面上的裝置碼，確認是本人再批准；不認識的申請直接不批准。審核擋的是用這個程序進入，同步碼仍要保密，若外流請管理員用下方「更換同步碼」換新碼。只有兩個恢復例外，避免管理員被鎖在外面：管理員尚未認領前，已批准的雇主裝置可先批准；管理員本人換新裝置、且她已批准的裝置都不能用時，另一位已批准的雇主只能批准管理員那一台裝置幫她恢復，不能批准其他人。",
  devNone:"目前沒有裝置申請",devApprove:"✅ 批准這台裝置",devApproveAsHelper:"🧕 批准為幫手",devReapprove:"✅ 重新批准這台裝置",devReject:"✕ 不批准",devRevoke:"🚫 撤銷這台裝置",
  devPendingEmployerBanner:"有新使用者或新裝置等批准：管理員尚未認領前，已批准的雇主可以先批准；請核對裝置碼確認本人。",
  devRecoveryBanner:"管理員本人的新裝置等批准：她的已批准裝置都不能用時，你可以批准她這一台幫她恢復（只能批准管理員這一台）；請先向她本人核對裝置碼。",
@@ -638,7 +639,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  waitCodeNote:"請把上面裝置碼告訴管理員核對，確認是你的裝置再批准。",
  waitNewCode:"管理員換了同步碼？填新同步碼",waitNewCodeBtn:"☁️ 儲存新同步碼並重新整理",
  waitNewCodeNote:"只有管理員能換共同同步碼。換碼後在這裡填同一組新碼即可，這台裝置的申請／批准狀態不會被取消，不用重新申請。",
- authApprovalNote:"🔐 新使用者（第四個人）或新裝置，填對同步碼後還要等管理員 Linda 批准才能進入；已批准的裝置不用重複審核。管理員不能註冊取得，只能由 Linda 認領或現任管理員移交。",
+ authApprovalNote:"🔐 新使用者（第四個人）或新裝置，填對同步碼後還要等管理員 Linda 批准才能進入；已批准的裝置不用重複審核。只有管理員尚未認領前，既有雇主帳號的新裝置不用批准，可直接進入認領。管理員不能註冊取得，只能由 Linda 首次認領或現任管理員移交。",
  errPendingUser:"這個用戶名已有申請在審核中，請等管理員批准後再登入",
  errUserBad:"用戶名請用 2–30 個英文字母、數字或 _ . -",errPassShort:"新帳號密碼至少 8 位、字母加數字，不要用生日或電話",
  errLocked:"登入失敗太多次，這台裝置先鎖定 {n} 分鐘，請稍後再試。若不是你本人操作，請通知雇主。",
@@ -791,7 +792,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  dowShort:["日","一","二","三","四","五","六"],
  months:["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]},
 id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",username:"Nama pengguna",password:"Kata sandi",
- nameOpt:"Nama tampilan (boleh kosong)",roleQ:"Saya adalah…",employer:"Majikan",helper:"Pembantu",admin:"Admin",adminTitle:"👑 Admin・Pusat keamanan (izin tertinggi)",adminClaimTitle:"👑 Tetapkan admin (izin tertinggi・khusus Linda)",adminClaimNote:"Belum ada admin. Linda sendiri yang harus mengklaim dengan akun majikannya di perangkat yang sudah disetujui. Setelah itu hanya admin yang bisa menyetujui pengguna keempat & perangkat baru, melihat waktu masuk terakhir semua orang, menonaktifkan akun, mencabut perangkat, mengekspor cadangan, dan mengatur/mengganti kode sinkronisasi bersama; majikan lain dan pembantu tidak bisa. Admin hanya satu orang dan hanya bisa diserahkan oleh admin sendiri.",adminClaimBtn:"👑 Saya Linda, klaim admin",adminClaimConfirm:"Yakin mengklaim admin? Kamu menjadi satu-satunya izin tertinggi: pengguna & perangkat baru harus kamu setujui, kode bersama hanya kamu yang bisa mengganti. Pastikan ini akun Linda sendiri.",adminClaimedToast:"👑 Admin sudah diklaim, izin tertinggi berlaku",adminOnlyLinda:"🔒 Admin hanya bisa diklaim akun majikan Linda sendiri; Linda masuk lalu klaim di halaman Catatan.",adminWaitClaim:"⚠️ Admin belum ditetapkan: Linda masuk dan klaim admin di halaman Catatan; setelah itu pengguna & perangkat baru disetujui admin.",adminIs:"Admin",adminYou:"Kamu adalah admin (izin tertinggi)",securityManagedBy:"Pengaturan keamanan, persetujuan pengguna & perangkat baru, dan ganti kode bersama hanya bisa dilakukan admin.",adminTierNote:"Tiga tingkat izin: 👑 Admin (Linda, tertinggi) menyetujui pengguna/perangkat baru, melihat masuk terakhir semua orang, menonaktifkan akun, mencabut perangkat, mengganti kode bersama, ekspor cadangan; 👩 Majikan melihat pekerjaan, menyetujui penundaan/tanpa foto, mengingatkan & mengatur libur — tidak bisa mengganti kode atau menyetujui perangkat (kecuali sebelum admin diklaim, atau memulihkan perangkat baru admin sendiri); 🧕 Pembantu mengerjakan tugas, upload foto, meminta penundaan/alasan tanpa foto.",allUsers:"👥 Semua pengguna・waktu masuk terakhir",lastLogin:"Terakhir masuk",lastSeen:"Terakhir aktif",neverLogin:"Belum ada catatan masuk (masuk berikutnya akan tercatat)",loginCount:"Jumlah masuk",approvedDevices:"Perangkat disetujui",createdOn:"Akun dibuat",pendingApplicants:"🙋 Menunggu persetujuan admin (pengguna/perangkat baru)",allDevices:"📱 Semua perangkat",makeEmployer:"👩 Jadikan majikan",makeHelper:"🧕 Jadikan pembantu",transferAdmin:"👑 Serahkan admin kepadanya",transferConfirm:"Yakin menyerahkan admin (izin tertinggi) ke akun majikan ini? Setelah itu kamu menjadi majikan biasa dan tidak bisa lagi menyetujui perangkat atau mengganti kode bersama.",roleChangeConfirm:"Yakin mengubah tingkat izin akun ini?",roleChangedToast:"✅ Izin sudah diubah",adminTransferredToast:"👑 Admin sudah diserahkan",onlyAdminCode:"🔒 Kode sinkronisasi bersama hanya bisa diatur & diganti oleh admin {name}; majikan lain dan pembantu tidak bisa. Hubungi admin jika perlu ganti kode.",relNow:"baru saja",relMin:"{n} menit lalu",relHour:"{n} jam lalu",relDay:"{n} hari lalu",goLogin:"Masuk sekarang →",goReg:"Daftar & mulai",
+ nameOpt:"Nama tampilan (boleh kosong)",roleQ:"Saya adalah…",employer:"Majikan",helper:"Pembantu",admin:"Admin",adminTitle:"👑 Admin・Pusat keamanan (izin tertinggi)",adminClaimTitle:"👑 Tetapkan admin (izin tertinggi・khusus mama/Linda)",adminClaimNote:"Belum ada admin. Klaim pertama tidak perlu menunggu persetujuan: Linda sendiri mengklaim langsung di perangkat ini (termasuk perangkat baru) dengan akun majikannya. Setelah itu hanya admin yang bisa menyetujui pengguna keempat & perangkat baru, melihat waktu masuk terakhir semua orang, menonaktifkan akun, mencabut perangkat, mengekspor cadangan, dan mengatur/mengganti kode sinkronisasi bersama; majikan lain dan pembantu tidak bisa. Admin hanya satu orang dan hanya bisa diserahkan oleh admin sendiri.",adminClaimBtn:"👑 Saya mama (Linda), klaim admin",adminClaimConfirm:"Yakin mengklaim admin? Kamu menjadi satu-satunya izin tertinggi: pengguna & perangkat baru harus kamu setujui, kode bersama hanya kamu yang bisa mengganti. Pastikan ini akun Linda sendiri.",adminClaimedToast:"👑 Admin sudah diklaim, izin tertinggi berlaku",adminOnlyLinda:"🔒 Admin pertama hanya bisa diklaim akun majikan mama (Linda) sendiri; majikan lain tidak bisa mengklaim. Mama masuk lalu klaim di halaman Catatan; setelah itu hanya bisa diserahkan oleh admin sendiri.",adminWaitClaim:"⚠️ Admin belum ditetapkan: klaim pertama tidak perlu menunggu persetujuan; mama (Linda) masuk dengan akun majikan dan langsung klaim admin (majikan lain tidak bisa mengklaim); setelah itu pengguna & perangkat baru disetujui admin.",goClaimAdmin:"👑 Klaim admin",adminIs:"Admin",adminYou:"Kamu adalah admin (izin tertinggi)",securityManagedBy:"Pengaturan keamanan, persetujuan pengguna & perangkat baru, dan ganti kode bersama hanya bisa dilakukan admin.",adminTierNote:"Tiga tingkat izin: 👑 Admin (Linda, tertinggi) menyetujui pengguna/perangkat baru, melihat masuk terakhir semua orang, menonaktifkan akun, mencabut perangkat, mengganti kode bersama, ekspor cadangan; 👩 Majikan melihat pekerjaan, menyetujui penundaan/tanpa foto, mengingatkan & mengatur libur — tidak bisa mengganti kode atau menyetujui perangkat (kecuali sebelum admin diklaim, atau memulihkan perangkat baru admin sendiri); 🧕 Pembantu mengerjakan tugas, upload foto, meminta penundaan/alasan tanpa foto.",allUsers:"👥 Semua pengguna・waktu masuk terakhir",lastLogin:"Terakhir masuk",lastSeen:"Terakhir aktif",neverLogin:"Belum ada catatan masuk (masuk berikutnya akan tercatat)",loginCount:"Jumlah masuk",approvedDevices:"Perangkat disetujui",createdOn:"Akun dibuat",pendingApplicants:"🙋 Menunggu persetujuan admin (pengguna/perangkat baru)",allDevices:"📱 Semua perangkat",makeEmployer:"👩 Jadikan majikan",makeHelper:"🧕 Jadikan pembantu",transferAdmin:"👑 Serahkan admin kepadanya",transferConfirm:"Yakin menyerahkan admin (izin tertinggi) ke akun majikan ini? Setelah itu kamu menjadi majikan biasa dan tidak bisa lagi menyetujui perangkat atau mengganti kode bersama.",roleChangeConfirm:"Yakin mengubah tingkat izin akun ini?",roleChangedToast:"✅ Izin sudah diubah",adminTransferredToast:"👑 Admin sudah diserahkan",onlyAdminCode:"🔒 Kode sinkronisasi bersama hanya bisa diatur & diganti oleh admin {name}; majikan lain dan pembantu tidak bisa. Hubungi admin jika perlu ganti kode.",relNow:"baru saja",relMin:"{n} menit lalu",relHour:"{n} jam lalu",relDay:"{n} hari lalu",goLogin:"Masuk sekarang →",goReg:"Daftar & mulai",
  userPh:"mis. linda",passPh:"Buat kata sandi",namePh:"mis. Linda",
  errFill:"Isi nama pengguna dan kata sandi",errExist:"Nama pengguna sudah terdaftar, silakan masuk",errNoUser:"Nama pengguna tidak ditemukan, silakan daftar dulu",
  errPass:"Kata sandi salah, coba lagi",syncCode:"Kode sinkronisasi rumah (sama untuk semua)",syncCodePh:"Isi kode yang sedang dipakai",
@@ -848,7 +849,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  changeCodeConfirm:"Yakin mengganti kode sinkronisasi? Data cloud akan dienkripsi ulang dengan kode baru; setelah itu yang lain juga harus mengisi kode baru yang sama.",
  devTitle:"🔐 Peninjauan perangkat baru",devPendingBanner:"Ada perangkat baru menunggu persetujuanmu (orang asing / perangkat baru harus kamu setujui dulu)",
  devSec:"🔐 Peninjauan & pengelolaan perangkat (hanya admin)",
- devSecNote:"Pengguna baru, akun baru, dan perangkat baru harus disetujui admin dulu baru bisa masuk; majikan lain dan pembantu tidak bisa menyetujui. Perangkat yang sudah disetujui tidak perlu ditinjau lagi setelah admin mengganti kode. Sebelum menyetujui, cocokkan kode perangkat: minta orang itu menyebutkan kode di layar tunggunya, pastikan benar orangnya; permohonan yang tidak dikenal jangan disetujui. Kode sinkronisasi tetap harus dirahasiakan; jika bocor, admin mengganti kode di bawah. Hanya ada dua pengecualian pemulihan agar admin tidak terkunci di luar: sebelum admin diklaim, perangkat majikan yang sudah disetujui boleh menyetujui dulu; jika admin ganti perangkat dan semua perangkat lamanya tidak bisa dipakai, majikan lain yang sudah disetujui hanya boleh menyetujui perangkat admin itu untuk memulihkannya, bukan orang lain.",
+ devSecNote:"Pengguna baru, akun baru, dan perangkat baru harus disetujui admin dulu baru bisa masuk; majikan lain dan pembantu tidak bisa menyetujui (hanya sebelum admin diklaim, perangkat baru akun majikan yang sudah ada bisa langsung masuk untuk mengklaim admin tanpa persetujuan, agar tidak terkunci; akun baru dan pembantu tetap harus disetujui). Perangkat yang sudah disetujui tidak perlu ditinjau lagi setelah admin mengganti kode. Sebelum menyetujui, cocokkan kode perangkat: minta orang itu menyebutkan kode di layar tunggunya, pastikan benar orangnya; permohonan yang tidak dikenal jangan disetujui. Kode sinkronisasi tetap harus dirahasiakan; jika bocor, admin mengganti kode di bawah. Hanya ada dua pengecualian pemulihan agar admin tidak terkunci di luar: sebelum admin diklaim, perangkat majikan yang sudah disetujui boleh menyetujui dulu; jika admin ganti perangkat dan semua perangkat lamanya tidak bisa dipakai, majikan lain yang sudah disetujui hanya boleh menyetujui perangkat admin itu untuk memulihkannya, bukan orang lain.",
  devNone:"Belum ada permohonan perangkat",devApprove:"✅ Setujui perangkat ini",devApproveAsHelper:"🧕 Setujui sebagai pembantu",devReapprove:"✅ Setujui lagi perangkat ini",devReject:"✕ Tidak setuju",devRevoke:"🚫 Cabut perangkat ini",
  devPendingEmployerBanner:"Ada pengguna/perangkat baru menunggu persetujuan: sebelum admin diklaim, majikan yang sudah disetujui boleh menyetujui dulu; cocokkan kode perangkat.",
  devRecoveryBanner:"Perangkat baru admin menunggu persetujuan: jika perangkat lamanya tidak bisa dipakai, kamu boleh menyetujui perangkat admin ini saja untuk memulihkannya; cocokkan kode perangkat dengannya dulu.",
@@ -869,7 +870,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  waitCodeNote:"Beritahu kode perangkat di atas kepada admin untuk dicocokkan, pastikan ini perangkatmu sebelum disetujui.",
  waitNewCode:"Admin mengganti kode sinkronisasi? Isi kode baru",waitNewCodeBtn:"☁️ Simpan kode baru & muat ulang",
  waitNewCodeNote:"Hanya admin yang bisa mengganti kode bersama. Setelah diganti, isi kode baru yang sama di sini; status permohonan/persetujuan perangkat ini tidak dibatalkan dan tidak perlu memohon lagi.",
- authApprovalNote:"🔐 Pengguna baru (orang keempat) atau perangkat baru: setelah kode benar, tetap harus menunggu persetujuan admin Linda untuk masuk; perangkat yang sudah disetujui tidak perlu ditinjau ulang. Admin tidak bisa didapat lewat pendaftaran.",
+ authApprovalNote:"🔐 Pengguna baru (orang keempat) atau perangkat baru: setelah kode benar, tetap harus menunggu persetujuan admin Linda untuk masuk; perangkat yang sudah disetujui tidak perlu ditinjau ulang. Hanya sebelum admin diklaim, perangkat baru akun majikan yang sudah ada bisa langsung masuk untuk mengklaim tanpa persetujuan. Admin tidak bisa didapat lewat pendaftaran.",
  errPendingUser:"Nama pengguna ini sudah ada permohonan yang sedang ditinjau; tunggu persetujuan admin lalu masuk lagi",
  errUserBad:"Nama pengguna: 2–30 huruf, angka, atau _ . -",errPassShort:"Kata sandi akun baru minimal 8 karakter, huruf + angka, jangan tanggal lahir / nomor telepon",
  errLocked:"Terlalu banyak gagal masuk; perangkat ini dikunci {n} menit, coba lagi nanti. Jika bukan kamu, beri tahu majikan.",
@@ -1680,14 +1681,42 @@ function adminKey(){
 function hasAdmin(){return !!adminKey()}
 function isAdmin(){var u=myUser();return !!(u&&u.admin)}
 function canManageSecurity(){return isAdmin()}
-function lindaLike(u,x){return /linda/i.test(u+" "+((x&&x.name)||""))}
+function lindaLike(u,x){
+  /* the first claimer is mama (Linda): match mama/linda as a whole
+     token in the username or display name, so e.g. "mamamia" or
+     another employer whose name merely contains those letters does
+     not qualify */
+  var parts=String(u+" "+((x&&x.name)||"")).toLowerCase().split(/[^a-z]+/);
+  return parts.indexOf("mama")>=0||parts.indexOf("linda")>=0;
+}
 function canClaimAdmin(){
+  /* Once claimed, nobody can claim again — admin changes hands only
+     by transfer from the current admin (transferadmin). Before the
+     first claim, only mama's employer account may claim, so another
+     employer logging in first cannot take the highest permission;
+     she simply enters as a normal employer and mama can still claim
+     later (no deadlock). The any-employer fallback only applies to a
+     household with no mama/Linda employer account at all, so such a
+     setup can still get its first admin. */
   if(hasAdmin()||myRole()!=="employer"||!myUser()||myUser().disabled)return false;
-  /* if a Linda-named employer account exists, only that account may
-     claim, so the other employer cannot take the highest permission */
-  var lindaEmp=Object.keys(state.users).some(function(u){
+  var claimerEmp=Object.keys(state.users).some(function(u){
     return state.users[u].role==="employer"&&lindaLike(u,state.users[u])});
-  return !lindaEmp||lindaLike(me,myUser());
+  return !claimerEmp||lindaLike(me,myUser());
+}
+/* First-claim deadlock breaker: while NO admin has been claimed yet,
+   there is nobody who can approve a new device, so an EXISTING
+   employer account (password + sync code already verified to get
+   here) enters directly to claim admin — no approval wait. This
+   covers a pending device record created before this fix. New
+   registrations and helpers still wait for approval, and a device
+   that was explicitly rejected/revoked (then re-applied) is not
+   auto-approved: that decision stands until an approved employer
+   (pre-claim) or the admin approves it. */
+var firstClaimEntry=false;
+function firstClaimBypassOk(d){
+  if(hasAdmin()||!myUser()||myUser().disabled||myRole()!=="employer")return false;
+  if(!d)return true;
+  return d.status==="pending"&&!d.isNewAccount&&d.source!=="reapply";
 }
 function roleLabelOf(x){
   if(!x)return t("helper");
@@ -1917,15 +1946,47 @@ function reconcileSession(){
   if(!me||!state)return false;
   if(!state.devices||typeof state.devices!=="object")state.devices={};
   var d=myDevice();
-  if(d){lsSet("hh_approval_v1","1");return false}
+  if(d){
+    lsSet("hh_approval_v1","1");
+    /* already stuck on the waiting screen from before the fix (e.g.
+       mama's new phone while admin is still unclaimed): approve this
+       device now so she enters and can claim, instead of waiting for
+       an admin who does not exist yet. decidedBy=<self, an existing
+       employer> also keeps the record approved through cloud merges
+       (approverOk accepts a household employer before admin claim). */
+    if(firstClaimBypassOk(d)){
+      var nowB=new Date().toISOString(),uB=myUser();
+      d.status="approved";d.source="first-claim";
+      d.decidedBy=me;d.decidedAt=nowB;d.updatedAt=nowB;d.lastSeen=nowB;
+      delete d.pass;
+      /* the pending login never counted; entering now stamps it,
+         same as an admin approval would (no user updatedAt bump) */
+      uB.lastLoginAt=nowB;uB.lastSeenAt=nowB;
+      uB.lastLoginDevice=deviceId.slice(-6).toUpperCase();
+      uB.lastLoginLabel=deviceLabel();
+      uB.loginCount=(uB.loginCount||0)+1;
+      audit("device_approve",me+" · first-claim");
+      if(canClaimAdmin())firstClaimEntry=true;
+      cacheSave();schedulePush();
+      return true;
+    }
+    return false;
+  }
   var u=myUser();
   if(!u)return false; /* pending new account: record created at register */
   var seen=lsGet("hh_approval_v1")==="1";
   var status="pending",source="request";
-  if(!seen&&bootLoggedInUser===me){status="approved";source="existing"}
+  if(firstClaimBypassOk(null)){status="approved";source="first-claim"}
+  else if(!seen&&bootLoggedInUser===me){status="approved";source="existing"}
   else if(Object.keys(state.users).length===1){status="approved";source="bootstrap"}
   else if(u.role==="employer"&&!hasApprovedEmployerDevice()&&(!hasAdmin()||u.admin)){status="approved";source="bootstrap"}
-  state.devices[deviceKey(me)]=newDeviceRecord(me,u.name||me,u.role,status,{source:source});
+  var extra={source:source};
+  if(source==="first-claim"){
+    var nowC=new Date().toISOString();
+    extra.decidedBy=me;extra.decidedAt=nowC;
+    if(canClaimAdmin())firstClaimEntry=true;
+  }
+  state.devices[deviceKey(me)]=newDeviceRecord(me,u.name||me,u.role,status,extra);
   audit(status==="pending"?"device_request":"device_approve",me+" · "+source);
   lsSet("hh_approval_v1","1");
   cacheSave();schedulePush();
@@ -2853,7 +2914,7 @@ function syncPillHtml(){
            nocode:["⚠️ "+t("syncSetup"),"bad"],locked:["🔒 "+t("syncLocked"),"bad"],init:["⏳ …",""]};
   var m=map[syncState]||map.init;
   if(syncState==="nocode"||syncState==="locked")
-    return '<button class="pill sync bad" id="syncpill" data-act="tab" data-v="rec">'+m[0]+'</button>';
+    return '<button class="pill sync bad" id="syncpill" data-act="gocare" data-v="cloud-sec">'+m[0]+'</button>';
   if(syncState==="offline")
     return '<button class="pill sync bad" id="syncpill" data-act="refresh">'+m[0]+' 🔄</button>';
   return '<span class="pill sync '+m[1]+'" id="syncpill">'+m[0]+'</span>';
@@ -2910,6 +2971,13 @@ function render(){
   }
   if(me&&myDev&&myDev.status!=="approved"){app.innerHTML=waitingHtml(myDev);return}
   if(!myUser()){app.innerHTML=authHtml();bindAuth();return}
+  /* first-claim entry: land straight on the claim card in 紀錄 instead
+     of leaving Linda to hunt for it after the waiting screen */
+  var goClaim=false;
+  if(firstClaimEntry){
+    firstClaimEntry=false;
+    if(canClaimAdmin()){view.tab="rec";goClaim=true}
+  }
   touchPresence();
   var body="";
   if(view.tab==="today")body=dayHtml(view.date);
@@ -2933,6 +3001,13 @@ function render(){
      navBtn("today","🏠",t("tabToday"))+navBtn("cal","📅",t("tabCal"))+
      navBtn("todo","🔔",t("tabTodo"),bc)+navBtn("rec","📋",t("tabRec"),careBadgeCount())+navBtn("guide","📖",t("tabGuide"))+
    '</div></nav>';
+  if(goClaim)setTimeout(function(){
+    var el=document.getElementById("admin-claim");
+    if(el){el.scrollIntoView({behavior:"smooth",block:"start"});
+      el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},1800)}
+    var btn=document.getElementById("claim-admin-btn");
+    if(btn)try{btn.focus({preventScroll:true})}catch(e){}
+  },60);
   checkPhotoReminder(false);
 }
 function navBtn(tab,ic,label,badge){
@@ -2941,9 +3016,9 @@ function navBtn(tab,ic,label,badge){
 }
 function cloudBannerHtml(noBtn){
   if(syncState==="nocode")
-    return '<div class="banner warn">⚠️<span>'+t("setupBanner")+'</span>'+(noBtn?"":'<button data-act="tab" data-v="rec">'+t("goFillCode")+'</button>')+'</div>';
+    return '<div class="banner warn">⚠️<span>'+t("setupBanner")+'</span>'+(noBtn?"":'<button data-act="gocare" data-v="cloud-sec">'+t("goFillCode")+'</button>')+'</div>';
   if(syncState==="locked")
-    return '<div class="banner warn">🔒<span>'+t("lockedBanner")+'</span>'+(noBtn?"":'<button data-act="tab" data-v="rec">'+t("goFillCode")+'</button>')+'</div>';
+    return '<div class="banner warn">🔒<span>'+t("lockedBanner")+'</span>'+(noBtn?"":'<button data-act="gocare" data-v="cloud-sec">'+t("goFillCode")+'</button>')+'</div>';
   if(syncState==="offline")
     return '<div class="banner info">📴<span>'+t("offlineBanner")+'</span>'+(noBtn?"":'<button data-act="refresh">'+t("refresh")+'</button>')+'</div>';
   return "";
@@ -2960,7 +3035,7 @@ function bannersHtml(){
   var h=cloudBannerHtml(),td=todayStr();
   if(cloudTamper)h+='<div class="banner warn">🚨<span>'+t("tamperBanner")+'</span></div>';
   if(myRole()==="employer"&&!hasAdmin())
-    h+='<div class="banner warn">👑<span>'+t("adminWaitClaim")+'</span><button data-act="tab" data-v="rec">'+t("tabRec")+'</button></div>';
+    h+='<div class="banner warn">👑<span>'+t("adminWaitClaim")+'</span><button data-act="gocare" data-v="admin-claim">'+(canClaimAdmin()?t("goClaimAdmin"):t("tabRec"))+'</button></div>';
   if(isAdmin()){
     if(syncCode()&&!codeStrong(syncCode()))
       h+='<div class="banner warn">⚠️<span>'+t("weakCodeBanner")+'</span><button data-act="tab" data-v="rec">'+t("tabRec")+'</button></div>';
@@ -3876,7 +3951,7 @@ function guideHtml(){
     "Di samping nama setiap tugas ada catatan kecil frekuensinya, dibedakan dengan warna: biru = setiap hari (makan malam anak Senin–Jumat, akhir pekan tidak dijadwalkan, ditandai “Senin–Jumat”), ungu = setiap minggu · harinya (hanya tugas mingguan yang mencantumkan hari), merah muda = setiap 2 minggu, kuning = setiap bulan. Tugas setiap 2 minggu dan bulanan tidak punya tanggal tetap, jadi harinya tidak dicantumkan. Sama di halaman Hari ini, Tugas, Kalender, Catatan, dan panduan ini — lihat warna dan tulisannya untuk tahu seberapa sering tugas itu dikerjakan.");
   h+=biRow("✏️🌐","自己寫的內容（休假／特別安排、無照片說明、遞延理由、催促訊息和回覆）可用中文或印尼文寫，對方切換語言就會看到翻譯版：家事常用詞彙（休假、半天、看醫生、買菜、晚餐、魚缸、床單、除螨、廚房、浴室、陽台、鞋櫃、照片、今天、明天、上午、下午等）會自動翻譯，數字和時間保留；翻不了的字會保留原文並標示「原文」。例如「休假半天 10-15:00」切到印尼文是「Libur setengah hari 10-15:00」，日曆格裡也會翻譯。",
     "Tulisan sendiri (libur / acara khusus, alasan tanpa foto, alasan penundaan, pesan pengingat dan balasannya) boleh ditulis dalam bahasa Indonesia atau Mandarin; pihak lain akan melihat terjemahannya saat mengganti bahasa: kosakata rumah tangga umum (libur, setengah hari, periksa ke dokter, belanja bahan makanan, makan malam, akuarium, seprai, anti-tungau, dapur, kamar mandi, balkon, lemari sepatu, foto, hari ini, besok, pagi, sore, dan lain-lain) diterjemahkan otomatis, angka dan jam tetap; kata yang tidak bisa diterjemahkan tetap ditampilkan dan ditandai “Teks asli”. Contohnya tulisan libur setengah hari pukul 10-15:00 akan tampil sama jelasnya dalam bahasa Indonesia, termasuk di kotak kalender.");
-  h+=biRow("☁️","雲端同步：資料表已建好；新版安全強化 SQL 請雇主在 Supabase 執行一次（在「紀錄」頁最下方），執行後重新整理確認「已同步」。要讓雲端通，請用匯出的檔案在 Chrome 開啟並填家戶同步碼（雇主和幫手同一組）；在 Muse 裡面開，外部連線被擋，雲端不會通，畫面會顯示「連不上雲端」——那不是資料表沒建好。沒填同步碼會顯示「未填同步碼」，可到「紀錄」頁最下方補填；同步碼填錯會顯示「同步碼不對」。新使用者（第四個人）或新裝置填對同步碼後，還要等管理員 Linda 在「待辦」或「紀錄」管理員安全中心核對裝置碼批准才能進入，其他雇主不能批准；已批准裝置不用重複審核，管理員換同步碼後填新碼也不用。管理員可在「紀錄」頁看所有人最後登錄時間、撤銷已批准的裝置。",
+  h+=biRow("☁️","雲端同步：資料表已建好；新版安全強化 SQL 請雇主在 Supabase 執行一次（在「紀錄」頁最下方），執行後重新整理確認「已同步」。要讓雲端通，請用匯出的檔案在 Chrome 開啟並填家戶同步碼（雇主和幫手同一組）；在 Muse 裡面開，外部連線被擋，雲端不會通，畫面會顯示「連不上雲端」——那不是資料表沒建好。沒填同步碼會顯示「未填同步碼」，可到「紀錄」頁最下方補填；同步碼填錯會顯示「同步碼不對」。新使用者（第四個人）或新裝置填對同步碼後，還要等管理員 Linda 在「待辦」或「紀錄」管理員安全中心核對裝置碼批准才能進入，其他雇主不能批准；只有管理員尚未認領前，既有雇主帳號的新裝置不用批准，可直接進入認領管理員（不會卡在等一個還不存在的管理員批准），新註冊帳號與幫手仍要批准。已批准裝置不用重複審核，管理員換同步碼後填新碼也不用。管理員可在「紀錄」頁看所有人最後登錄時間、撤銷已批准的裝置。",
     "Sinkronisasi cloud: tabel sudah dibuat; SQL penguatan keamanan versi baru dijalankan majikan sekali di Supabase (di bagian bawah halaman Catatan), lalu muat ulang dan pastikan tampil Tersinkron. Agar cloud terhubung, buka berkas yang diekspor di Chrome dan isi kode sinkronisasi rumah (majikan dan pembantu memakai kode yang sama); jika dibuka di dalam Muse, koneksi luar terblokir dan cloud tidak akan terhubung, layar akan menampilkan “Cloud terputus” — itu bukan karena tabel belum dibuat. Jika kode belum diisi akan tampil “Kode belum diisi” dan bisa diisi di bagian bawah halaman Catatan; jika kode salah akan tampil “Kode salah”. Perangkat baru atau akun baru, setelah kode benar, tetap harus menunggu majikan menyetujui di peninjauan perangkat baru pada halaman Tugas setelah mencocokkan kode perangkat; perangkat yang sudah disetujui tidak perlu ditinjau ulang, juga setelah ganti kode. Majikan bisa mencabut perangkat yang sudah disetujui di halaman Catatan.");
   h+=biRow("🛡️","安全・權限分三級：👑 管理員 Linda 最高權限——批准新使用者／新裝置、看所有人（雇主與幫手）最後登錄時間、停用帳號、撤銷裝置、匯出完整備份、看操作紀錄，而且只有管理員可以設定／修改共同同步碼；👩 其他雇主只能處理工作申請，不能改同步碼、不能批准裝置；🧕 幫手做工作與上傳照片。不認識的申請管理員不要批准。同步碼請用字母加數字 10 位以上（可按「產生強同步碼」），登入失敗 5 次會鎖定該裝置，批准裝置與匯出備份要再輸入雇主密碼；最近登入失敗太多或同步碼太簡單，雇主畫面會跳異常提醒。幫手離職時管理員停用帳號、撤銷全部裝置並更換同步碼。照片只收 JPG／PNG／WebP／GIF／HEIC，上傳時壓縮並去除 EXIF 位置資訊；程序不載入外部腳本，只連家戶的 Supabase，雲端只存加密資料，明文假資料會被拒絕。GitHub 與 Supabase 帳號只屬於管理員 Linda，請開雙重驗證、不要告訴任何人。",
     "Keamanan: perangkat baru atau akun baru harus disetujui majikan di halaman Tugas setelah mencocokkan kode perangkat; jangan setujui permohonan yang tidak dikenal. Majikan bisa mencabut perangkat, melihat catatan operasi, dan mengekspor cadangan lengkap di halaman Catatan; pembantu tidak bisa mengganti kode, menyetujui perangkat, atau mengekspor data. Kode sinkronisasi sebaiknya huruf + angka 10 karakter atau lebih (bisa memakai tombol buat kode kuat); gagal masuk 5 kali mengunci perangkat itu, dan menyetujui perangkat / ekspor cadangan harus memasukkan lagi kata sandi majikan. Jika banyak gagal masuk atau kode terlalu sederhana, layar majikan menampilkan peringatan. Jika pembantu berhenti, majikan bisa menonaktifkan akun, mencabut semua perangkat, dan mengganti kode. Foto hanya JPG/PNG/WebP/GIF/HEIC, dikompres dan info lokasi EXIF dihapus; program tidak memuat skrip luar, hanya terhubung ke Supabase rumah ini, cloud hanya menyimpan data terenkripsi dan data palsu terbuka ditolak. Akun GitHub & Supabase hanya milik majikan, aktifkan verifikasi dua langkah dan jangan beri tahu siapa pun.");
@@ -4043,10 +4118,10 @@ function adminCenterHtml(){
   var ak=adminKey();
   if(!ak){
     if(myRole()!=="employer")return "";
-    return '<div class="admincard"><h2>'+t("adminClaimTitle")+'</h2>'+
+    return '<div class="admincard" id="admin-claim"><h2>'+t("adminClaimTitle")+'</h2>'+
       '<div class="meta" style="line-height:1.65;font-weight:600">'+t("adminClaimNote")+'</div>'+
       (canClaimAdmin()
-        ?'<div class="actions"><button class="abtn sun" data-act="claimadmin">'+t("adminClaimBtn")+'</button></div>'
+        ?'<div class="actions"><button class="abtn sun" id="claim-admin-btn" data-act="claimadmin">'+t("adminClaimBtn")+'</button></div>'
         :'<div class="meta" style="margin-top:8px;font-weight:800">'+t("adminOnlyLinda")+'</div>')+
       '</div>';
   }
@@ -4260,7 +4335,7 @@ function recHtml(){
      '<label>'+t("newPass")+'</label><input id="pw-new" maxlength="128" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false">'+
      '<label>'+t("newPassAgain")+'</label><input id="pw-again" maxlength="128" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false">'+
      '<div class="actions"><button class="abtn primary" data-act="changepass">🔑 '+t("changePassBtn")+'</button></div></div>';
-  h+='<h2 class="sec">☁️ '+t("cloudSec")+'</h2><div class="rowcard">'+
+  h+='<h2 class="sec" id="cloud-sec">☁️ '+t("cloudSec")+'</h2><div class="rowcard">'+
      '<div class="ttl">'+t("cloudStatus")+colon()+cloudStatusText()+'</div>'+
      '<div class="meta">'+t("cloudNote")+'</div>'+
      '<label>'+t("syncCode")+'</label>'+
@@ -5380,7 +5455,7 @@ document.addEventListener("click",function(e){
         Math.max(1,Math.ceil((10*60000-(Date.now()-decidedMs))/60000))));
       return;
     }
-    md.status="pending";md.updatedAt=new Date().toISOString();md.lastSeen=md.updatedAt;
+    md.status="pending";md.source="reapply";md.updatedAt=new Date().toISOString();md.lastSeen=md.updatedAt;
     md.firstSeen=md.updatedAt; /* admin sees this as a fresh request */
     delete md.decidedBy;delete md.decidedAt;
     audit("device_request",me+" · "+(md.code||""),me);
@@ -5410,7 +5485,18 @@ document.addEventListener("click",function(e){
     closeModal();view.tab="rec";render();
     setTimeout(function(){
       var el=document.getElementById(v);
-      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+      if(el){el.scrollIntoView({behavior:"smooth",block:"start"});
+        el.classList.add("flash");
+        setTimeout(function(){el.classList.remove("flash")},1800)}
+      /* 「去補填」 must land ON the sync-code field with the cursor in
+         it — switching to the 紀錄 tab alone looked like no reaction,
+         because the field is far down the page (and the banner is
+         still at the top). Same for the claim card's button. */
+      var focusId=v==="cloud-sec"?"cloud-code":v==="admin-claim"?"claim-admin-btn":null;
+      if(focusId)setTimeout(function(){
+        var inp=document.getElementById(focusId);
+        if(inp)try{inp.focus({preventScroll:true})}catch(e){inp.focus()}
+      },380);
     },60);
   }
   else if(act==="backupsnooze"||act==="twofasnooze"){
