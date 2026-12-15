@@ -405,7 +405,35 @@ button,input,select,textarea{min-width:0;overflow-wrap:break-word}
 details.fold{margin-top:16px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:13px 15px}
 details.fold>summary{font-weight:900;cursor:pointer;line-height:1.5;overflow-wrap:break-word}
 details.fold .foldbody{margin-top:10px}
+details.fold .rowcard{box-shadow:none;border:1.5px solid var(--line)}
+details.fold .rowcard.row-overdue{border-color:#ffc9b8}
+details.fold .rowcard.row-todaydue{border-color:#ffd98a}
 .zone details.fold{box-shadow:none;border:1.5px solid var(--line)}
+/* Categorised work list (today + records, employer and helper alike):
+   each category stays folded with its ❗ unfinished count beside the
+   name; tap to expand for the items and to update them. */
+details.fold.catfold{margin-top:12px}
+details.fold.catfold>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;list-style:none;min-height:44px}
+details.fold.catfold>summary::-webkit-details-marker{display:none}
+details.fold.catfold>summary .catname{font-size:16px}
+details.fold.catfold>summary .cnt{background:var(--sun);color:#5c3d00;border-radius:999px;font-size:12.5px;padding:2px 10px;font-weight:900}
+details.fold.catfold>summary .chev{margin-left:auto;font-size:22px;line-height:1;color:var(--muted);transition:transform .15s}
+details.fold.catfold[open]>summary .chev{transform:rotate(90deg)}
+.tag.unf{background:#ffe0d8;color:#a8321c;font-size:12.5px;padding:4px 11px}
+.tag.alldone{background:var(--soft);color:var(--teal-d);font-size:12.5px;padding:4px 11px}
+details.fold.overduefold{background:#fff0e9;border:2px solid #ffbfa8;box-shadow:none}
+details.fold.overduefold>summary{color:#9c3418}
+details.fold.photofold{box-shadow:var(--shadow);border:1.5px solid #ffd98a;background:var(--soft2);color:#7a5200}
+details.fold.photofold.warn{background:#ffe9e5;border-color:#ffc4b8;color:#8f2b1d}
+details.fold.photofold.good{background:var(--soft);border-color:#a9dcc6;color:var(--teal-d)}
+@media(prefers-color-scheme:dark){
+ details.fold.overduefold{background:#2c1d18;border-color:#6b3a30}
+ details.fold.overduefold>summary{color:#ffb9ab}
+ details.fold.photofold{color:#ffd98a}
+ details.fold.photofold.warn{background:#3d211c;color:#ffb9ab}
+ details.fold.photofold.good{color:#8fe0c2}
+ .tag.unf{background:#4a2620;color:#ffb9ab}
+}
 .photoremind li{padding:0}
 .jumpbtn{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;padding:7px 2px;min-height:40px;color:inherit;font-weight:700}
 .banner .jumpbtn{background:transparent;color:inherit;border-radius:12px;margin:0}
@@ -604,9 +632,9 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  sendNudge:"送出",
  recTitle:"紀錄與匯出",stat3m:"近 3 個月完成率",statDone:"已完成（近3個月）",statMiss:"未完成（近3個月）",
  exportCsv:"⬇️ 匯出清單（Excel CSV）",copyList:"📋 複製清單文字",copied:"已複製！",exportNote:"清單包含近 3 個月每項工作的日期與完成狀態。",
- periodicSec:"全部任務總覽（上次／下次／逾期）",recentSec:"最近完成的紀錄",noneRecent:"還沒有完成紀錄",
+ periodicSec:"全部任務總覽（上次／下次／逾期）",recDaily:"每日工作",recWeekly:"每週工作",recBiweekly:"每兩週工作",recMonthly:"每月工作",recExpandHint:"點開分類看細項（上次／下次／逾期）；❗是逾期＋今天到期還沒完成的數量",recOverdueN:"⚠ 逾期 {n} 項",recTodayN:"● 今天到期 {n} 項",recentSec:"最近完成的紀錄",noneRecent:"還沒有完成紀錄",
  cloudSec:"雲端同步設定",cloudNote:"雲端資料表已建立；下方新版 SQL 是安全強化，請雇主在 Supabase SQL Editor 執行一次，執行後按重新整理確認顯示「已同步」。要讓雲端通，請用匯出的檔案在 Chrome 開啟（在 Muse 裡面開，外部連線被擋，雲端不會通），並填好家戶同步碼（雇主和幫手用同一組）。",
- cloudStatus:"目前狀態",codeFilled:"已填同步碼（不顯示內容）",codeMissing:"尚未填同步碼，請在下面補填",saveCodeSync:"儲存同步碼並立即同步",sqlRef:"SQL（雲端安全強化，雇主執行一次）",goFillCode:"去補填",
+ cloudStatus:"目前狀態",codeFilled:"已填同步碼（不顯示內容）",codeMissing:"尚未填同步碼，請在下面補填",saveCodeSync:"儲存同步碼並立即同步",helperCodeNote:"請向雇主確認目前正在用的同步碼，填在上面這格，再按「儲存同步碼並立即同步」。",helperSetupBanner:"尚未填同步碼，資料先存在這支手機。請向雇主確認目前同步碼，到「紀錄」頁最下方填好。",helperLockedBanner:"同步碼不對，打不開雲端資料，資料先存在這支手機。請向雇主確認目前同步碼，到「紀錄」頁最下方填好。",sqlRef:"SQL（雲端安全強化，雇主執行一次）",goFillCode:"去補填",
  codeJoinNote:"上面這格填「目前正在用的同步碼」：第一次設定、或雇主換好新碼後，其他人跟著填同一組新碼。⚠️ 不要直接在這格填一組全新的碼想換密碼——雲端資料是用舊碼加密的，會打不開。換密碼請用下面「更換同步碼」。",
  changeCodeTitle:"🔐 更換同步碼（換密碼）",
  changeCodeNote:"只有管理員 Linda 可以設定與修改共同同步碼，其他雇主和幫手都不可以。步驟：① 填舊同步碼和新同步碼，按下面按鈕，雲端資料會自動用新碼重新加密，資料不會遺失。② 換好後，請 Bella 和另一位雇主在上面那格填同一組新碼，按「儲存同步碼並立即同步」。③ 大家都顯示「已同步」就完成了。更換時請其他人先不要操作。新碼字母加數字、10 位以上（11、123 這種短連續可以），不要只用名字加年份、生日、電話或 123456 這種長連續。已批准的裝置填新碼後不用重新審核；新裝置仍要管理員批准。",
@@ -788,7 +816,9 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  statusPresumed:"已標記完成（至 12/14）",supersededTag:"舊週期・不列待辦",
  zoneOverdueTitle:"⏰ 歷史遺留・逾期未完成",zoneOverdueNote:"這些是之前沒做完的，補做完勾選即可；一天補一項就好，不用趕。",
  zoneTodayTitle:"☀️ 今天要做的工作",zoneTodayNote:"下面是今天排的工作，做完點左邊圓圈勾選。",
- checkHint:"👆 點左邊圓圈勾選完成；標 📸 After 必填的，要先上傳照片才能勾選。",
+ todayCatNote:"工作按分類收好，❗是還沒完成的數量；點開分類看細項，展開後可勾選／上傳照片更新。",
+ catUnfN:"❗ 未完成 {n} 項",catAllDone:"✅ 全部完成",catNoneUnf:"✅ 無未完成",photoMissingN:"❗ 還差 {n} 項",
+ checkHint:"👆 點開下面的分類看細項；展開後點左邊圓圈勾選完成，標 📸 After 必填的要先上傳照片才能勾選。",
  guideBiBtn:"🌐 中印對照",logoutConfirm:"確定要退出嗎？下次登入要再輸入密碼。",
  errGeneric:"連線或系統出問題，請檢查網路後再試一次。",photoFailAll:"照片讀取失敗，請換一張再試。",
  eventErr:"請先填內容和開始日期。",deferErr:"請先選新日期。",
@@ -838,9 +868,9 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  sendNudge:"Kirim",
  recTitle:"Catatan & ekspor",stat3m:"Selesai 3 bulan terakhir",statDone:"Selesai (3 bln)",statMiss:"Belum selesai (3 bln)",
  exportCsv:"⬇️ Ekspor daftar (Excel CSV)",copyList:"📋 Salin daftar",copied:"Sudah disalin!",exportNote:"Daftar berisi tanggal dan status setiap pekerjaan 3 bulan terakhir.",
- periodicSec:"Ringkasan semua tugas (terakhir / berikutnya / terlambat)",recentSec:"Terakhir selesai",noneRecent:"Belum ada catatan selesai",
+ periodicSec:"Ringkasan semua tugas (terakhir / berikutnya / terlambat)",recDaily:"Pekerjaan harian",recWeekly:"Pekerjaan mingguan",recBiweekly:"Pekerjaan setiap 2 minggu",recMonthly:"Pekerjaan bulanan",recExpandHint:"Ketuk kelompok untuk lihat detail (terakhir / berikutnya / terlambat); ❗ adalah jumlah yang terlambat + jatuh tempo hari ini dan belum selesai",recOverdueN:"⚠ Terlambat {n}",recTodayN:"● Jatuh tempo hari ini {n}",recentSec:"Terakhir selesai",noneRecent:"Belum ada catatan selesai",
  cloudSec:"Pengaturan sinkronisasi cloud",cloudNote:"Tabel cloud sudah dibuat; SQL versi baru di bawah adalah penguatan keamanan, majikan jalankan sekali di SQL Editor Supabase, lalu muat ulang dan pastikan tampil Tersinkron. Agar cloud terhubung, buka berkas yang diekspor di Chrome (jika dibuka di dalam Muse, koneksi luar terblokir dan cloud tidak akan terhubung), lalu isi kode sinkronisasi rumah (majikan dan pembantu memakai kode yang sama).",
- cloudStatus:"Status saat ini",codeFilled:"Kode sudah diisi (tidak ditampilkan)",codeMissing:"Kode belum diisi, silakan isi di bawah",saveCodeSync:"Simpan kode & sinkronkan sekarang",sqlRef:"SQL (penguatan keamanan cloud, majikan jalankan sekali)",goFillCode:"Isi kode",
+ cloudStatus:"Status saat ini",codeFilled:"Kode sudah diisi (tidak ditampilkan)",codeMissing:"Kode belum diisi, silakan isi di bawah",saveCodeSync:"Simpan kode & sinkronkan sekarang",helperCodeNote:"Tanyakan kode sinkronisasi yang sedang dipakai kepada majikan, isi di kotak di atas, lalu ketuk \u201cSimpan kode & sinkronkan sekarang\u201d.",helperSetupBanner:"Kode sinkronisasi belum diisi, data sementara tersimpan di HP ini. Tanyakan kode saat ini kepada majikan, lalu isi di bagian bawah halaman Catatan.",helperLockedBanner:"Kode sinkronisasi salah, data cloud tidak bisa dibuka; data sementara tersimpan di HP ini. Tanyakan kode saat ini kepada majikan, lalu isi di bagian bawah halaman Catatan.",sqlRef:"SQL (penguatan keamanan cloud, majikan jalankan sekali)",goFillCode:"Isi kode",
  codeJoinNote:"Kotak di atas untuk kode yang sedang dipakai: pertama kali mengatur, atau setelah majikan mengganti kode, isi kode baru yang sama di sini lalu sinkronkan.",
  changeCodeTitle:"🔐 Ganti kode sinkronisasi",
  changeCodeNote:"Langkah: ① Isi kode lama dan kode baru, ketuk tombol di bawah; data cloud otomatis dienkripsi ulang dengan kode baru, data tidak hilang. ② Setelah selesai, minta Bella dan majikan lain mengisi kode baru yang sama di kotak di atas lalu sinkronkan. ③ Selesai jika semua menampilkan Tersinkron. Saat mengganti, minta yang lain jangan mengoperasikan dulu. Kode baru huruf + angka, 10 karakter atau lebih (urutan pendek seperti 11, 123 boleh), jangan hanya nama + tahun, tanggal lahir, nomor telepon, atau urutan panjang seperti 123456. Perangkat yang sudah disetujui tidak perlu ditinjau lagi setelah mengisi kode baru; perangkat baru tetap perlu persetujuan majikan.",
@@ -1022,7 +1052,9 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  statusPresumed:"Ditandai selesai (sampai 14/12)",supersededTag:"Minggu lama・tidak masuk daftar",
  zoneOverdueTitle:"⏰ Pekerjaan lama yang terlambat",zoneOverdueNote:"Ini pekerjaan sebelumnya yang belum selesai. Kerjakan menyusul lalu centang; satu per hari saja, tidak perlu terburu-buru.",
  zoneTodayTitle:"☀️ Pekerjaan hari ini",zoneTodayNote:"Di bawah ini pekerjaan terjadwal hari ini. Setelah selesai, ketuk lingkaran di kiri.",
- checkHint:"👆 Ketuk lingkaran di kiri untuk mencentang selesai; yang bertanda 📸 After wajib harus upload foto dulu.",
+ todayCatNote:"Pekerjaan dikelompokkan dan dilipat; ❗ adalah jumlah yang belum selesai. Ketuk kelompok untuk lihat detail, lalu centang / upload foto untuk memperbarui.",
+ catUnfN:"❗ Belum selesai {n}",catAllDone:"✅ Semua selesai",catNoneUnf:"✅ Tidak ada yang tertunda",photoMissingN:"❗ Kurang {n}",
+ checkHint:"👆 Ketuk kelompok di bawah untuk lihat detail; setelah dibuka, ketuk lingkaran di kiri untuk mencentang selesai. Yang bertanda 📸 After wajib harus upload foto dulu.",
  guideBiBtn:"🌐 Mandarin–Indonesia",logoutConfirm:"Yakin keluar? Lain kali masuk harus isi kata sandi lagi.",
  errGeneric:"Koneksi/sistem bermasalah. Periksa jaringan lalu coba lagi.",photoFailAll:"Foto tidak bisa dibaca. Coba foto lain ya.",
  eventErr:"Isi isi acara dan tanggal mulai dulu ya.",deferErr:"Pilih tanggal baru dulu ya.",
@@ -3037,7 +3069,16 @@ function badgeCount(){
   return n;
 }
 /* ===== view state ===== */
-var view={tab:"today",date:todayStr(),calMode:"month",cursor:todayStr().slice(0,7),authMode:"login",authRole:"helper",guideBi:false};
+var view={tab:"today",date:todayStr(),calMode:"month",cursor:todayStr().slice(0,7),authMode:"login",authRole:"helper",guideBi:false,openCats:{}};
+/* Folded categories remember whether the user opened them, so a
+   re-render after checking a task / uploading a photo / syncing does
+   not snap the category shut mid-update. In-memory only. */
+function catOpenAttr(key){return view.openCats[key]?" open":""}
+function unfTagHtml(unf,done,total){
+  if(unf>0)return '<span class="tag unf">'+t("catUnfN").replace("{n}",unf)+'</span>';
+  if(total&&done===total)return '<span class="tag alldone">'+t("catAllDone")+'</span>';
+  return '<span class="tag alldone">'+t("catNoneUnf")+'</span>';
+}
 function toast(msg){var el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");
   clearTimeout(el._t);
   el._t=setTimeout(function(){el.classList.remove("show")},
@@ -3160,10 +3201,12 @@ function navBtn(tab,ic,label,badge){
     (badge?'<span class="badge">'+badge+'</span>':"")+'</button>';
 }
 function cloudBannerHtml(noBtn){
+  /* signed-in helper: short banner only — no SQL/Chrome technical text */
+  var helperView=!!(myUser()&&myRole()==="helper");
   if(syncState==="nocode")
-    return '<div class="banner warn">⚠️<span>'+t("setupBanner")+'</span>'+(noBtn?"":'<button data-act="gocare" data-v="cloud-sec">'+t("goFillCode")+'</button>')+'</div>';
+    return '<div class="banner warn">⚠️<span>'+t(helperView?"helperSetupBanner":"setupBanner")+'</span>'+(noBtn?"":'<button data-act="gocare" data-v="cloud-sec">'+t("goFillCode")+'</button>')+'</div>';
   if(syncState==="locked")
-    return '<div class="banner warn">🔒<span>'+t("lockedBanner")+'</span>'+(noBtn?"":'<button data-act="gocare" data-v="cloud-sec">'+t("goFillCode")+'</button>')+'</div>';
+    return '<div class="banner warn">🔒<span>'+t(helperView?"helperLockedBanner":"lockedBanner")+'</span>'+(noBtn?"":'<button data-act="gocare" data-v="cloud-sec">'+t("goFillCode")+'</button>')+'</div>';
   if(syncState==="offline")
     return '<div class="banner info">📴<span>'+t("offlineBanner")+'</span>'+(noBtn?"":'<button data-act="refresh">'+t("refresh")+'</button>')+'</div>';
   return "";
@@ -3559,8 +3602,15 @@ function photoReminderHtml(){
       '</span><span class="pr-status">'+status+" ›</span></button></li>";
   }).join("");
   var note=missing.length?'<div class="pr-note">'+t(late?"photoRemindNoteLate":"photoRemindNoteBefore")+"</div>":"";
-  return '<div class="banner photoremind '+cls+'"><div class="pr-title">'+title+" "+
-    par((occs.length-missing.length)+"/"+occs.length)+"</div>"+note+"<ul>"+items+"</ul></div>";
+  /* Folded like the work categories: the summary keeps the reminder
+     and the ❗ missing count visible; expand for the list. */
+  return '<details class="fold catfold photofold '+cls+'" data-cat="photoremind"'+catOpenAttr("photoremind")+
+    '><summary><span class="catname">'+title+'</span><span class="cnt">'+
+    (occs.length-missing.length)+"/"+occs.length+'</span>'+
+    (missing.length?'<span class="tag unf">'+t("photoMissingN").replace("{n}",missing.length)+'</span>'
+                   :'<span class="tag alldone">'+t("catAllDone")+'</span>')+
+    '<span class="chev">›</span></summary><div class="foldbody photoremind">'+note+
+    "<ul>"+items+"</ul></div></details>";
 }
 /* 16:30 reminder mechanism: while the page is open, crossing 16:30 flips
    the reminder banner to its late state without a reload, and the helper
@@ -3800,25 +3850,51 @@ function dayHtml(dateStr){
   if(isToday)h+=photoReminderHtml();
   if(shown.some(function(o){return !o.done&&!o.skipped}))
     h+='<div class="checkhint">'+t("checkHint")+'</div>';
-  function sec(title,icon,list,showDate){
+  /* Categorised, folded work list — same for employer and helper:
+     daily / weekly / biweekly / monthly, each folded with its ❗
+     unfinished count beside the name; expand to see the items and
+     update them (check / upload photos / nudge). */
+  function catFold(key,title,icon,list,showDate){
     if(!list.length)return"";
-    return '<h2 class="sec">'+icon+" "+title+' <span class="cnt">'+list.filter(function(o){return o.done}).length+"/"+list.length+'</span></h2>'+
-      '<div class="grid">'+list.map(function(o){return taskCardHtml(o,{showDate:showDate})}).join("")+'</div>';
+    var doneN=list.filter(function(o){return o.done}).length;
+    var unf=list.filter(function(o){return isUnfinished(o)}).length;
+    return '<details class="fold catfold" data-cat="day-'+key+'"'+catOpenAttr("day-"+key)+
+      '><summary><span class="catname">'+icon+" "+title+'</span>'+
+      '<span class="cnt">'+doneN+"/"+list.length+'</span>'+
+      (dateStr<=td?unfTagHtml(unf,doneN,list.length):"")+
+      '<span class="chev">›</span></summary><div class="foldbody"><div class="grid">'+
+      list.map(function(o){return taskCardHtml(o,{showDate:showDate})}).join("")+
+      '</div></div></details>';
   }
   if(overdue.length){
-    h+=zoneHtml("overdue",t("zoneOverdueTitle"),t("zoneOverdueNote"),
-      overdue.filter(function(o){return o.done}).length+"/"+overdue.length,
+    var odDone=overdue.filter(function(o){return o.done}).length;
+    var odUnf=overdue.filter(function(o){return isUnfinished(o)}).length;
+    h+='<details class="fold catfold overduefold" data-cat="day-overdue"'+catOpenAttr("day-overdue")+
+      '><summary><span class="catname">'+t("zoneOverdueTitle")+'</span>'+
+      '<span class="cnt">'+odDone+"/"+overdue.length+'</span>'+
+      unfTagHtml(odUnf,odDone,overdue.length)+
+      '<span class="chev">›</span></summary><div class="foldbody">'+
+      '<div class="zone-note">'+t("zoneOverdueNote")+'</div>'+
       '<div class="grid" style="margin-top:10px">'+
         overdue.map(function(o){return taskCardHtml(o,{showDate:true})}).join("")+'</div>'+
-      (isToday?catchupHtml(false,true):""));
+      (isToday?catchupHtml(false,true):"")+'</div></details>';
   }
-  var dayInner=sec(t("dailySec"),"☀️",daily)+sec(t("weeklySec"),"🗓️",weekly)+sec(t("bigSec"),"✨",interval);
+  var biweekly=interval.filter(function(o){return o.task.interval===14});
+  var monthly=interval.filter(function(o){return o.task.interval!==14});
+  var dayInner=catFold("daily",t("dailySec"),"☀️",daily)+
+    catFold("weekly",t("weeklySec"),"🗓️",weekly)+
+    catFold("biweekly",t("recBiweekly"),"🔁",biweekly)+
+    catFold("monthly",t("recMonthly"),"🌙",monthly);
   if(dayInner){
     var dayList=daily.concat(weekly,interval);
-    h+=zoneHtml("today",
-      isToday?t("zoneTodayTitle"):("☀️ "+t("dayTasks")+" · "+niceDate(dateStr)),
-      isToday?t("zoneTodayNote"):"",
-      dayList.filter(function(o){return o.done}).length+"/"+dayList.length,dayInner);
+    var dayDone=dayList.filter(function(o){return o.done}).length;
+    var dayUnf=dayList.filter(function(o){return isUnfinished(o)}).length;
+    h+='<section class="zone zone-today"><div class="zone-head"><div class="zone-title">'+
+      (isToday?t("zoneTodayTitle"):("☀️ "+t("dayTasks")+" · "+niceDate(dateStr)))+
+      ' <span class="cnt">'+dayDone+"/"+dayList.length+'</span>'+
+      (dateStr<=td?unfTagHtml(dayUnf,dayDone,dayList.length):"")+'</div>'+
+      (dateStr<=td?'<div class="zone-note">'+t("todayCatNote")+'</div>':"")+
+      '</div>'+dayInner+'</section>';
   }
   if(!occs.length&&!overdue.length)h+='<div class="empty" style="margin-top:16px"><span class="big">🌈</span>'+t("noneUnfinished")+'</div>';
   if(isToday){
@@ -4378,6 +4454,9 @@ function adminCenterHtml(){
   return h;
 }
 function retentionCardHtml(){
+  /* photo retention / auto-cleanup stats are employer-side management;
+     the helper does not see this section on the 紀錄 page */
+  if(myRole()!=="employer")return "";
   var st=photoStats(),c=care();
   var h='<h2 class="sec" id="care-retention">'+t("retentionTitle")+'</h2><div class="rowcard">'+
     '<div class="meta" style="line-height:1.65">'+t("retentionNote")+'</div>'+
@@ -4473,10 +4552,9 @@ function recHtml(){
   h+=adminCenterHtml();
   h+=retentionCardHtml();
 
-  h+='<h2 class="sec">✨ '+t("periodicSec")+'</h2>'+schedLegendHtml()+'<div class="list" style="margin-top:10px">';
-  TASKS.forEach(function(task){
+  /* one task row in the records overview (shared by both views) */
+  function recTaskRowHtml(task){
     var sch=taskSchedule(task);
-    var dayTag="";
     var deferTag=(task.cat==="interval"&&intervalInfo(task).defer)
       ?' <span class="tag defer">↪️ '+t("deferredTag")+'</span>':"";
     var histDates=[];
@@ -4488,25 +4566,49 @@ function recHtml(){
     var hist=histDates.slice(-6);
     if(sch.last&&sch.last.presumed&&(!hist.length||hist[hist.length-1]<sch.last.date))
       hist=hist.concat([sch.last.date+"🧪"]).slice(-6);
-    h+='<div class="rowcard'+(sch.overdueDays>0?" row-overdue":sch.inDays===0?" row-todaydue":"")+
-       '"><div class="ttl">'+task.icon+" "+esc(taskName(task))+freqTagHtml(task)+
-       dayTag+deferTag+'</div>'+
+    return '<div class="rowcard'+(sch.overdueDays>0?" row-overdue":sch.inDays===0?" row-todaydue":"")+
+       '"><div class="ttl">'+task.icon+" "+esc(taskName(task))+freqTagHtml(task)+deferTag+'</div>'+
        schedHtml(task)+
        (hist.length?'<div class="chips">'+hist.map(function(d){
           var md=lang==="id"?d.slice(8,10)+"/"+d.slice(5,7):d.slice(5,10).replace("-","/");
           return '<span class="chip">✓ '+md+(d.indexOf("🧪")>=0?" 🧪":"")+'</span>'}).join("")+'</div>':"")+
        '</div>';
+  }
+  h+='<h2 class="sec">✨ '+t("periodicSec")+'</h2>'+schedLegendHtml();
+  /* Records work list as expandable categories — daily / weekly /
+     biweekly / monthly — for employer and helper alike, each tapped
+     open for its items so the page stays short. The ❗ unfinished
+     count (overdue + due today, not yet done) sits on the closed
+     summary so nothing urgent hides inside a collapsed group. */
+  h+='<div class="schedlegend">'+t("recExpandHint")+'</div>';
+  [["daily","☀️","recDaily",function(x){return x.cat==="daily"}],
+   ["weekly","🗓️","recWeekly",function(x){return x.cat==="weekly"}],
+   ["biweekly","🔁","recBiweekly",function(x){return x.cat==="interval"&&x.interval===14}],
+   ["monthly","🌙","recMonthly",function(x){return x.cat==="interval"&&x.interval!==14}]
+  ].forEach(function(g){
+    var items=TASKS.filter(g[3]);
+    if(!items.length)return;
+    var unf=items.filter(function(x){var sc=taskSchedule(x);
+      return sc.overdueDays>0||sc.inDays===0}).length;
+    h+='<details class="fold catfold" data-cat="rec-'+g[0]+'"'+catOpenAttr("rec-"+g[0])+
+       '><summary><span class="catname">'+g[1]+" "+t(g[2])+'</span>'+
+       '<span class="cnt">'+items.length+'</span>'+
+       unfTagHtml(unf,0,items.length)+
+       '<span class="chev">›</span></summary><div class="foldbody"><div class="list">'+
+       items.map(recTaskRowHtml).join("")+'</div></div></details>';
   });
-  h+='</div>';
 
   var recent=Object.keys(state.records).map(function(k){return{occId:k,rec:state.records[k]}})
     .filter(function(x){return x.rec.doneDate&&!x.rec.skipped&&!x.rec.seeded})
     .sort(function(a,b){return (b.rec.doneAt||"")<(a.rec.doneAt||"")?-1:1}).slice(0,15);
-  h+='<h2 class="sec">✅ '+t("recentSec")+'</h2>';
-  h+=recent.length?'<div class="grid">'+recent.map(function(x){
+  var recentBody=recent.length?'<div class="grid">'+recent.map(function(x){
         var o=occById(x.occId);return o?taskCardHtml(o,{showDate:true}):"";
       }).join("")+'</div>'
     :'<div class="empty"><span class="big">🌱</span>'+t("noneRecent")+'</div>';
+  h+='<details class="fold catfold" data-cat="rec-recent"'+catOpenAttr("rec-recent")+
+     '><summary><span class="catname">✅ '+t("recentSec")+'</span>'+
+     '<span class="cnt">'+recent.length+'</span><span class="chev">›</span></summary>'+
+     '<div class="foldbody">'+recentBody+'</div></details>';
 
   var histTotal=0;
   TASKS.forEach(function(x){histTotal+=(x.history||[]).length});
@@ -4558,6 +4660,21 @@ function recHtml(){
      '<label>'+t("newPassAgain")+'</label><input id="pw-again" maxlength="128" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false">'+
      '<div class="err" id="pw-err"></div>'+
      '<div class="actions"><button class="abtn primary" data-act="changepass">🔑 '+t("changePassBtn")+'</button></div></div>';
+  /* Cloud sync settings are employer-side management: the helper does
+     not see this section. Only when her stored code is missing/wrong
+     (nocode/locked) does a minimal code-entry card appear at the
+     bottom of 紀錄 so she can enter the current code the employer
+     gives her — no SQL, no change-code, no technical notes. */
+  if(myRole()==="helper"){
+    if(syncState==="nocode"||syncState==="locked")
+      h+='<h2 class="sec" id="cloud-sec">☁️ '+t("syncCode")+'</h2><div class="rowcard">'+
+       '<div class="ttl">'+t("cloudStatus")+colon()+cloudStatusText()+'</div>'+
+       '<label>'+t("syncCode")+'</label>'+
+       '<input id="cloud-code" maxlength="128" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" value="'+esc(cloudCodeDraft)+'" placeholder="'+t("syncCodePh")+'">'+
+       '<div class="writehint">'+t("helperCodeNote")+'</div>'+
+       '<div class="actions"><button class="abtn primary" data-act="savecode">☁️ '+t("saveCodeSync")+'</button>'+
+       '<button class="abtn" data-act="refresh">🔄 '+t("refresh")+'</button></div></div>';
+  }else
   h+='<h2 class="sec" id="cloud-sec">☁️ '+t("cloudSec")+'</h2><div class="rowcard">'+
      '<div class="ttl">'+t("cloudStatus")+colon()+cloudStatusText()+'</div>'+
      '<div class="meta">'+t("cloudNote")+'</div>'+
@@ -5162,6 +5279,11 @@ function compressImage(file){
 }
 
 /* ===== global actions ===== */
+document.addEventListener("toggle",function(e){
+  var el=e.target;
+  if(el&&el.getAttribute&&el.getAttribute("data-cat"))
+    view.openCats[el.getAttribute("data-cat")]=!!el.open;
+},true);
 document.addEventListener("input",function(e){
   if(!e.target||e.target.id!=="audit-q")return;
   var q=(e.target.value||"").trim().toLowerCase(),shown=0;
@@ -5196,7 +5318,13 @@ document.addEventListener("click",function(e){
   else if(act==="jumptask"){
     var jump=function(){
       var el=document.getElementById("tc-"+String(occId).replace("@","-"));
-      if(el){el.scrollIntoView({behavior:"smooth",block:"center"});
+      if(el){
+        /* the card may sit inside a folded category: open it first */
+        var p=el.parentElement;
+        while(p){if(p.tagName==="DETAILS"){p.open=true;
+          if(p.getAttribute("data-cat"))view.openCats[p.getAttribute("data-cat")]=true}
+          p=p.parentElement}
+        el.scrollIntoView({behavior:"smooth",block:"center"});
         el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},1600);return true}
       return false;
     };
