@@ -635,6 +635,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  reapplyWait:"剛被不批准／撤銷，請等 {n} 分鐘再重新申請；若管理員按錯，請她在「紀錄」裝置清單直接重新批准。",
  waitTitle:"等管理員批准 🔐",
  waitBody:"這台裝置還沒被管理員批准，所以還不能進入。請管理員 Linda 在已批准的裝置打開「待辦」或「紀錄」的管理員安全中心，核對裝置碼後批准。批准後這個畫面會自動進入，不用重新登入；也可以按下面按鈕重新整理狀態。若這台是管理員本人換的新裝置、她舊的已批准裝置都不能用，請另一位雇主在「待辦」核對裝置碼後批准這一台幫她恢復。",
+ waitBodyHelper:"請把上面的裝置碼告訴管理員 Linda，等她批准。批准後會自動進入，不用重新登入。",
  waitRejectedTitle:"管理員沒有批准這台裝置",
  waitRejectedBody:"這台裝置不能進入。若你是家人或幫手、管理員按錯了，請聯絡管理員：她可以在「紀錄」的裝置清單直接重新批准，或你等 10 分鐘後按下面「重新申請」。",
  waitRevokedBody:"這台裝置的批准已被管理員撤銷，不能再進入。若需要重新使用，請聯絡管理員：她可以在「紀錄」的裝置清單直接重新批准，或你等 10 分鐘後按下面「重新申請」。",
@@ -655,25 +656,26 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  backupBtn:"⬇️ 匯出完整備份（JSON）",
  backupNote:"備份含全部工作紀錄、照片與帳號資料，並已用同步碼加密，只能管理員匯出、要再輸入管理員密碼確認。請存放在安全的地方，不要傳給陌生人；還原時需要同步碼，請分開保存。",
  backupDone:"備份已匯出 ⬇️ 請妥善保存，不要外傳",
- auditSec:"🧾 操作紀錄（最近 60 筆）",auditNone:"還沒有操作紀錄",
+ auditSec:"🧾 歷史記錄・操作紀錄（可搜尋）",auditNone:"還沒有操作紀錄",auditSearchPh:"搜尋歷史記錄：輸入用戶名、姓名或「刪除用戶」",auditSearchNote:"預設顯示最近 60 筆；輸入關鍵字可搜尋全部歷史記錄，刪除過的用戶在這裡查。",auditNoMatch:"找不到符合的歷史記錄",
  photoTypeErr:"有檔案不是允許的照片格式（只收 JPG／PNG／WebP／GIF／HEIC，單張 15MB 以內），已略過",
  copySql:"複製 SQL",accountSec:"帳號",
  errLoginBad:"用戶名或密碼不對，請再試一次",errDisabled:"這個帳號已被管理員停用，不能登入。若是誤會請聯絡管理員。",
  codeStoredHint:"這台裝置已儲存同步碼，留空就用已儲存的；換新裝置才需要填。",
  tamperBanner:"🚨 雲端資料格式異常（不是加密格式），程序已拒絕載入，避免假資料混入。本機資料還在。請不要填陌生人給的碼；雇主請檢查 Supabase，並用「更換同步碼」或備份還原。",
  genCodeBtn:"🎲 產生強同步碼",genCodeToast:"已產生強同步碼並填好。請抄下來，只告訴 Bella 和另一位雇主，不要傳到公開群組。只有管理員能換碼。",
- stepUpTitle:"🔐 請再輸入你的密碼確認",stepUpBody:"這是敏感操作（批准新使用者／新裝置、移交管理員、匯出備份、停用帳號），就算手機已登入也要再確認一次密碼，防止別人拿你的手機操作。",
+ stepUpTitle:"🔐 請再輸入你的密碼確認",stepUpBody:"這是敏感操作（批准新使用者／新裝置、移交管理員、匯出備份、停用或刪除用戶），就算手機已登入也要再確認一次密碼，防止別人拿你的手機操作。",
  stepUpBtn:"確認密碼",stepUpBad:"密碼不對，已取消操作。",
  changePassTitle:"🔑 更換我的密碼",changePassNote:"新密碼至少 8 位、字母加數字（11、123 這種短連續可以）；不要只用名字加年份、生日、電話或 123456 這種長連續，也不要跟同步碼、GitHub 或 Supabase 密碼相同。更換後，你其他裝置的登入會被撤銷，要重新申請管理員批准（這台裝置不用）。",
  oldPass:"舊密碼",newPass:"新密碼（至少 8 位，字母加數字）",newPassAgain:"再填一次新密碼",changePassBtn:"更換密碼",
  errPassFill:"請填舊密碼、新密碼，並再填一次新密碼",errPassSame:"新密碼不能和舊密碼相同",errPassMismatch:"兩次填的新密碼不一樣",
  errPassWeak:"新密碼還差一點：至少 8 位、字母加數字。",errPassSameCode:"新密碼不能跟同步碼相同，請換一組不同的。",errSecretPassPrefix:"新密碼",errSecretCodePrefix:"新同步碼",errSecretShort:"還差一點：至少 {n} 位（目前 {m} 位），字母加數字。",errSecretNoLetter:"還差一點：要包含英文字母（字母加數字）。",errSecretNoDigit:"還差一點：要包含數字（字母加數字）。",errSecretSeq:"還差一點：不要用 6 位以上連續字母或數字（如 123456、abcdef）；短的連續如 11、123 可以。",errSecretRepeat:"還差一點：不要把同一個字元重複 6 次以上（如 111111）。",errSecretCommon:"還差一點：不要只用名字或常見字加數字（如 linda、mama、password 加年份）；多加幾個字母或一個詞就可以。",errSecretDate:"還差一點：不要用生日或電話號碼當主要內容；多加幾個字母或一個詞就可以。",errOldPassWrong:"舊密碼不對，沒有更換。",
  changePassOk:"✅ 密碼已更換。你其他裝置需要重新申請批准。",changePassConfirm:"確定更換密碼嗎？更換後你其他裝置會被撤銷登入。",
- usersSec:"👥 帳號管理（只有管理員看得到）",usersNote:"幫手離職、手機遺失或帳號外流時，管理員停用帳號並撤銷她的全部裝置，再用下方「更換同步碼」換新碼，三件事一起做才完整。管理員帳號不能停用；管理員只能移交給雇主帳號。",
+ usersSec:"👥 帳號管理（只有管理員看得到）",usersNote:"幫手離職、手機遺失或帳號外流時，管理員停用帳號並撤銷她的全部裝置，再用下方「更換同步碼」換新碼，三件事一起做才完整。管理員帳號不能停用；管理員只能移交給雇主帳號。測試帳號或不再需要的用戶，管理員可直接「刪除用戶」：刪除後她不再出現在用戶與裝置列表、不能再登入，只有下方「歷史記錄・操作紀錄」查得到刪除紀錄。",
  userDisable:"🚫 停用帳號",userEnable:"✅ 重新啟用",userDisabledTag:"🚫 已停用",userActiveTag:"✅ 使用中",youTag:"（你）",
  userDisableConfirm:"停用這個帳號嗎？她的全部裝置會同時被撤銷，不能再登入。之後還可以重新啟用。停用後系統會提醒你更換同步碼（舊碼她知道，換碼才完整）。",
  userEnableConfirm:"重新啟用這個帳號嗎？她仍要用已批准的裝置、或重新申請裝置批准才能進入。",
  userDisabledToast:"🚫 帳號已停用，裝置已撤銷",userEnabledToast:"✅ 帳號已重新啟用",
+ userDelete:"🗑 刪除用戶",userDeleteConfirm:"確定刪除用戶 {name} 嗎？刪除後她不會再出現在用戶與裝置列表，也不能再登入；只有「歷史記錄・操作紀錄」查得到這筆刪除紀錄（姓名、身分、最後登錄）。她做過的工作紀錄與照片不會被刪。這個用戶名之後可以重新註冊，但要管理員重新批准。若她知道共同同步碼，刪除後請再用下方「更換同步碼」換新碼。",userDeletedToast:"🗑 用戶已刪除，列表不再顯示；歷史記錄可查",
  checklistTitle:"✅ 雇主安全清單（程序外也要做）",
  checklist:["GitHub 和 Supabase 只用你自己的帳號，開雙重驗證（2FA），密碼不要跟同步碼或程序密碼相同，也不要告訴任何人——這兩個被拿走，別人就能改程序或刪資料庫。",
  "共同同步碼只有管理員 Linda 能設定與修改，只告訴 Bella 和另一位雇主，不要貼公開群組／社群；幫手離職或手機遺失，管理員立刻停用帳號、撤銷裝置、更換同步碼。",
@@ -867,6 +869,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  reapplyWait:"Baru saja tidak disetujui/dicabut; tunggu {n} menit sebelum memohon lagi. Jika admin salah tekan, minta dia menyetujui lagi langsung dari daftar perangkat di Catatan.",
  waitTitle:"Menunggu persetujuan admin 🔐",
  waitBody:"Perangkat ini belum disetujui admin, jadi belum bisa masuk. Minta admin Linda membuka halaman Tugas atau pusat keamanan admin di Catatan pada perangkat yang sudah disetujui, lalu menyetujui setelah mencocokkan kode perangkat. Setelah disetujui, layar ini otomatis masuk tanpa perlu masuk lagi; kamu juga bisa menekan tombol di bawah untuk memuat ulang status. Jika ini perangkat baru admin sendiri dan perangkat lamanya tidak bisa dipakai, minta majikan lain menyetujui perangkat ini di halaman Tugas setelah mencocokkan kode perangkat.",
+ waitBodyHelper:"Beritahu kode perangkat di atas kepada admin Linda dan tunggu persetujuannya. Setelah disetujui, kamu otomatis masuk tanpa perlu masuk lagi.",
  waitRejectedTitle:"Admin tidak menyetujui perangkat ini",
  waitRejectedBody:"Perangkat ini tidak bisa masuk. Jika kamu keluarga atau pembantu dan admin salah tekan, hubungi admin: dia bisa menyetujui lagi langsung dari daftar perangkat di Catatan, atau tunggu 10 menit lalu tekan Memohon lagi di bawah.",
  waitRevokedBody:"Persetujuan perangkat ini sudah dicabut admin, tidak bisa masuk lagi. Jika perlu memakai lagi, hubungi admin: dia bisa menyetujui lagi langsung dari daftar perangkat di Catatan, atau tunggu 10 menit lalu tekan Memohon lagi di bawah.",
@@ -887,25 +890,26 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  backupBtn:"⬇️ Ekspor cadangan lengkap (JSON)",
  backupNote:"Cadangan berisi semua catatan, foto, dan data akun, terenkripsi dengan kode sinkronisasi; hanya majikan yang bisa mengekspor dengan konfirmasi kata sandi lagi. Simpan di tempat aman; pemulihan perlu kode sinkronisasi, simpan terpisah.",
  backupDone:"Cadangan sudah diekspor ⬇️ Simpan baik-baik, jangan disebarkan",
- auditSec:"🧾 Catatan operasi (60 terakhir)",auditNone:"Belum ada catatan operasi",
+ auditSec:"🧾 Riwayat・Catatan operasi (bisa dicari)",auditNone:"Belum ada catatan operasi",auditSearchPh:"Cari riwayat: nama pengguna, nama, atau \"Pengguna dihapus\"",auditSearchNote:"Menampilkan 60 terakhir; ketik kata kunci untuk mencari semua riwayat — pengguna yang sudah dihapus dicari di sini.",auditNoMatch:"Tidak ada riwayat yang cocok",
  photoTypeErr:"Ada berkas yang bukan format foto yang diizinkan (hanya JPG/PNG/WebP/GIF/HEIC, maks 15MB per foto), dilewati",
  copySql:"Salin SQL",accountSec:"Akun",
  errLoginBad:"Nama pengguna atau kata sandi salah, coba lagi",errDisabled:"Akun ini sudah dinonaktifkan majikan dan tidak bisa masuk. Hubungi majikan jika ini keliru.",
  codeStoredHint:"Kode sinkronisasi sudah tersimpan di perangkat ini; kosongkan untuk memakai yang tersimpan. Hanya perangkat baru yang perlu mengisi.",
  tamperBanner:"🚨 Format data cloud tidak normal (bukan format terenkripsi), program menolak memuatnya agar data palsu tidak masuk. Data di HP ini masih ada. Jangan isi kode dari orang asing; majikan periksa Supabase dan gunakan ganti kode atau pulihkan dari cadangan.",
  genCodeBtn:"🎲 Buat kode sinkronisasi kuat",genCodeToast:"Kode kuat sudah dibuat dan terisi. Catat baik-baik, hanya beri tahu Bella dan majikan lain, jangan kirim ke grup publik.",
- stepUpTitle:"🔐 Masukkan lagi kata sandimu",stepUpBody:"Ini operasi sensitif (menyetujui perangkat / ekspor cadangan / menonaktifkan akun). Walaupun sudah masuk, kata sandi harus dikonfirmasi lagi agar orang lain tidak memakai HP-mu.",
+ stepUpTitle:"🔐 Masukkan lagi kata sandimu",stepUpBody:"Ini operasi sensitif (menyetujui perangkat / ekspor cadangan / menonaktifkan atau menghapus pengguna). Walaupun sudah masuk, kata sandi harus dikonfirmasi lagi agar orang lain tidak memakai HP-mu.",
  stepUpBtn:"Konfirmasi kata sandi",stepUpBad:"Kata sandi salah, operasi dibatalkan.",
  changePassTitle:"🔑 Ganti kata sandi saya",changePassNote:"Kata sandi baru minimal 8 karakter, huruf + angka (urutan pendek seperti 11, 123 boleh); jangan hanya nama + tahun, tanggal lahir, nomor telepon, atau urutan panjang seperti 123456, dan jangan sama dengan kode sinkronisasi. Setelah diganti, perangkat lain milikmu akan dicabut dan harus memohon persetujuan majikan lagi (perangkat ini tidak).",
  oldPass:"Kata sandi lama",newPass:"Kata sandi baru (min. 8, huruf + angka)",newPassAgain:"Isi lagi kata sandi baru",changePassBtn:"Ganti kata sandi",
  errPassFill:"Isi kata sandi lama, kata sandi baru, dan isi lagi kata sandi baru",errPassSame:"Kata sandi baru tidak boleh sama dengan yang lama",errPassMismatch:"Dua isian kata sandi baru tidak sama",
  errPassWeak:"Kata sandi baru kurang sedikit: minimal 8 karakter, huruf + angka.",errPassSameCode:"Kata sandi baru tidak boleh sama dengan kode sinkronisasi, pakai yang berbeda.",errSecretPassPrefix:"Kata sandi baru ",errSecretCodePrefix:"Kode sinkronisasi baru ",errSecretShort:"kurang sedikit: minimal {n} karakter (sekarang {m}), huruf + angka.",errSecretNoLetter:"kurang sedikit: harus ada huruf (huruf + angka).",errSecretNoDigit:"kurang sedikit: harus ada angka (huruf + angka).",errSecretSeq:"kurang sedikit: jangan pakai 6 huruf/angka berurutan atau lebih (mis. 123456, abcdef); urutan pendek seperti 11, 123 boleh.",errSecretRepeat:"kurang sedikit: jangan ulangi karakter yang sama 6 kali atau lebih (mis. 111111).",errSecretCommon:"kurang sedikit: jangan hanya nama/kata umum + angka (mis. linda, mama, password + tahun); tambahkan beberapa huruf atau satu kata lagi.",errSecretDate:"kurang sedikit: jangan pakai tanggal lahir / nomor telepon sebagai isi utama; tambahkan beberapa huruf atau satu kata lagi.",errOldPassWrong:"Kata sandi lama salah, tidak diganti.",
  changePassOk:"✅ Kata sandi sudah diganti. Perangkat lain milikmu harus memohon persetujuan lagi.",changePassConfirm:"Yakin mengganti kata sandi? Perangkat lain milikmu akan dicabut.",
- usersSec:"👥 Pengelolaan akun (hanya admin)",usersNote:"Jika pembantu berhenti, HP hilang, atau akun bocor: nonaktifkan akun, cabut semua perangkatnya, lalu ganti kode sinkronisasi di bawah — ketiganya bersamaan baru lengkap. Tidak bisa menonaktifkan diri sendiri atau majikan terakhir.",
+ usersSec:"👥 Pengelolaan akun (hanya admin)",usersNote:"Jika pembantu berhenti, HP hilang, atau akun bocor: nonaktifkan akun, cabut semua perangkatnya, lalu ganti kode sinkronisasi di bawah — ketiganya bersamaan baru lengkap. Admin tidak bisa dinonaktifkan. Akun uji atau pengguna yang tidak diperlukan lagi bisa dihapus admin lewat \"Hapus pengguna\": setelah dihapus dia tidak muncul lagi di daftar pengguna & perangkat dan tidak bisa masuk; hanya catatan penghapusan yang bisa dicari di \"Riwayat・Catatan operasi\" di bawah.",
  userDisable:"🚫 Nonaktifkan akun",userEnable:"✅ Aktifkan lagi",userDisabledTag:"🚫 Dinonaktifkan",userActiveTag:"✅ Aktif",youTag:"(kamu)",
  userDisableConfirm:"Nonaktifkan akun ini? Semua perangkatnya akan dicabut dan tidak bisa masuk lagi. Nanti bisa diaktifkan kembali.",
  userEnableConfirm:"Aktifkan lagi akun ini? Dia tetap harus memakai perangkat yang disetujui atau memohon persetujuan perangkat lagi.",
  userDisabledToast:"🚫 Akun dinonaktifkan, perangkat dicabut",userEnabledToast:"✅ Akun diaktifkan lagi",
+ userDelete:"🗑 Hapus pengguna",userDeleteConfirm:"Yakin menghapus pengguna {name}? Setelah dihapus dia tidak muncul lagi di daftar pengguna & perangkat dan tidak bisa masuk; hanya catatan penghapusan ini yang bisa dicari di Riwayat・Catatan operasi (nama, peran, masuk terakhir). Catatan pekerjaan & fotonya tidak ikut terhapus. Nama pengguna ini nanti bisa didaftarkan lagi, tetapi harus disetujui admin lagi. Jika dia tahu kode sinkronisasi bersama, ganti kode baru setelah menghapus.",userDeletedToast:"🗑 Pengguna sudah dihapus, tidak tampil di daftar; bisa dicari di riwayat",
  checklistTitle:"✅ Daftar keamanan majikan (di luar program juga)",
  checklist:["GitHub dan Supabase hanya akunmu sendiri, aktifkan verifikasi dua langkah (2FA), kata sandinya jangan sama dengan kode sinkronisasi dan jangan beri tahu siapa pun.",
  "Kode sinkronisasi hanya untuk Bella dan majikan lain, jangan tempel di grup publik; jika pembantu berhenti atau HP hilang, segera nonaktifkan akun, cabut perangkat, dan ganti kode.",
@@ -1420,7 +1424,7 @@ function seedHistory(st){
   return added;
 }
 function defaultState(){
-  var st={users:{},records:{},requests:[],nudges:[],events:[],devices:{},audit:[],deleted:{requests:[],events:[]},care:defaultCare(),v:1,startedAt:new Date().toISOString()};
+  var st={users:{},records:{},requests:[],nudges:[],events:[],devices:{},audit:[],deleted:{requests:[],events:[],users:[]},care:defaultCare(),v:1,startedAt:new Date().toISOString()};
   seedHistory(st);
   return st;
 }
@@ -1430,10 +1434,22 @@ function defaultState(){
    junk. Whitelist shapes, cap counts and text lengths, keep real data. */
 function isDateStr(v){return typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)}
 function isIsoStr(v){return typeof v==="string"&&v.length<=40&&/^\d{4}-\d{2}-\d{2}/.test(v)}
+function applyDeletedUsers(st){
+  var list=(st.deleted&&st.deleted.users)||[];
+  if(!list.length)return;
+  list.forEach(function(x){
+    var u=st.users[x.user];
+    if(u&&!u.admin&&(u.createdAt||"")<=x.at)delete st.users[x.user];
+    Object.keys(st.devices||{}).forEach(function(k){
+      var d=st.devices[k];
+      if(d.user===x.user&&(d.firstSeen||"")<=x.at)delete st.devices[k];
+    });
+  });
+}
 function sanitizeState(st){
   if(!st||typeof st!=="object"||Array.isArray(st))return defaultState();
   var out={users:{},records:{},requests:[],nudges:[],events:[],devices:{},audit:[],
-    deleted:{requests:[],events:[]},care:defaultCare(),v:1,startedAt:isIsoStr(st.startedAt)?st.startedAt:new Date().toISOString()};
+    deleted:{requests:[],events:[],users:[]},care:defaultCare(),v:1,startedAt:isIsoStr(st.startedAt)?st.startedAt:new Date().toISOString()};
   if(st.care&&typeof st.care==="object"&&!Array.isArray(st.care)){
     var sc=st.care;
     out.care.lastBackupAt=isIsoStr(sc.lastBackupAt)?sc.lastBackupAt:"";
@@ -1624,6 +1640,22 @@ function sanitizeState(st){
     out.deleted[kind]=arr.filter(function(x){
       return typeof x==="string"&&x.length<=80}).slice(-1000);
   });
+  /* deleted-user tombstones: an admin-deleted user stays deleted even
+     when a stale phone copy still carries the account/devices; only a
+     genuinely new account created after the deletion (re-register +
+     admin approval) survives, and devices from before the deletion
+     never come back */
+  var duMap={};
+  (st.deleted&&Array.isArray(st.deleted.users)?st.deleted.users:[]).forEach(function(x){
+    if(!x||typeof x!=="object"||!/^[a-z0-9_.-]{2,30}$/.test(x.user||""))return;
+    if(!isIsoStr(x.at))return;
+    var cur=duMap[x.user];
+    if(!cur||x.at>cur.at)duMap[x.user]={user:x.user,name:cleanText(x.name,40),
+      role:x.role==="employer"?"employer":"helper",at:x.at,by:cleanText(x.by,30)};
+  });
+  out.deleted.users=Object.keys(duMap).map(function(u){return duMap[u]})
+    .sort(function(a,b){return a.at<b.at?-1:1}).slice(-100);
+  applyDeletedUsers(out);
   return out;
 }
 function ensureSeeded(){
@@ -1636,9 +1668,10 @@ function ensureSeeded(){
   if(!Array.isArray(state.events))state.events=[];
   if(!state.devices||typeof state.devices!=="object")state.devices={};
   if(!Array.isArray(state.audit))state.audit=[];
-  if(!state.deleted)state.deleted={requests:[],events:[]};
+  if(!state.deleted)state.deleted={requests:[],events:[],users:[]};
   if(!state.deleted.requests)state.deleted.requests=[];
   if(!state.deleted.events)state.deleted.events=[];
+  if(!Array.isArray(state.deleted.users))state.deleted.users=[];
   if(!state.care||typeof state.care!=="object")state.care=defaultCare();
   if(!state.care.checks||typeof state.care.checks!=="object")state.care.checks={};
   return seedHistory(state);
@@ -1890,6 +1923,7 @@ var AUDIT_LABEL={
  backup_export:["匯出備份","Cadangan diekspor"],
  pass_change:["更換密碼","Kata sandi diganti"],
  user_disable:["停用帳號","Akun dinonaktifkan"],
+ user_delete:["刪除用戶","Pengguna dihapus"],
  user_enable:["啟用帳號","Akun diaktifkan"],
  admin_claim:["認領管理員","Admin diklaim"],
  admin_transfer:["移交管理員","Admin diserahkan"],
@@ -2063,7 +2097,7 @@ function reconcileSession(){
 /* Deletions need tombstones, otherwise the next cloud merge resurrects a
    cancelled request / deleted leave note from the other phone's copy. */
 function tombstone(kind,id){
-  if(!state.deleted)state.deleted={requests:[],events:[]};
+  if(!state.deleted)state.deleted={requests:[],events:[],users:[]};
   if(!state.deleted[kind])state.deleted[kind]=[];
   if(state.deleted[kind].indexOf(id)<0)state.deleted[kind].push(id);
 }
@@ -2156,7 +2190,19 @@ function mergeStates(remote,local){
       ((src.deleted||{})[kind]||[]).forEach(function(id){tomb[kind][id]=1});
     });
   });
-  out.deleted={requests:Object.keys(tomb.requests),events:Object.keys(tomb.events)};
+  out.deleted={requests:Object.keys(tomb.requests),events:Object.keys(tomb.events),users:[]};
+  var duMap2={};
+  [remote,local].forEach(function(src){
+    (((src.deleted||{}).users)||[]).forEach(function(x){
+      if(!x||!/^[a-z0-9_.-]{2,30}$/.test(x.user||"")||!isIsoStr(x.at))return;
+      var cur=duMap2[x.user];
+      if(!cur||x.at>cur.at)duMap2[x.user]={user:x.user,
+        name:cleanText(x.name,40),role:x.role==="employer"?"employer":"helper",
+        at:x.at,by:cleanText(x.by,30)};
+    });
+  });
+  out.deleted.users=Object.keys(duMap2).map(function(u){return duMap2[u]})
+    .sort(function(a,b){return a.at<b.at?-1:1}).slice(-100);
   ["requests","nudges","events"].forEach(function(key){
     var map={};(out[key]||[]).forEach(function(x){
       if(!(tomb[key]&&tomb[key][x.id]))map[x.id]=x});
@@ -2179,6 +2225,8 @@ function mergeStates(remote,local){
     var a=out.devices[k],b=local.devices[k];
     if(!a||(b.updatedAt||"")>(a.updatedAt||""))out.devices[k]=b;
   });
+  /* an admin-deleted user must not be resurrected by either copy */
+  applyDeletedUsers(out);
   /* admin care (backup reminder / 2FA checklist / leave-rotate
      reminder): newest care record wins, but the last-backup stamp and
      cleaned-photo total only ever move forward */
@@ -3194,10 +3242,14 @@ function captureAuthDraft(){
 }
 function authHtml(){
   var mode=view.authMode;
+  /* helper registering: keep the page to the fields she must fill —
+     no technical cloud banner and no long admin/sync explanation
+     below the form pushing the register button off-screen */
+  var helperReg=mode==="register"&&view.authRole==="helper";
   return '<div class="auth">'+
    '<div class="langhint">Pilih bahasa · 請選語言</div><div class="langrow">'+langToggleHtml()+'</div>'+
    '<div class="hero"><div class="face">🏠</div><h1>'+(lang==="id"?"Pembantu Rumah":"家事小幫手")+'</h1><p>'+t("appSub")+'</p></div>'+
-   (cloudBannerHtml(true)?cloudBannerHtml(true).replace('class="banner','style="margin-bottom:14px" class="banner'):"")+
+   (!helperReg&&cloudBannerHtml(true)?cloudBannerHtml(true).replace('class="banner','style="margin-bottom:14px" class="banner'):"")+
    '<div class="authcard">'+
      '<div class="seg"><button data-act="authmode" data-v="login" class="'+(mode==="login"?"on":"")+'">'+t("login")+'</button>'+
      '<button data-act="authmode" data-v="register" class="'+(mode==="register"?"on":"")+'">'+t("register")+'</button></div>'+
@@ -3205,7 +3257,7 @@ function authHtml(){
      (mode==="register"?'<label>'+t("nameOpt")+'</label><input id="au-name" maxlength="40" value="'+esc(authDraft.name)+'" placeholder="'+t("namePh")+'">':"")+
      '<label>'+t("password")+'</label><input id="au-pass" maxlength="128" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="'+(mode==="register"?"new-password":"current-password")+'" placeholder="'+t("passPh")+'">'+
      '<label>'+t("syncCode")+'</label><input id="au-code" maxlength="128" type="password" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="'+t("syncCodePh")+'">'+
-     '<div style="font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55;margin-top:6px">🔒 '+t("syncCodeNote")+(syncCode()?"<br>"+t("codeStoredHint"):"")+'<br>'+t("authApprovalNote")+'</div>'+
+     (helperReg?"":'<div style="font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55;margin-top:6px">🔒 '+t("syncCodeNote")+(syncCode()?"<br>"+t("codeStoredHint"):"")+'<br>'+t("authApprovalNote")+'</div>')+
      (mode==="register"?'<label>'+t("roleQ")+'</label><div class="rolepick">'+
        '<button data-act="authrole" data-v="employer" class="'+(view.authRole==="employer"?"on":"")+'"><span class="ic">👩</span>'+t("employer")+'</button>'+
        '<button data-act="authrole" data-v="helper" class="'+(view.authRole==="helper"?"on":"")+'"><span class="ic">🧕</span>'+t("helper")+'</button></div>':"")+
@@ -3921,6 +3973,8 @@ function deviceCardHtml(key,d,manage){
     }
     if(canRejectDevice(d))
       h+='<button class="abtn coral" data-act="devreject" data-v="'+esc(key)+'">'+t("devReject")+'</button>';
+    if(isAdmin()&&d.isNewAccount&&!state.users[d.user]&&!isMine)
+      h+='<button class="abtn coral" data-act="userdelete" data-v="'+esc(d.user)+'">'+t("userDelete")+'</button>';
     h+='</div>';
   }
   if(canManageSecurity()&&manage&&d.status==="approved"&&!isMine)
@@ -3930,11 +3984,18 @@ function deviceCardHtml(key,d,manage){
      person to re-apply */
   if(canManageSecurity()&&manage&&(d.status==="rejected"||d.status==="revoked")&&!isMine&&
      !(state.users[d.user]&&state.users[d.user].disabled))
-    h+='<div class="actions"><button class="abtn primary" data-act="devapprove" data-v="'+esc(key)+'">'+t("devReapprove")+'</button></div>';
+    h+='<div class="actions"><button class="abtn primary" data-act="devapprove" data-v="'+esc(key)+'">'+t("devReapprove")+'</button>'+
+      (isAdmin()&&d.isNewAccount&&!state.users[d.user]
+        ?'<button class="abtn coral" data-act="userdelete" data-v="'+esc(d.user)+'">'+t("userDelete")+'</button>':"")+
+      '</div>';
   return h+'</div>';
 }
 function waitingHtml(d){
   var rejected=d.status==="rejected",revoked=d.status==="revoked";
+  /* helper waiting for approval: short instruction only — the admin
+     recovery text and the change-sync-code section below are not
+     hers to act on, so she does not see them */
+  var isHelper=d.role==="helper"&&!d.isAdmin;
   return '<div class="auth">'+
    '<div class="langhint">Pilih bahasa · 請選語言</div><div class="langrow">'+langToggleHtml()+'</div>'+
    '<div class="hero"><div class="face">🔐</div><h1>'+
@@ -3948,7 +4009,7 @@ function waitingHtml(d){
      '<div class="devcode">'+esc(d.code||"")+'</div>'+
      '<div style="font-size:12.5px;color:var(--muted);font-weight:700">'+t("devCode")+" · "+t("waitCodeNote")+'</div>'+
      '<p style="line-height:1.65;font-weight:700;font-size:14.5px;margin:14px 0 4px">'+
-       (revoked?t("waitRevokedBody"):rejected?t("waitRejectedBody"):t("waitBody"))+'</p>'+
+       (revoked?t("waitRevokedBody"):rejected?t("waitRejectedBody"):isHelper?t("waitBodyHelper"):t("waitBody"))+'</p>'+
      '<button class="bigbtn" data-act="devrefresh">'+t("waitRefresh")+'</button>'+
      ((rejected||revoked)?'<button class="bigbtn" style="background:var(--teal);box-shadow:none" data-act="devreapply">'+t("waitReapply")+'</button>':"")+
      /* if the admin rotated the shared sync code while this device was
@@ -3956,12 +4017,12 @@ function waitingHtml(d){
         would never arrive; let the new code be entered right here
         instead of forcing a logout/login round-trip that loses the
         waiting screen for a not-yet-created account */
-     '<div style="text-align:left;margin-top:16px;border-top:1.5px solid var(--line);padding-top:6px">'+
+     (isHelper?"":'<div style="text-align:left;margin-top:16px;border-top:1.5px solid var(--line);padding-top:6px">'+
        '<label>'+t("waitNewCode")+'</label>'+
        '<input id="wait-code" maxlength="128" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="'+t("syncCodePh")+'">'+
        '<div style="font-size:12.5px;color:var(--muted);font-weight:700;line-height:1.55;margin-top:6px">🔒 '+t("waitNewCodeNote")+'</div>'+
        '<button class="bigbtn" style="background:var(--teal);box-shadow:none" data-act="waitcode">'+t("waitNewCodeBtn")+'</button>'+
-     '</div>'+
+     '</div>')+
      '<div class="actions" style="justify-content:center;margin-top:14px">'+
        '<button class="abtn ghost" data-act="logout">'+t("waitLogout")+'</button></div>'+
    '</div>'+
@@ -4266,6 +4327,7 @@ function userAdminCardHtml(u){
         ?'<button class="abtn" data-act="userrole" data-v="'+esc(u)+'">'+t("makeHelper")+'</button>'+
          '<button class="abtn sun" data-act="transferadmin" data-v="'+esc(u)+'">'+t("transferAdmin")+'</button>'
         :'<button class="abtn" data-act="userrole" data-v="'+esc(u)+'">'+t("makeEmployer")+'</button>')+
+      '<button class="abtn coral" data-act="userdelete" data-v="'+esc(u)+'">'+t("userDelete")+'</button>'+
       '</div>';
   }
   return h+'</div>';
@@ -4461,7 +4523,7 @@ function recHtml(){
   });
   h+='</div></div></details>';
   if(isAdmin()){
-    var auditRows=(state.audit||[]).slice(-60).reverse();
+    var auditRows=(state.audit||[]).slice().reverse();
     var stateBytes=JSON.stringify(state).length;
     h+='<h2 class="sec">'+t("secTitle")+'</h2><div class="rowcard">'+
        '<div class="meta">'+t("secNote")+'</div>'+
@@ -4476,8 +4538,12 @@ function recHtml(){
        '<ul style="margin:8px 0 0;padding-left:20px;line-height:1.65;font-size:13.5px;font-weight:600;color:var(--muted)">'+
        t("checklist").map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+'</ul></details>'+
        '<details style="margin-top:14px"><summary style="font-weight:900;cursor:pointer">'+t("auditSec")+'</summary>'+
-       (auditRows.length?'<div class="list" style="margin-top:10px">'+auditRows.map(function(x){
-          return '<div class="rowcard" style="box-shadow:none;border:1.5px solid var(--line)"><div class="ttl" style="font-size:13.5px">'+
+       (auditRows.length
+        ?'<div class="writehint" style="margin-top:8px">'+t("auditSearchNote")+'</div>'+
+         '<input id="audit-q" maxlength="60" type="search" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="'+t("auditSearchPh")+'" style="margin-top:8px">'+
+         '<div class="meta" id="audit-nomatch" style="margin-top:8px;display:none">'+t("auditNoMatch")+'</div>'+
+         '<div class="list" style="margin-top:10px">'+auditRows.map(function(x,i){
+          return '<div class="rowcard auditrow'+(i>=60?" audit-old":"")+'" style="box-shadow:none;border:1.5px solid var(--line)'+(i>=60?";display:none":"")+'"><div class="ttl" style="font-size:13.5px">'+
             esc(auditLabel(x.type))+' <span class="tag cat">'+esc(x.by||"")+'</span></div>'+
             '<div class="meta">'+niceDate((x.at||"").slice(0,10))+" "+timeHM(x.at)+
             (x.detail?" · "+esc(x.detail):"")+(x.device?" · 📱 "+esc(x.device):"")+'</div></div>';
@@ -5096,6 +5162,17 @@ function compressImage(file){
 }
 
 /* ===== global actions ===== */
+document.addEventListener("input",function(e){
+  if(!e.target||e.target.id!=="audit-q")return;
+  var q=(e.target.value||"").trim().toLowerCase(),shown=0;
+  document.querySelectorAll(".auditrow").forEach(function(row){
+    var hit=!q?!row.classList.contains("audit-old")
+      :row.textContent.toLowerCase().indexOf(q)>=0;
+    row.style.display=hit?"":"none";if(hit)shown++;
+  });
+  var nm=document.getElementById("audit-nomatch");
+  if(nm)nm.style.display=(q&&!shown)?"":"none";
+});
 document.addEventListener("click",function(e){
   var el=e.target.closest("[data-act]");if(!el)return;
   var act=el.getAttribute("data-act"),v=el.getAttribute("data-v"),occId=el.getAttribute("data-occ");
@@ -5511,6 +5588,61 @@ document.addEventListener("click",function(e){
             t("leaveBody").replace("{name}",esc(target.name||v))+"<br>"+t("leaveSteps")+'</div>'+
             '<div class="btnrow"><button class="btn-cancel" data-act="closemodal">'+t("cancel")+'</button>'+
             '<button class="btn-ok" data-act="gocare" data-v="changecode-sec">'+t("leaveGoBtn")+'</button></div>');
+      });
+    });
+  }
+  else if(act==="userdelete"){
+    /* admin-only: remove the user (and all her devices / pending
+       application) from every list; a tombstone keeps stale phone
+       copies from resurrecting her on sync, and the audit entry below
+       is the one place the deleted user can still be looked up */
+    if(!isAdmin()||v===me)return;
+    var delUser=state.users[v];
+    if(delUser&&delUser.admin)return;
+    var delDevs=Object.keys(state.devices||{}).filter(function(k){
+      return state.devices[k].user===v});
+    if(!delUser&&!delDevs.length)return;
+    var delName=delUser?(delUser.name||v)
+      :(state.devices[delDevs[0]].name||v);
+    confirmModal(t("userDeleteConfirm").replace("{name}",
+      delName+"（"+v+"）"),function(){
+      stepUpModal(function(){
+        /* re-check after the modals: state may have synced meanwhile */
+        if(!isAdmin()||v===me)return;
+        var target2=state.users[v];
+        if(target2&&target2.admin)return;
+        var devKeys2=Object.keys(state.devices||{}).filter(function(k){
+          return state.devices[k].user===v});
+        if(!target2&&!devKeys2.length)return;
+        var now=new Date().toISOString();
+        var roleTxt=target2?roleLabelOf(target2)
+          :(state.devices[devKeys2[0]].role==="employer"?t("employer"):t("helper"));
+        var ll2=target2?effectiveLastLogin(v):"";
+        var detail=(target2?(target2.name||v):(state.devices[devKeys2[0]].name||v))+
+          "（"+v+"）· "+roleTxt+
+          (target2
+            ?" · "+t("createdOn")+" "+(target2.createdAt||"").slice(0,10)+
+             " · "+t("lastLogin")+" "+(ll2?ll2.slice(0,16).replace("T"," "):"—")+
+             " · "+t("loginCount")+" "+(target2.loginCount||0)+
+             " · "+t("approvedDevices")+" "+devKeys2.length
+            :" · "+t("devPendingTag")+" · "+
+             (state.devices[devKeys2[0]].firstSeen||"").slice(0,10));
+        audit("user_delete",detail);
+        if(!state.deleted)state.deleted={requests:[],events:[],users:[]};
+        if(!Array.isArray(state.deleted.users))state.deleted.users=[];
+        state.deleted.users=state.deleted.users.filter(function(x){
+          return x.user!==v});
+        state.deleted.users.push({user:v,
+          name:target2?(target2.name||v):(state.devices[devKeys2[0]].name||v),
+          role:target2?target2.role:state.devices[devKeys2[0]].role,
+          at:now,by:me});
+        delete state.users[v];
+        devKeys2.forEach(function(k){delete state.devices[k]});
+        if(care().codeRotatePending&&care().codeRotatePending.user===v){
+          care().codeRotatePending=null;care().codeRotateClearedAt=now;touchCare();
+        }
+        toast(t("userDeletedToast"));
+        mutate();
       });
     });
   }
