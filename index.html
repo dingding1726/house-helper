@@ -95,6 +95,9 @@ h2.sec .cnt{background:var(--sun);color:#5c3d00;border-radius:999px;font-size:12
   font-size:22px;font-weight:900;color:#fff;display:grid;place-items:center;transition:.15s;padding:0}
 .check.on{background:var(--teal)}
 .check:disabled{opacity:.35}
+.check.ro{cursor:default}
+.check.ro:not(.on){border-color:var(--line);color:var(--muted);font-size:18px}
+.photonone{border:2px dashed var(--line);border-radius:13px;aspect-ratio:4/3;display:grid;place-items:center;background:var(--bg);color:var(--muted);font-weight:800;font-size:12.5px;text-align:center;padding:6px}
 .ticon{font-size:23px;line-height:1.25;flex:none}
 .tmain{flex:1;min-width:0}
 .tname{font-weight:800;font-size:15.5px;line-height:1.4}
@@ -300,16 +303,6 @@ h2.sec .cnt{background:var(--sun);color:#5c3d00;border-radius:999px;font-size:12
 .btn-ok{background:var(--teal);color:#fff}
 .sheet img.full{width:100%;border-radius:16px;display:block}
 pre.sql{background:#10201a;color:#b8f0d8;border-radius:14px;padding:13px;font-size:11.5px;overflow:auto;white-space:pre-wrap;word-break:break-all;line-height:1.55}
-/* helper-screen watermark: name + time tiled diagonally over everything
-   (photos and modals included), so any leaked screenshot is traceable */
-#wm{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;display:none}
-#wm.on{display:flex;flex-wrap:wrap;align-content:flex-start}
-#wm span{flex:0 0 252px;height:172px;display:grid;place-items:center}
-#wm i{font-style:normal;transform:rotate(-24deg);font-size:15px;font-weight:800;
-  letter-spacing:.5px;white-space:nowrap;color:rgba(23,53,46,.19);
-  text-shadow:0 1px 0 rgba(255,255,255,.4),0 0 3px rgba(255,255,255,.35)}
-@media(prefers-color-scheme:dark){#wm i{color:rgba(255,255,255,.17);
-  text-shadow:0 1px 0 rgba(0,0,0,.45),0 0 3px rgba(0,0,0,.4)}}
 .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   background:#17352e;color:#fff;font-weight:800;border-radius:999px;padding:11px 20px;z-index:80;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center;font-size:14px}
 .toast.show{opacity:1;transform:translateX(-50%)}
@@ -468,7 +461,6 @@ details.fold.photofold.good{background:var(--soft);border-color:#a9dcc6;color:va
 <div id="app"><div class="auth"><div class="hero"><div class="face">🏠</div><h1>家事小幫手</h1><p>Memuat… 載入中…</p></div></div></div>
 <div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
-<div id="wm" aria-hidden="true"></div>
 <input type="file" id="filepick" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" multiple style="display:none">
 <script>
 "use strict";
@@ -618,7 +610,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  calMonth:"月",calYear:"年",legendDaily:"每日",legendWeekly:"每週",legendBig:"定期大掃除",legendDone:"已完成",legendOd:"逾期",
  addEvent:"＋ 休假／特別安排",eventTitle:"內容",eventTitlePh:"例如：休假、回鄉、家裡有客人",eventDate:"開始日期",eventEnd:"結束日期（可不填）",
  eventType:"類型",typeLeave:"休假",typeSpecial:"特別安排",save:"儲存",cancel:"取消",del:"刪除",
- todoTitle:"待辦與提醒",pendingSec:"待處理的申請",myReqSec:"我的申請",nudgeSec:"催促訊息",unfinishedSec:"未完成的工作",
+ todoTitle:"待辦與提醒",pendingSec:"待審核的申請",myReqSec:"我的申請",decidedSec:"已處理的申請",nudgeSec:"催促訊息",unfinishedSec:"未完成的工作",empTodoHint:"這裡只列需要你審核的東西（新裝置、遞延／改日期、無照片完成申請）。幫手未完成的工作請到「今日」「日曆」或「紀錄」查看，不在這裡重複列出。",helperTodoHint:"這裡只看提醒：雇主催促、你的申請結果、休假安排。今天和逾期的未完成工作都在「今日」分類裡做，不在這裡重複列出。",todoGoToday:"去「今日」做工作",todoWorkSummary:"未完成工作：逾期 {od} 項 · 今天 {td} 項",nudgeUnread:"未讀催促",nudgeFrom:"雇主催促",errReasonRequired:"請先填寫理由，雇主看理由才好審核。",requiredTag:"必填",
  upcomingSec:"未來 7 天",eventsSec:"休假與特別安排",nonePending:"目前沒有待處理的申請 👍",
  noneUnfinished:"沒有未完成的工作，太棒了 🎉",noneUpcoming:"未來 7 天沒有定期大掃除",
  approve:"批准",reject:"不批准",autoApproved:"2 天未回覆，自動批准",approved:"已批准",rejected:"未批准",pending:"等待確認",
@@ -627,7 +619,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  deferTitle:"申請遞延",deferSub:"告訴雇主你想改到哪天、為什麼。雇主 2 天內沒回覆會自動批准，並標註遞延，後面的週期會跟著往後推。",
  deferType:"方式",typeDefer:"改到另一天",typeSkip:"這一次跳過",newDate:"新日期",reasonPh:"例如：今天時間不夠，明天補做",
  sendReq:"送出申請",applyChange:"確定更改",
- nudgeTitle:"催促一下",nudgeSub:"送一則訊息問問這項工作的情況，對方會在待辦裡看到。",
+ nudgeTitle:"催促一下",nudgeSub:"送一則訊息問問這項工作的情況；幫手在「今日」最上方和「待辦」最上方都會看到提醒，未讀會一直顯示。",
  nudgeDefault:"這項還沒完成，有什麼疑問嗎？需要幫忙跟我說喔。",
  sendNudge:"送出",
  recTitle:"紀錄與匯出",stat3m:"近 3 個月完成率",statDone:"已完成（近3個月）",statMiss:"未完成（近3個月）",
@@ -788,7 +780,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  statusDone:"已完成",statusMiss:"未完成",statusSkip:"跳過",statusDefer:"遞延",
  csvDate:"日期",csvTask:"工作",csvCat:"類別",csvStatus:"狀態",csvDoneAt:"完成時間",csvNote:"備註",
  backStep:"返回",nextStep:"下一步",backTop:"回到最上面",replyForYou:"幫手回覆了你的催促",
- archiveSec:"歷史存檔（外勞註記）",archiveNote:"以中文清單為準，印尼文補充細節已併入任務說明。除螨跟換床單同步：週二孩子換床單時吸孩子床墊、每兩週成人換床單時吸成人床墊，都是先去掉舊床單再用除螨機吸床墊螨蟲、最後換上乾淨床單（另含大寶床背面與小書櫃後牆壁除霉；週四三項分開：換魚缸過濾棉每週四一次、不用照片，魚缸大清潔每兩週隔週四、After 必填，整理鞋櫃每週四一次、After 必填）。小朋友晚餐只排週一至週五、週末不排，晚餐照片必填並列入 16:30 提醒清單；16:30 是提醒時間不是截止，遲傳／補傳都可以，當天沒完成標記未完成、之後補完成會顯示補完成日期。下次到期以最後完成日加週期、再落到該項錨定星期推算，同日有兩項定期工作時系統自動錯開。測試階段核對（標記至 12/14）：每日與每週工作 12/14（含）以前一律標記已完成、不列待辦，12/15 起要實際勾選；每兩週／每月按照之前註記的完成日期全部標上，只認有日期記錄，依最後完成日＋週期判斷下次到期，逾期未做的列入待辦並標註逾期天數。",
+ archiveSec:"歷史存檔（外勞註記）",archiveNote:"以中文清單為準，印尼文補充細節已併入任務說明。除螨跟換床單同步：週二孩子換床單時吸孩子床墊、每兩週成人換床單時吸成人床墊，都是先去掉舊床單再用除螨機吸床墊螨蟲、最後換上乾淨床單（另含大寶床背面與小書櫃後牆壁除霉；週四三項分開：換魚缸過濾棉每週四一次、不用照片，魚缸大清潔每兩週隔週四、After 必填，整理鞋櫃每週四一次、After 必填）。小朋友晚餐只排週一至週五、週末不排，晚餐照片必填並列入 16:30 提醒清單；16:30 是提醒時間不是截止，遲傳／補傳都可以，當天沒完成標記未完成、之後補完成會顯示補完成日期。下次到期以最後完成日加週期、再落到該項錨定星期推算，同日有兩項定期工作時系統自動錯開。正式啟用基準：每日與每週工作 12/14（含）以前一律算已完成、不列待辦，12/15 起由幫手實際勾選／上傳更新；每兩週／每月已代入之前註記的完成日期，只認有日期記錄，依最後完成日＋週期計算下次到期，逾期未做的列入待辦並標註逾期天數。",
  histCount:"筆歷史完成紀錄",exportArchive:"⬇️ 匯出歷史存檔（CSV）",errDatePast:"新日期不能早於今天",
  noPhotoBtn:"📝 沒照片？寫說明申請",noPhotoBtnEmp:"📝 無照片批准完成",
  noPhotoTitle:"沒有 After 照片，不能直接完成 📸",
@@ -806,10 +798,10 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  noPhotoReadyNote:"雇主已批准這次無照片完成，可以勾選完成。說明：",
  reqNoPhoto:"申請無照片完成",approveNoPhoto:"✅ 批准並標記完成",rejectNoPhoto:"✕ 不批准，請補照片",
  photoExempt:"✅ 無照片・已批准",photoPending:"🙋 說明審核中",approvedByLabel:"批准人",decidedByLabel:"處理人",
- baselineTitle:"🧪 測試階段核對（已標記至 12/14）",
- baselineDaily:"每日與每週工作：12/14（含）以前一律標記已完成（不列入待辦）；12/15 起要實際勾選，沒勾就列未完成。",
- baselineOther:"每兩週／每月工作：按照之前註記的完成日期全部標上，只認有日期的完成記錄；依最後完成日＋週期判斷下次到期，過期未做的列入待辦並標註逾期天數。",
- baselineTodo:"目前逾期未完成共 {n} 項：每週未完成 {w} 項、每兩週／每月逾期 {i} 項、12/15 起每日未勾 {d} 項。今天還沒完成的工作列在下方「未完成的工作」，未來到期的工作列在「未來 7 天」。",
+ baselineTitle:"📌 正式啟用基準（12/14 以前已完成 · 12/15 起正式記錄）",
+ baselineDaily:"每日與每週工作：12/14（含）以前一律算已完成（不列入待辦、不用補勾）；12/15 起由幫手實際勾選／上傳更新，沒勾就列未完成。",
+ baselineOther:"每兩週／每月工作：已把之前註記的完成日期全部代入，只認有日期的完成記錄；依最後完成日＋週期計算下次到期，過期未做的列入待辦並標註逾期天數，幫手從今天起補做更新。",
+ baselineTodo:"目前逾期未完成共 {n} 項：每週未完成 {w} 項、每兩週／每月逾期 {i} 項、12/15 起每日未勾 {d} 項。逾期補做在下方「歷史遺留・逾期未完成」分類裡，今天的工作在「今天要做的工作」分類裡勾選／上傳更新。",
  presumedTag:"已標記完成（至 12/14）",presumedLine:"✅ 12/14（含）以前每日／每週工作，已標記完成",
  origLabel:"原文",writeHint:"✏️ 可用中文或印尼文寫，對方切換語言會看到翻譯版（家事常用詞彙自動翻譯，數字時間保留）。",
  writeHintShort:"中文／印尼文皆可，對方看到翻譯版",
@@ -819,6 +811,10 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  todayCatNote:"工作按分類收好，❗是還沒完成的數量；點開分類看細項，展開後可勾選／上傳照片更新。",
  catUnfN:"❗ 未完成 {n} 項",catAllDone:"✅ 全部完成",catNoneUnf:"✅ 無未完成",photoMissingN:"❗ 還差 {n} 項",
  checkHint:"👆 點開下面的分類看細項；展開後點左邊圓圈勾選完成，標 📸 After 必填的要先上傳照片才能勾選。",
+ empCheckHint:"👀 點開下面的分類看幫手的完成情況；未完成的項目可以點「催促一下」提醒幫手。",empPhotoHint:"點照片可放大查看",empPhotoNone:"尚未上傳",
+ empNeedAfter:"⚠️ 幫手尚未上傳 After（完成後）照片；可以點下方「催促一下」提醒她補傳。",empNeedMeal:"⚠️ 幫手尚未上傳晚餐照片；可以點下方「催促一下」提醒她補傳。",
+ empPhotoRemindBefore:"📸 今日 After 照片（含晚餐）上傳情況",empPhotoRemindLate:"⏰ 以下 After 照片幫手還沒上傳，可催促補傳",empPhotoRemindAll:"📸 今日 After 照片（含晚餐）都上傳好了",
+ empPhotoRemindNote:"點項目跳到該項工作，未完成的可以點「催促一下」提醒幫手；遲傳／補傳都可以。",
  guideBiBtn:"🌐 中印對照",logoutConfirm:"確定要退出嗎？下次登入要再輸入密碼。",
  errGeneric:"連線或系統出問題，請檢查網路後再試一次。",photoFailAll:"照片讀取失敗，請換一張再試。",
  eventErr:"請先填內容和開始日期。",deferErr:"請先選新日期。",
@@ -854,7 +850,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  calMonth:"Bulan",calYear:"Tahun",legendDaily:"Harian",legendWeekly:"Mingguan",legendBig:"Berkala",legendDone:"Selesai",legendOd:"Terlambat",
  addEvent:"＋ Libur / acara khusus",eventTitle:"Isi",eventTitlePh:"mis. libur, pulang kampung, ada tamu",eventDate:"Tanggal mulai",eventEnd:"Tanggal selesai (boleh kosong)",
  eventType:"Jenis",typeLeave:"Libur",typeSpecial:"Acara khusus",save:"Simpan",cancel:"Batal",del:"Hapus",
- todoTitle:"Tugas & pengingat",pendingSec:"Permintaan menunggu",myReqSec:"Permintaan saya",nudgeSec:"Pesan pengingat",unfinishedSec:"Pekerjaan belum selesai",
+ todoTitle:"Tugas & pengingat",pendingSec:"Permintaan menunggu persetujuan",myReqSec:"Permintaan saya",decidedSec:"Permintaan yang sudah diproses",nudgeSec:"Pesan pengingat",unfinishedSec:"Pekerjaan belum selesai",empTodoHint:"Di sini hanya hal yang perlu kamu setujui (perangkat baru, permintaan penundaan / ubah tanggal, selesai tanpa foto). Pekerjaan pembantu yang belum selesai lihat di Hari ini, Kalender, atau Catatan — tidak diulang di sini.",helperTodoHint:"Di sini hanya pengingat: pesan majikan, hasil permintaanmu, dan libur. Pekerjaan hari ini dan yang terlambat dikerjakan di halaman Hari ini, tidak diulang di sini.",todoGoToday:"Kerjakan di Hari ini",todoWorkSummary:"Belum selesai: terlambat {od} · hari ini {td}",nudgeUnread:"Belum dibaca",nudgeFrom:"Pesan majikan",errReasonRequired:"Tulis alasannya dulu ya, supaya majikan bisa menilai.",requiredTag:"wajib",
  upcomingSec:"7 hari ke depan",eventsSec:"Libur & acara khusus",nonePending:"Tidak ada permintaan menunggu 👍",
  noneUnfinished:"Tidak ada pekerjaan tertunda, hebat 🎉",noneUpcoming:"Tidak ada pembersihan berkala dalam 7 hari",
  approve:"Setujui",reject:"Tidak setuju",autoApproved:"2 hari tanpa jawaban, otomatis disetujui",approved:"Disetujui",rejected:"Tidak disetujui",pending:"Menunggu",
@@ -863,7 +859,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  deferTitle:"Minta penundaan",deferSub:"Beri tahu majikan tanggal baru dan alasannya. Jika majikan tidak menjawab dalam 2 hari, otomatis disetujui dan ditandai ditunda; jadwal berikutnya ikut bergeser.",
  deferType:"Cara",typeDefer:"Pindah ke hari lain",typeSkip:"Lewati kali ini",newDate:"Tanggal baru",reasonPh:"mis. hari ini tidak sempat, besok dikerjakan",
  sendReq:"Kirim permintaan",applyChange:"Ubah sekarang",
- nudgeTitle:"Ingatkan",nudgeSub:"Kirim pesan menanyakan pekerjaan ini; dia akan melihatnya di halaman Tugas.",
+ nudgeTitle:"Ingatkan",nudgeSub:"Kirim pesan menanyakan pekerjaan ini; pembantu melihat pengingat di atas halaman Hari ini dan Tugas sampai dibaca.",
  nudgeDefault:"Pekerjaan ini belum selesai, ada pertanyaan? Kalau butuh bantuan, beri tahu saya ya.",
  sendNudge:"Kirim",
  recTitle:"Catatan & ekspor",stat3m:"Selesai 3 bulan terakhir",statDone:"Selesai (3 bln)",statMiss:"Belum selesai (3 bln)",
@@ -1024,7 +1020,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  statusDone:"Selesai",statusMiss:"Belum selesai",statusSkip:"Dilewati",statusDefer:"Ditunda",
  csvDate:"Tanggal",csvTask:"Pekerjaan",csvCat:"Kategori",csvStatus:"Status",csvDoneAt:"Waktu selesai",csvNote:"Catatan",
  backStep:"Kembali",nextStep:"Berikutnya",backTop:"Ke atas",replyForYou:"Pembantu membalas pesanmu",
- archiveSec:"Arsip lama (catatan pembantu)",archiveNote:"Daftar bahasa Mandarin jadi acuan; detail tambahan bahasa Indonesia sudah digabung ke keterangan tugas. Anti-tungau bersamaan dengan ganti seprai: Selasa kasur anak, setiap 2 minggu hari Rabu kasur dewasa — lepas seprai lama, vakum tungau di kasur, lalu pasang seprai bersih. Tiga tugas hari Kamis terpisah: ganti kapas filter akuarium setiap Kamis tanpa foto, pembersihan akuarium menyeluruh setiap 2 minggu pada Kamis bergantian dengan foto After wajib, dan rapikan lemari sepatu setiap Kamis dengan foto After wajib. Makan malam anak hanya Senin–Jumat, akhir pekan tidak dijadwalkan; foto makan malam wajib dan masuk daftar pengingat 16:30. Pukul 16:30 adalah waktu pengingat, bukan batas akhir — boleh upload terlambat / menyusul; pekerjaan yang tidak selesai hari itu ditandai belum selesai, dan jika diselesaikan menyusul tanggalnya akan ditampilkan. Jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, lalu digeser ke hari tetap tugas itu; jika dua tugas berkala jatuh di hari yang sama, sistem otomatis memisahkannya. Pemeriksaan masa uji coba (ditandai sampai 14/12): tugas harian dan mingguan sampai 14/12 (termasuk) semuanya ditandai selesai dan tidak masuk daftar tertunda; mulai 15/12 harus benar-benar dicentang. Tugas setiap 2 minggu / bulanan ditandai semua sesuai tanggal selesai yang dicatat sebelumnya; hanya catatan bertanggal yang diakui, jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, dan yang terlambat masuk daftar tertunda dengan jumlah hari terlambatnya.",
+ archiveSec:"Arsip lama (catatan pembantu)",archiveNote:"Daftar bahasa Mandarin jadi acuan; detail tambahan bahasa Indonesia sudah digabung ke keterangan tugas. Anti-tungau bersamaan dengan ganti seprai: Selasa kasur anak, setiap 2 minggu hari Rabu kasur dewasa — lepas seprai lama, vakum tungau di kasur, lalu pasang seprai bersih. Tiga tugas hari Kamis terpisah: ganti kapas filter akuarium setiap Kamis tanpa foto, pembersihan akuarium menyeluruh setiap 2 minggu pada Kamis bergantian dengan foto After wajib, dan rapikan lemari sepatu setiap Kamis dengan foto After wajib. Makan malam anak hanya Senin–Jumat, akhir pekan tidak dijadwalkan; foto makan malam wajib dan masuk daftar pengingat 16:30. Pukul 16:30 adalah waktu pengingat, bukan batas akhir — boleh upload terlambat / menyusul; pekerjaan yang tidak selesai hari itu ditandai belum selesai, dan jika diselesaikan menyusul tanggalnya akan ditampilkan. Jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, lalu digeser ke hari tetap tugas itu; jika dua tugas berkala jatuh di hari yang sama, sistem otomatis memisahkannya. Patokan mulai resmi: tugas harian dan mingguan sampai 14/12 (termasuk) semuanya dihitung selesai dan tidak masuk daftar tertunda; mulai 15/12 pembantu mencentang / upload sendiri. Tugas setiap 2 minggu / bulanan sudah dimasukkan dari tanggal selesai yang dicatat sebelumnya; hanya catatan bertanggal yang diakui, jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, dan yang terlambat masuk daftar tertunda dengan jumlah hari terlambatnya.",
  histCount:"catatan selesai lama",exportArchive:"⬇️ Ekspor arsip lama (CSV)",errDatePast:"Tanggal baru tidak boleh sebelum hari ini",
  noPhotoBtn:"📝 Tanpa foto? Tulis alasan & minta izin",noPhotoBtnEmp:"📝 Setujui selesai tanpa foto",
  noPhotoTitle:"Tanpa foto After, belum bisa langsung selesai 📸",
@@ -1042,10 +1038,10 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  noPhotoReadyNote:"Majikan sudah menyetujui selesai tanpa foto kali ini; kamu bisa mencentang selesai. Alasan:",
  reqNoPhoto:"Minta selesai tanpa foto",approveNoPhoto:"✅ Setujui & tandai selesai",rejectNoPhoto:"✕ Tidak setuju, upload foto",
  photoExempt:"✅ Disetujui",photoPending:"🙋 Alasan ditinjau",approvedByLabel:"Disetujui oleh",decidedByLabel:"Diputuskan oleh",
- baselineTitle:"🧪 Pemeriksaan masa uji coba (ditandai sampai 14/12)",
- baselineDaily:"Tugas harian dan mingguan: sampai 14/12 (termasuk) semuanya ditandai selesai (tidak masuk daftar tertunda); mulai 15/12 harus benar-benar dicentang, jika tidak dicentang dihitung belum selesai.",
- baselineOther:"Tugas setiap 2 minggu / bulanan: ditandai semua sesuai tanggal selesai yang dicatat sebelumnya; hanya catatan selesai bertanggal yang diakui. Jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode; yang sudah lewat dan belum dikerjakan masuk daftar tertunda dengan jumlah hari terlambatnya.",
- baselineTodo:"Tugas terlambat belum selesai saat ini ada {n}: mingguan belum selesai {w}, setiap 2 minggu / bulanan terlambat {i}, harian mulai 15/12 belum dicentang {d}. Pekerjaan hari ini yang belum selesai ada di “Pekerjaan belum selesai” di bawah, dan yang akan jatuh tempo ada di “7 hari ke depan”.",
+ baselineTitle:"📌 Patokan mulai resmi (sampai 14/12 selesai · mulai 15/12 dicatat resmi)",
+ baselineDaily:"Tugas harian dan mingguan: sampai 14/12 (termasuk) semuanya dihitung selesai (tidak masuk daftar tertunda, tidak perlu dicentang menyusul); mulai 15/12 pembantu mencentang / upload sendiri, jika tidak dicentang dihitung belum selesai.",
+ baselineOther:"Tugas setiap 2 minggu / bulanan: semua tanggal selesai yang dicatat sebelumnya sudah dimasukkan; hanya catatan selesai bertanggal yang diakui. Jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode; yang sudah lewat dan belum dikerjakan masuk daftar tertunda dengan jumlah hari terlambatnya, dan pembantu mengerjakannya menyusul mulai hari ini.",
+ baselineTodo:"Tugas terlambat belum selesai saat ini ada {n}: mingguan belum selesai {w}, setiap 2 minggu / bulanan terlambat {i}, harian mulai 15/12 belum dicentang {d}. Pekerjaan terlambat dikerjakan menyusul di kelompok “Pekerjaan lama yang terlambat” di bawah, dan pekerjaan hari ini dicentang / diupload di kelompok “Pekerjaan hari ini”.",
  presumedTag:"Ditandai selesai (sampai 14/12)",presumedLine:"✅ Tugas harian/mingguan sampai 14/12 (termasuk) sudah ditandai selesai",
  origLabel:"Teks asli",writeHint:"✏️ Boleh tulis bahasa Indonesia atau Mandarin; pihak lain akan melihat terjemahannya saat mengganti bahasa (kosakata rumah tangga umum diterjemahkan otomatis, angka dan jam tetap).",
  writeHintShort:"Indonesia / Mandarin boleh, pihak lain melihat terjemahan",
@@ -1055,6 +1051,10 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  todayCatNote:"Pekerjaan dikelompokkan dan dilipat; ❗ adalah jumlah yang belum selesai. Ketuk kelompok untuk lihat detail, lalu centang / upload foto untuk memperbarui.",
  catUnfN:"❗ Belum selesai {n}",catAllDone:"✅ Semua selesai",catNoneUnf:"✅ Tidak ada yang tertunda",photoMissingN:"❗ Kurang {n}",
  checkHint:"👆 Ketuk kelompok di bawah untuk lihat detail; setelah dibuka, ketuk lingkaran di kiri untuk mencentang selesai. Yang bertanda 📸 After wajib harus upload foto dulu.",
+ empCheckHint:"👀 Ketuk kelompok di bawah untuk melihat penyelesaian pembantu; untuk yang belum selesai, ketuk \u201cIngatkan\u201d.",empPhotoHint:"Ketuk foto untuk memperbesar",empPhotoNone:"Belum diupload",
+ empNeedAfter:"⚠️ Pembantu belum mengupload foto After; ketuk \u201cIngatkan\u201d di bawah untuk mengingatkannya.",empNeedMeal:"⚠️ Pembantu belum mengupload foto makan malam; ketuk \u201cIngatkan\u201d di bawah untuk mengingatkannya.",
+ empPhotoRemindBefore:"📸 Status upload foto After hari ini (termasuk makan malam)",empPhotoRemindLate:"⏰ Foto After berikut belum diupload pembantu; bisa diingatkan",empPhotoRemindAll:"📸 Semua foto After hari ini (termasuk makan malam) sudah diupload",
+ empPhotoRemindNote:"Ketuk item untuk membuka tugasnya; yang belum selesai bisa diingatkan. Upload terlambat / menyusul boleh.",
  guideBiBtn:"🌐 Mandarin–Indonesia",logoutConfirm:"Yakin keluar? Lain kali masuk harus isi kata sandi lagi.",
  errGeneric:"Koneksi/sistem bermasalah. Periksa jaringan lalu coba lagi.",photoFailAll:"Foto tidak bisa dibaca. Coba foto lain ya.",
  eventErr:"Isi isi acara dan tanggal mulai dulu ya.",deferErr:"Pilih tanggal baru dulu ya.",
@@ -2767,7 +2767,7 @@ function catchupPlan(){
   plan.sort(function(a,b){return a.suggestDate<b.suggestDate?-1:1});
   return plan;
 }
-/* Testing-phase baseline (marked through 2026-12-14, at Linda's request):
+/* Launch baseline (site goes live to the helper on 2026-12-15, at Linda's request):
    - daily AND weekly work due on/before 2026-12-14 counts as done (marked
      complete, not a real check-off record, and never listed as a todo);
      from 2026-12-15 daily/weekly work must actually be checked;
@@ -2848,21 +2848,19 @@ function zoneHtml(kind,title,note,count,inner){
     '<div class="zone-title">'+title+' <span class="cnt">'+count+'</span></div>'+
     (note?'<div class="zone-note">'+note+'</div>':"")+'</div>'+inner+'</section>';
 }
+/* Launch-baseline calculation, shown folded on Today for both roles:
+   how the pre-12/15 history was settled and how many overdue todos the
+   dated history notes produce. The overdue items themselves are listed
+   right below in the overdue fold, so they are not repeated here. */
 function baselineSummaryHtml(){
   var w=unfinishedWeekly(),iv=overdueInterval(),d=unfinishedDailyAfterBaseline();
   var n=w.length+iv.length+d.length;
-  var items=iv.concat(w,d).sort(function(a,b){return a.dueDate<b.dueDate?-1:1});
-  var h='<details class="fold"><summary>'+t("baselineTitle")+" "+par(n)+'</summary><div class="foldbody">'+
+  return '<details class="fold catfold" data-cat="baseline"'+catOpenAttr("baseline")+
+    '><summary><span class="catname">'+t("baselineTitle")+'</span>'+
+    '<span class="cnt">'+n+'</span><span class="chev">›</span></summary><div class="foldbody">'+
     '<div style="font-size:13.5px;line-height:1.6">'+t("baselineDaily")+'<br>'+t("baselineOther")+
     '<br><b>'+t("baselineTodo").replace("{n}",n).replace("{w}",w.length)
-      .replace("{i}",iv.length).replace("{d}",d.length)+'</b></div>';
-  if(items.length)h+='<div class="photoremind"><ul>'+items.map(function(o){
-    return '<li><button class="jumpbtn" data-act="jumptask" data-occ="'+esc(o.occId)+'"><span class="pr-name">'+o.task.icon+" "+esc(taskName(o.task))+freqTagHtml(o.task)+
-      ' <span class="tag od">⚠ '+t("overdueDays").replace("{n}",diffDays(todayStr(),o.dueDate))+
-      ' · '+niceDate(o.dueDate)+'</span></span>'+
-      '<span class="pr-status">'+t("statusMiss")+' ›</span></button></li>';
-  }).join("")+'</ul></div>';
-  return h+'</div></details>';
+      .replace("{i}",iv.length).replace("{d}",d.length)+'</b></div></div></details>';
 }
 /* occurrences whose effective date == dateStr (plus, for today, overdue interval tasks) */
 function occsForDate(dateStr,includeOverdue){
@@ -2940,7 +2938,7 @@ function overdueInterval(){
    One task-level answer shown identically on every card, list row and guide
    row for that task, so the three chips never disagree between pages.
    - last: latest dated completion record (seeded history counts); daily
-     and weekly work fall back to the marked-complete baseline date (🧪)
+     and weekly work fall back to the marked-complete baseline date (📌)
      when there is no real record after it.
    - next: interval = its resolved next due (deferral/de-stacking included);
      weekly = most recent past occurrence if still unfinished (finishing
@@ -3034,7 +3032,7 @@ function schedChipsHtml(task,overrideNext){
     var tm=(sch.last.at&&!sch.last.seeded&&sch.last.date>=addDays(td,-6))?
       " "+timeHM(sch.last.at):"";
     lastChip='<span class="schip last">✓ '+t("lastShort")+" "+niceDate(sch.last.date)+tm+
-      (sch.last.presumed?" 🧪":"")+'</span>';
+      (sch.last.presumed?" 📌":"")+'</span>';
   }else{
     lastChip='<span class="schip last none">— '+t("lastShort")+" "+t("noRecord")+'</span>';
   }
@@ -3119,32 +3117,8 @@ function stepNavHtml(cls){
          :'<button class="next" data-act="tab" data-v="today">'+t("backToday")+' ›</button>';
   return h+'</div>';
 }
-/* ===== watermark (screenshot-leak tracing) =====
-   Helper screens carry a tiled diagonal watermark with the signed-in
-   user's name and the current date/time, refreshed every minute, over
-   the whole screen including photos and popups. Uploaded photos also
-   get the uploader's name + upload time burned into the image itself
-   (see drawPhotoWatermark), so a leaked photo file is traceable too. */
-function wmText(){
-  var u=myUser();if(!u)return "";
-  var d=new Date(),who=(u.name&&u.name!==me)?u.name+" ("+me+")":me;
-  return who+" · "+fmtDate(d)+" "+pad(d.getHours())+":"+pad(d.getMinutes());
-}
-function updateWatermark(){
-  var el=document.getElementById("wm");if(!el)return;
-  var show=!!(myUser()&&myRole()==="helper");
-  el.className=show?"on":"";
-  if(!show){el.innerHTML="";el.removeAttribute("data-txt");return}
-  var txt=wmText();
-  if(el.getAttribute("data-txt")===txt&&el.childNodes.length)return;
-  el.setAttribute("data-txt",txt);
-  var cell='<span><i>'+esc(txt)+'</i></span>',html="";
-  for(var i=0;i<48;i++)html+=cell;
-  el.innerHTML=html;
-}
 function render(){
   document.documentElement.lang=lang==="id"?"id":"zh-Hant";
-  updateWatermark();
   if(state&&myUser()&&autoApproveCheck()){cacheSave();schedulePush()}
   clearSchedCache();
   var app=document.getElementById("app");
@@ -3263,8 +3237,18 @@ function bannersHtml(){
     var rp=state.nudges.filter(function(x){return x.reply&&x.by===me&&!(x.replyReadBy||[]).includes(me)}).length;
     if(rp)h+='<div class="banner good">↩️<span>'+t("replyForYou")+par(rp)+'</span><button data-act="tab" data-v="todo">'+t("tabTodo")+'</button></div>';
   }else{
-    var n=state.nudges.filter(function(x){return !(x.readBy||[]).includes(me)}).length;
-    if(n)h+='<div class="banner info">💬<span>'+t("nudgeForYou")+par(n)+'</span><button data-act="tab" data-v="todo">'+t("tabTodo")+'</button></div>';
+    var unreadNudges=state.nudges.filter(function(x){return !(x.readBy||[]).includes(me)}).slice().reverse();
+    if(unreadNudges.length){
+      var nlines=unreadNudges.slice(0,3).map(function(x){
+        var tk=TASKMAP[x.taskId];
+        return '<br>• '+(tk?tk.icon+" <b>"+esc(taskName(tk))+"</b> ":"")+
+          '<span class="tag">'+niceDate(x.date)+'</span> '+userTextHtml(x.message)+
+          ' <small>('+esc(displayName(x.by))+' · '+niceDate(x.createdAt.slice(0,10))+" "+timeHM(x.createdAt)+')</small>';
+      }).join("");
+      if(unreadNudges.length>3)nlines+='<br>… +'+(unreadNudges.length-3);
+      h+='<div class="banner warn">💬<span><b>'+t("nudgeForYou")+par(unreadNudges.length)+'</b>'+nlines+
+        '</span><button data-act="tab" data-v="todo">'+t("tabTodo")+'</button></div>';
+    }
     var d=state.requests.filter(function(r){return r.by===me&&r.status!=="pending"&&!(r.seenBy||[]).includes(me)}).length;
     if(d)h+='<div class="banner good">✅<span>'+t("decidedForYou")+'</span><button data-act="tab" data-v="todo">'+t("tabTodo")+'</button></div>';
   }
@@ -3590,7 +3574,9 @@ function photoReminderHtml(){
     return !hasRequiredPhoto(o)&&!(o.done&&o.approvedNoPhoto)});
   var late=isPhotoRemindTime();
   var cls=!missing.length?"good":late?"warn":"info";
-  var title=!missing.length?t("photoRemindAll"):late?t("photoRemindLate"):t("photoRemindBefore");
+  var isEmp=myRole()==="employer";
+  var title=isEmp?(!missing.length?t("empPhotoRemindAll"):late?t("empPhotoRemindLate"):t("empPhotoRemindBefore"))
+    :(!missing.length?t("photoRemindAll"):late?t("photoRemindLate"):t("photoRemindBefore"));
   var shown=late&&missing.length?missing:occs;
   var items=shown.map(function(o){
     var has=hasRequiredPhoto(o);
@@ -3601,7 +3587,7 @@ function photoReminderHtml(){
         " · "+niceDate(o.dueDate)+"</span>":"")+
       '</span><span class="pr-status">'+status+" ›</span></button></li>";
   }).join("");
-  var note=missing.length?'<div class="pr-note">'+t(late?"photoRemindNoteLate":"photoRemindNoteBefore")+"</div>":"";
+  var note=missing.length?'<div class="pr-note">'+t(isEmp?"empPhotoRemindNote":late?"photoRemindNoteLate":"photoRemindNoteBefore")+"</div>":"";
   /* Folded like the work categories: the summary keeps the reminder
      and the ❗ missing count visible; expand for the list. */
   return '<details class="fold catfold photofold '+cls+'" data-cat="photoremind"'+catOpenAttr("photoremind")+
@@ -3646,7 +3632,7 @@ function photoSlotHtml(occ,slot,label){
   var isMeal=slot==="meal",isEmp=myRole()==="employer";
   var thumbs=list.map(function(src,i){
     var kept=!isMeal&&isPhotoKept(occ.record,src);
-    var canEdit=isEmp||!kept; /* a ⭐-kept photo: only the employer may delete/replace it */
+    var canEdit=!isEmp&&!kept; /* employer only views photos; helper edits her own unless ⭐-kept */
     return '<div class="thumb'+(kept?" kept":"")+'">'+
       '<img src="'+esc(src)+'" alt="'+esc(String(label).replace(/<[^>]*>/g,""))+" "+(i+1)+'" data-act="viewphoto" data-occ="'+esc(occ.occId)+'" data-slot="'+esc(slot)+'" data-idx="'+i+'">'+
       '<span class="no">'+(i+1)+'</span>'+
@@ -3657,14 +3643,15 @@ function photoSlotHtml(occ,slot,label){
       '<button class="rep" data-act="repphoto" data-occ="'+esc(occ.occId)+'" data-slot="'+slot+'" data-idx="'+i+'" aria-label="'+t("replacePhoto")+'" title="'+t("replacePhoto")+'">🔄</button>':"")+
       '</div>';
   }).join("");
-  var add=list.length<MAX_PHOTOS_PER_SLOT?
+  var add=isEmp?(list.length?"":'<div class="photonone">📷<br>'+t("empPhotoNone")+'</div>')
+    :list.length<MAX_PHOTOS_PER_SLOT?
     '<button class="addtile" data-act="addphoto" data-occ="'+esc(occ.occId)+'" data-slot="'+slot+'" '+(future?"disabled":"")+'>'+
     '<span class="ph"><span class="big">📷</span>'+(list.length?t("addMore"):t("tapUpload"))+'</span></button>':"";
   var cleanedNote=(!isMeal&&occ.record&&occ.record.photosCleaned&&!list.length)
     ?'<div class="writehint">🧹 '+t("photoCleanedTag").replace("{n}",occ.record.photosCleaned)+'</div>':"";
   return '<div class="slot"><div class="slbl">'+label+
     (list.length?'<span class="cnt">'+list.length+" "+t("photoUnit")+'</span>':"")+
-    '<span class="hint">'+t(list.length?"photoEditHint":"multiHint")+" · "+
+    '<span class="hint">'+(isEmp?(list.length?t("empPhotoHint")+" · ":""):t(list.length?"photoEditHint":"multiHint")+" · ")+
       t(isMeal?"mealForeverHint":"retentionHint")+'</span></div>'+
     '<div class="thumbs">'+thumbs+add+'</div>'+cleanedNote+'</div>';
 }
@@ -3692,6 +3679,7 @@ function isUnfinished(occ){
 }
 function taskCardHtml(occ,opts){
   opts=opts||{};
+  var isEmp=myRole()==="employer"; /* employer: view the helper's completion + nudge only */
   var task=occ.task,rec=occ.record,td=todayStr();
   var future=occ.dueDate>td&&!occ.done;
   var likes=rec&&rec.likes?rec.likes:[];
@@ -3707,7 +3695,7 @@ function taskCardHtml(occ,opts){
     (occ.deferReq.status==="auto"?" "+par(t("autoApproved")):"")+'</span>';
   if(occ.pendingReq)tags+='<span class="tag defer">🙋 '+t("pending")+colon()+(occ.pendingReq.type==="skip"?t("reqSkip"):t("reqDefer")+" "+niceDate(occ.pendingReq.toDate))+'</span>';
   if(occ.skipped)tags+='<span class="tag skip">'+t("skippedTag")+'</span>';
-  if(occ.presumedDone)tags+='<span class="tag">🧪 '+t("presumedTag")+'</span>';
+  if(occ.presumedDone)tags+='<span class="tag">📌 '+t("presumedTag")+'</span>';
   if(occ.superseded)tags+='<span class="tag skip">'+t("supersededTag")+'</span>';
   if(requiresAfter(task)&&!hasAfter){
     if(occ.done&&occ.approvedNoPhoto)tags+='<span class="tag nophoto">'+t("noPhotoApprovedTag")+'</span>';
@@ -3727,17 +3715,25 @@ function taskCardHtml(occ,opts){
     photos='<div class="photos">'+photoSlotHtml(occ,"before",t("before"))+
       photoSlotHtml(occ,"after",t("after")+'<span class="reqbadge">'+(lang==="id"?"WAJIB":"必填")+'</span>')+'</div>';
     if(!occ.done&&!occ.skipped&&!occ.superseded&&!hasAfter&&!occ.pendingNoPhoto&&!(occ.latestNoPhoto&&occ.latestNoPhoto.status==="rejected"))
-      photos+='<div class="needafter">'+t("needAfterHint")+'</div>';
+      photos+='<div class="needafter">'+t(isEmp?"empNeedAfter":"needAfterHint")+'</div>';
   }
   else if(task.photo==="meal"&&!hideSlots){
     photos='<div class="photos">'+photoSlotHtml(occ,"meal",t("mealPhoto")+'<span class="reqbadge">'+(lang==="id"?"WAJIB":"必填")+'</span>')+'</div>';
     if(!occ.done&&!occ.skipped&&!hasAfter&&!occ.pendingNoPhoto&&!(occ.latestNoPhoto&&occ.latestNoPhoto.status==="rejected"))
-      photos+='<div class="needafter">'+t("needMealHint")+'</div>';
+      photos+='<div class="needafter">'+t(isEmp?"empNeedMeal":"needMealHint")+'</div>';
   }
   else if(photoList(rec,"photo").length)
     photos='<div class="photos">'+photoSlotHtml(occ,"photo",t("photoOpt"))+'</div>';
 
   var noteBox="";
+  var occNudges=state.nudges.filter(function(x){return x.occId===occ.occId});
+  var unreadOccNudge=occNudges.filter(function(x){return !(x.readBy||[]).includes(me)&&x.by!==me}).slice(-1)[0];
+  if(unreadOccNudge&&!isEmp)
+    noteBox+='<div class="notebox">💬 <b>'+t("nudgeFrom")+'</b> '+userTextHtml(unreadOccNudge.message)+
+      '<br>'+esc(displayName(unreadOccNudge.by))+' · '+niceDate(unreadOccNudge.createdAt.slice(0,10))+" "+timeHM(unreadOccNudge.createdAt)+
+      ' <button class="abtn primary" data-act="tab" data-v="todo">'+t("tabTodo")+'</button></div>';
+  else if(isEmp&&occNudges.length&&!occ.done)
+    tags+='<span class="tag defer">💬 '+t("nudge")+' '+occNudges.length+'</span>';
   if(requiresAfter(task)&&!hasAfter&&occ.latestNoPhoto){
     var nr=occ.latestNoPhoto;
     if(occ.done&&occ.approvedNoPhoto)
@@ -3752,26 +3748,22 @@ function taskCardHtml(occ,opts){
   }
   var acts="";
   if(!occ.done&&!occ.skipped&&!occ.superseded){
-    if(requiresAfter(task)&&!hasAfter&&!future&&!occ.pendingNoPhoto&&!occ.approvedNoPhoto)
-      acts+='<button class="abtn sun" data-act="nophoto" data-occ="'+esc(occ.occId)+'">'+
-        (myRole()==="employer"?t("noPhotoBtnEmp"):t("noPhotoBtn"))+'</button>';
+    if(!isEmp&&requiresAfter(task)&&!hasAfter&&!future&&!occ.pendingNoPhoto&&!occ.approvedNoPhoto)
+      acts+='<button class="abtn sun" data-act="nophoto" data-occ="'+esc(occ.occId)+'">'+t("noPhotoBtn")+'</button>';
     if(occ.pendingNoPhoto&&myRole()==="employer"){
       acts+='<button class="abtn primary" data-act="approvereq" data-v="'+esc(occ.pendingNoPhoto.id)+'">'+t("approveNoPhoto")+'</button>';
       acts+='<button class="abtn coral" data-act="rejectreq" data-v="'+esc(occ.pendingNoPhoto.id)+'">'+t("rejectNoPhoto")+'</button>';
     }
     if(occ.pendingNoPhoto&&occ.pendingNoPhoto.by===me)
       acts+='<button class="abtn ghost" data-act="cancelreq" data-v="'+esc(occ.pendingNoPhoto.id)+'">'+t("cancelReq")+'</button>';
-    if(task.photo!=="beforeafter"&&task.photo!=="meal"&&!task.noPhoto&&!photoList(rec,"photo").length&&!future)
+    if(!isEmp&&task.photo!=="beforeafter"&&task.photo!=="meal"&&!task.noPhoto&&!photoList(rec,"photo").length&&!future)
       acts+='<button class="abtn" data-act="addphoto" data-occ="'+esc(occ.occId)+'" data-slot="photo">📷 '+t("addPhoto")+'</button>';
     if(myRole()==="helper"&&!occ.pendingReq&&(task.cat!=="interval"||occ.isNextDue||occ.overdue))
       acts+='<button class="abtn sun" data-act="defer" data-occ="'+esc(occ.occId)+'">🙋 '+t("defer")+'</button>';
-    if(myRole()==="employer"){
-      if(task.cat!=="interval"||occ.isNextDue||occ.overdue)
-        acts+='<button class="abtn" data-act="defer" data-occ="'+esc(occ.occId)+'">↪️ '+t("deferDirect")+'</button>';
+    if(isEmp)
       acts+='<button class="abtn coral" data-act="nudge" data-occ="'+esc(occ.occId)+'">💬 '+t("nudge")+'</button>';
-    }
   }
-  if(rec&&(occ.done||hasAnyPhotos(rec))){
+  if(!isEmp&&rec&&(occ.done||hasAnyPhotos(rec))){
     acts+='<button class="abtn '+(liked?"liked":"")+'" data-act="like" data-occ="'+esc(occ.occId)+'">'+(liked?"❤️":"🤍")+' '+t("like")+(likes.length?" "+likes.length:"")+'</button>';
   }
   var doneLine="";
@@ -3789,9 +3781,11 @@ function taskCardHtml(occ,opts){
   return '<article class="task'+(occ.done?" done":"")+((occ.overdue||(isUnfinished(occ)&&occ.dueDate<td))?" overdue":"")+
    '" id="tc-'+esc(occ.occId.replace("@","-"))+'">'+
    '<div class="row1">'+
-     '<button class="check'+(occ.done?" on":"")+'" data-act="toggle" data-occ="'+esc(occ.occId)+'" '+
+     (isEmp
+       ?'<span class="check ro'+(occ.done?" on":"")+'" role="img" aria-label="'+esc(occ.done?t("statusDone"):occ.skipped?t("statusSkip"):t("statusMiss"))+'">'+(occ.done?"✓":"○")+'</span>'
+       :'<button class="check'+(occ.done?" on":"")+'" data-act="toggle" data-occ="'+esc(occ.occId)+'" '+
        ((future||occ.skipped||occ.presumedDone||occ.superseded||(rec&&rec.seeded))?"disabled":"")+
-       ' aria-label="'+esc(occ.done?t("confirmUncheck"):t("confirmDoneBtn"))+'">'+(occ.done?"✓":"")+'</button>'+
+       ' aria-label="'+esc(occ.done?t("confirmUncheck"):t("confirmDoneBtn"))+'">'+(occ.done?"✓":"")+'</button>')+
      '<span class="ticon">'+task.icon+'</span>'+
      '<div class="tmain"><div class="tname"><span class="ttext">'+esc(taskName(task))+'</span>'+freqTagHtml(task)+'</div>'+
        (taskDetail(task)?'<div class="tdetail">'+esc(taskDetail(task))+'</div>':"")+
@@ -3847,13 +3841,15 @@ function dayHtml(dateStr){
      (total&&done===total?'<div style="flex:1 1 100%;font-weight:900;color:var(--teal)">'+t("allDone")+'</div>':"")+
      '</section>';
 
+  if(isToday)h+=baselineSummaryHtml();
   if(isToday)h+=photoReminderHtml();
   if(shown.some(function(o){return !o.done&&!o.skipped}))
-    h+='<div class="checkhint">'+t("checkHint")+'</div>';
-  /* Categorised, folded work list — same for employer and helper:
-     daily / weekly / biweekly / monthly, each folded with its ❗
-     unfinished count beside the name; expand to see the items and
-     update them (check / upload photos / nudge). */
+    h+='<div class="checkhint">'+t(myRole()==="employer"?"empCheckHint":"checkHint")+'</div>';
+  /* Categorised, folded work list — same categories for employer and
+     helper: daily / weekly / biweekly / monthly, each folded with its
+     ❗ unfinished count beside the name; expand for the items. Helper
+     updates them (check / upload photos); employer only views the
+     completion state and nudges. */
   function catFold(key,title,icon,list,showDate){
     if(!list.length)return"";
     var doneN=list.filter(function(o){return o.done}).length;
@@ -4105,7 +4101,14 @@ function waitingHtml(d){
    '<div class="sig"><span>made by Linda Ding</span></div></div>';
 }
 function todoHtml(){
+  var isEmp=myRole()==="employer";
   var h=stepNavHtml("topstep")+'<h2 class="sec" style="font-size:19px">🔔 '+t("todoTitle")+'</h2>';
+  /* Employer todo is a review queue only (new devices, defer/date-change
+     and no-photo requests, nudge replies). The helper's unfinished work
+     is not repeated here — it lives on Today / Calendar / Records,
+     where the employer already checks completion and nudges. */
+  if(isEmp)h+='<div class="schedlegend">🔎 '+t("empTodoHint")+'</div>';
+  else h+='<div class="schedlegend">🔔 '+t("helperTodoHint")+'</div>';
   var pending=state.requests.filter(function(r){return r.status==="pending"});
   var mine=state.requests.filter(function(r){return r.by===me}).slice(-6).reverse();
   var others=state.requests.filter(function(r){return r.by!==me&&r.status!=="pending"}).slice(-6).reverse();
@@ -4132,32 +4135,16 @@ function todoHtml(){
     h+=pending.length?'<div class="list">'+pending.map(reqCardHtml).join("")+'</div>'
                       :'<div class="empty"><span class="big">👍</span>'+t("nonePending")+'</div>';
   }
-  /* unfinished by the baseline: overdue biweekly/monthly (from the dated
-     notes) + most recent weekly occurrence + daily jobs missed from
-     2026-12-15; daily/weekly on/before 2026-12-14 is marked done */
-  var pastUnfinished=unfinishedAll();
-  var todayUnfinished=occsForDate(todayStr(),true).filter(function(o){
-    return o.dueDate===todayStr()&&isUnfinished(o)&&
-      !pastUnfinished.some(function(x){return x.occId===o.occId})});
-  if(pastUnfinished.length)
-    h+=zoneHtml("overdue",t("zoneOverdueTitle"),t("zoneOverdueNote"),pastUnfinished.length,
-      '<div class="grid" style="margin-top:10px">'+
-      pastUnfinished.slice(0,60).map(function(o){return taskCardHtml(o,{showDate:true})}).join("")+'</div>');
-  if(todayUnfinished.length)
-    h+=zoneHtml("today",t("zoneTodayTitle"),t("zoneTodayNote"),todayUnfinished.length,
-      '<div class="grid" style="margin-top:10px">'+
-      todayUnfinished.map(function(o){return taskCardHtml(o,{showDate:true})}).join("")+'</div>');
-  if(!pastUnfinished.length&&!todayUnfinished.length)
-    h+='<div class="empty" style="margin-top:14px"><span class="big">🎉</span>'+t("noneUnfinished")+'</div>';
-  h+='<div class="schedlegend">'+t("unfinishedNote")+'</div>';
-  h+=photoReminderHtml()+baselineSummaryHtml();
 
   var nudges=state.nudges.slice().reverse().slice(0,10);
   if(nudges.length){
-    h+='<h2 class="sec">💬 '+t("nudgeSec")+'</h2><div class="list">'+nudges.map(function(n){
+    var unreadN=nudges.filter(function(n){return !(n.readBy||[]).includes(me)&&n.by!==me}).length;
+    h+='<h2 class="sec">💬 '+t("nudgeSec")+(unreadN?' <span class="cnt">'+unreadN+'</span>':"")+'</h2><div class="list">'+nudges.map(function(n){
       var task=TASKMAP[n.taskId],unread=!(n.readBy||[]).includes(me)&&n.by!==me;
-      var x='<div class="rowcard"'+(unread?' style="border:2px solid var(--sun)"':"")+'><div class="ttl">'+
-        (task?task.icon+" "+esc(taskName(task))+freqTagHtml(task):"")+' <span class="tag">'+niceDate(n.date)+'</span></div>'+
+      var replyUnread=!!(n.reply&&n.by===me&&!(n.replyReadBy||[]).includes(me));
+      var x='<div class="rowcard"'+((unread||replyUnread)?' style="border:2px solid var(--sun)"':"")+'><div class="ttl">'+
+        (task?task.icon+" "+esc(taskName(task))+freqTagHtml(task):"")+' <span class="tag">'+niceDate(n.date)+'</span>'+
+        (unread?' <span class="tag unf">❗ '+t("nudgeUnread")+'</span>':"")+'</div>'+
         '<div class="meta">💬 '+userTextHtml(n.message)+'<br>'+esc(displayName(n.by))+' · '+niceDate(n.createdAt.slice(0,10))+" "+timeHM(n.createdAt)+'</div>'+
         (task?schedHtml(task):"");
       if(n.reply)x+='<div class="meta">↩️ '+userTextHtml(n.reply)+" "+par(esc(displayName(n.replyBy||"")))+'</div>';
@@ -4168,16 +4155,25 @@ function todoHtml(){
     }).join("")+'</div>';
   }
 
-  var up=upcomingInterval(7);
-  h+='<h2 class="sec">🔜 '+t("upcomingSec")+'</h2>';
-  h+=up.length?'<div class="grid">'+up.map(function(o){return taskCardHtml(o,{showDate:true})}).join("")+'</div>'
-               :'<div class="empty"><span class="big">🌈</span>'+t("noneUpcoming")+'</div>';
+  /* Helper todo is reminders only: nudges (above), my request results,
+     leave. The work itself (today + overdue, grouped/folded) is done
+     on Today — one summary line + button instead of repeating every
+     unfinished card here and burying the reminders. */
+  if(!isEmp){
+    var pastUnfinished=unfinishedAll();
+    var todayUnfinished=occsForDate(todayStr(),true).filter(function(o){
+      return o.dueDate===todayStr()&&isUnfinished(o)&&
+        !pastUnfinished.some(function(x){return x.occId===o.occId})});
+    h+='<div class="rowcard" style="margin-top:14px"><div class="ttl">🏠 '+t("tabToday")+'</div>'+
+      '<div class="meta">'+t("todoWorkSummary").replace("{od}",pastUnfinished.length).replace("{td}",todayUnfinished.length)+'</div>'+
+      '<div class="actions"><button class="abtn primary" data-act="tab" data-v="today">'+t("todoGoToday")+'</button></div></div>';
+  }
 
   if(myRole()==="helper"&&mine.length){
     h+='<h2 class="sec">🙋 '+t("myReqSec")+'</h2><div class="list">'+mine.map(reqCardHtml).join("")+'</div>';
   }
   if(myRole()==="employer"&&others.length){
-    h+='<h2 class="sec">🗂️ '+t("myReqSec")+'</h2><div class="list">'+others.map(reqCardHtml).join("")+'</div>';
+    h+='<h2 class="sec">🗂️ '+t("decidedSec")+'</h2><div class="list">'+others.map(reqCardHtml).join("")+'</div>';
   }
 
   var evs=state.events.filter(function(e){return (e.endDate||e.date)>=todayStr()})
@@ -4236,10 +4232,10 @@ function guideHtml(){
     '" data-act="guidebi">'+t("guideBiBtn")+(view.guideBi?" ✓":"")+'</button></div>';
   /* principles */
   h+='<h2 class="sec">🧭 '+(view.guideBi?"排程原則 · Prinsip jadwal":lang==="id"?"Prinsip jadwal":"排程原則")+'</h2><div class="list">';
-  h+=biRow("🧪 12/14","測試階段核對（標記至 12/14）：每日與每週工作 12/14（含）以前一律標記已完成（不列待辦），12/15 起要實際勾選；每兩週／每月按照之前註記的完成日期全部標上，只認有日期的完成記錄，依最後完成日＋週期判斷下次到期，逾期未做的列入待辦並標註逾期天數。待辦頁最上方有依此規則算出的未完成清單。",
-    "Pemeriksaan masa uji coba (ditandai sampai 14/12): tugas harian dan mingguan sampai 14/12 (termasuk) semuanya ditandai selesai (tidak masuk daftar tertunda), mulai 15/12 harus benar-benar dicentang; tugas setiap 2 minggu / bulanan ditandai semua sesuai tanggal selesai yang dicatat sebelumnya, hanya catatan bertanggal yang diakui, jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, dan yang terlambat masuk daftar tertunda dengan jumlah hari terlambatnya. Daftar belum selesai menurut aturan ini ada di bagian atas halaman Tugas.");
-  h+=biRow("✓ → ⚠","每項任務都有三個色標：✓ 綠＝上次完成日期，→ 藍＝下次應完成日期，第三個是狀態——● 黃＝今天／明天到期，⚠ 橘紅＝已逾期（越紅逾時越久，數字是逾時天數），○ 灰＝還沒到期（數字是還剩幾天）。每日與每週工作 12/14（含）以前已標記完成會標 🧪，上次完成顯示標記日期；每兩週／每月上次完成顯示註記日期，逾期會顯示逾期天數。",
-    "Setiap tugas punya tiga label warna: ✓ hijau = tanggal terakhir selesai, → biru = tanggal berikutnya harus selesai, label ketiga adalah status — ● kuning = jatuh tempo hari ini/besok, ⚠ oranye-merah = sudah terlambat (semakin merah semakin lama, angka = hari terlambat), ○ abu-abu = belum jatuh tempo (angka = sisa hari). Tugas harian dan mingguan sampai 14/12 (termasuk) yang ditandai selesai diberi tanda 🧪 dan tanggal terakhir selesainya adalah tanggal penandaan itu; tugas setiap 2 minggu / bulanan menampilkan tanggal catatan terakhir, dan jika terlambat menampilkan jumlah hari terlambatnya.");
+  h+=biRow("📌 12/15","正式啟用基準：每日與每週工作 12/14（含）以前一律算已完成（不列待辦、不用補勾），12/15 起由幫手實際勾選／上傳更新今天及往後的工作；每兩週／每月已代入之前註記的完成日期，只認有日期的完成記錄，依最後完成日＋週期計算下次到期，逾期未做的列入待辦並標註逾期天數、從今天起補做；僱主待辦只列需要審核的申請（新裝置、遞延／改日期、無照片完成），未完成清單在今日／日曆／紀錄查看，不重複列出。",
+    "Patokan mulai resmi: tugas harian dan mingguan sampai 14/12 (termasuk) semuanya dihitung selesai (tidak masuk daftar tertunda, tidak perlu dicentang menyusul), mulai 15/12 pembantu mencentang / upload sendiri pekerjaan hari ini dan seterusnya; tugas setiap 2 minggu / bulanan sudah dimasukkan dari tanggal selesai yang dicatat sebelumnya, hanya catatan bertanggal yang diakui, jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, dan yang terlambat masuk daftar tertunda dengan jumlah hari terlambatnya untuk dikerjakan menyusul mulai hari ini; halaman Tugas majikan hanya berisi permintaan yang perlu disetujui (perangkat baru, penundaan / ubah tanggal, selesai tanpa foto), sedangkan daftar belum selesai dilihat di Hari ini / Kalender / Catatan dan tidak diulang di sana.");
+  h+=biRow("✓ → ⚠","每項任務都有三個色標：✓ 綠＝上次完成日期，→ 藍＝下次應完成日期，第三個是狀態——● 黃＝今天／明天到期，⚠ 橘紅＝已逾期（越紅逾時越久，數字是逾時天數），○ 灰＝還沒到期（數字是還剩幾天）。每日與每週工作 12/14（含）以前算已完成會標 📌，上次完成顯示基準日期；每兩週／每月上次完成顯示註記日期，逾期會顯示逾期天數。",
+    "Setiap tugas punya tiga label warna: ✓ hijau = tanggal terakhir selesai, → biru = tanggal berikutnya harus selesai, label ketiga adalah status — ● kuning = jatuh tempo hari ini/besok, ⚠ oranye-merah = sudah terlambat (semakin merah semakin lama, angka = hari terlambat), ○ abu-abu = belum jatuh tempo (angka = sisa hari). Tugas harian dan mingguan sampai 14/12 (termasuk) yang dihitung selesai diberi tanda 📌 dan tanggal terakhir selesainya adalah tanggal patokan itu; tugas setiap 2 minggu / bulanan menampilkan tanggal catatan terakhir, dan jika terlambat menampilkan jumlah hari terlambatnya.");
   h+=biRow("🏷️","每個任務名稱旁邊都有週期小備註，用顏色分：藍＝每日（小朋友晚餐是週一至週五、週末不排，標「週一至週五」）、紫＝每週・週幾（只有每週專有任務才標星期）、粉＝每兩週、黃＝每月。每兩週和每月的工作沒有固定日期，所以不標週幾。今日、待辦、日曆、紀錄和這份說明裡都一樣，看顏色和字就知道多久做一次。",
     "Di samping nama setiap tugas ada catatan kecil frekuensinya, dibedakan dengan warna: biru = setiap hari (makan malam anak Senin–Jumat, akhir pekan tidak dijadwalkan, ditandai “Senin–Jumat”), ungu = setiap minggu · harinya (hanya tugas mingguan yang mencantumkan hari), merah muda = setiap 2 minggu, kuning = setiap bulan. Tugas setiap 2 minggu dan bulanan tidak punya tanggal tetap, jadi harinya tidak dicantumkan. Sama di halaman Hari ini, Tugas, Kalender, Catatan, dan panduan ini — lihat warna dan tulisannya untuk tahu seberapa sering tugas itu dikerjakan.");
   h+=biRow("✏️🌐","自己寫的內容（休假／特別安排、無照片說明、遞延理由、催促訊息和回覆）可用中文或印尼文寫，對方切換語言就會看到翻譯版：家事常用詞彙（休假、半天、看醫生、買菜、晚餐、魚缸、床單、除螨、廚房、浴室、陽台、鞋櫃、照片、今天、明天、上午、下午等）會自動翻譯，數字和時間保留；翻不了的字會保留原文並標示「原文」。例如「休假半天 10-15:00」切到印尼文是「Libur setengah hari 10-15:00」，日曆格裡也會翻譯。",
@@ -4267,14 +4263,12 @@ function guideHtml(){
     "Pekerjaan terlambat disusul satu per hari sesuai urutan saran di bawah, tidak perlu dikejar selesai di hari yang sama.");
   h+=biRow("","勾選完成前會跳出確認框，請確認真的做完再按「確認完成」，避免誤觸。",
     "Sebelum mencentang selesai akan muncul kotak konfirmasi; pastikan benar-benar selesai lalu tekan “Konfirmasi selesai” agar tidak salah tekan.");
-  h+=biRow("📸 16:30","必須上傳 After（完成後）照片的工作，沒上傳不能勾選完成（不只晚餐）：①週一至週五固定「給小朋友做晚餐」（週末不排，晚餐照片必填）；②每週一至週五工作——週一清潔廚房、微波爐、冰箱與地板，週二孩子換床單＋除螨吸床墊、換大人枕頭套、清潔液拖地，週三清潔陽台與洗衣機外面，週四整理鞋櫃除臭擦拭（週四換魚缸過濾棉是分開的一項，不用照片），週五清潔小浴室與大浴室（除螨跟著大人、孩子換床單的節奏同步做）；③每兩週 4 項——成人換床單與被套＋除螨、魚缸大清潔（隔週四，與換過濾棉分開勾選）、整理兒童文具／藥品／電池電線櫃、整理小浴室化妝品與櫃子；④每月 5 項——清洗洗衣機（放洗衣球）、清潔外窗與紗窗、大寶床背面與小書櫃後牆壁除霉（大床背後牆壁一年一次）、清洗地墊、清潔廚房與浴室櫃子抽屜並檢查保質期。Before 照片可選；每日其他 6 項與週四換魚缸過濾棉不用上傳照片。16:30 是提醒時間、不是截止：今日頁與待辦會列出當天需上傳清單（週一至週五包含晚餐照片），16:30 一到，未上傳的會醒目提醒、幫手還會收到一次提醒；沒趕上 16:30 也可以遲傳／補傳（當天晚上或之後都可以，不會被擋）。但當天沒完成的工作就是未完成狀態，會列在今日頁與待辦「未完成的工作」，過了當天繼續列為未完成／逾期，直到補完成；補完成會標明補完成日期，不會假裝當天已完成。特殊情況真的沒辦法上傳 After 照片時，不能直接勾完成：幫手必須在該項工作裡寫下說明／備註，送給雇主批准；雇主批准後系統才標記完成並保留說明，未批准或被退回時必須補上傳照片，此申請不會自動批准。照片可以一次點選多張同時上傳（Before、After、晚餐每格最多 6 張），系統會自動壓縮成小檔，手機上看得清楚又省流量與同步時間。",
-    "Pekerjaan yang wajib upload foto After (sesudah), tanpa foto tidak bisa dicentang selesai (bukan hanya makan malam): ① memasak makan malam anak, tetap Senin–Jumat (akhir pekan tidak dijadwalkan, foto makan malam wajib); ② tugas Senin–Jumat — Senin dapur, microwave, kulkas & lantai; Selasa ganti seprai anak + vakum anti-tungau di kasur, ganti sarung bantal dewasa, pel dengan cairan pembersih; Rabu balkon & luar mesin cuci; Kamis rapikan lemari sepatu (hilangkan bau & lap; ganti kapas filter akuarium hari Kamis adalah tugas terpisah dan tidak perlu foto); Jumat kamar mandi kecil & besar (anti-tungau mengikuti jadwal ganti seprai anak dan dewasa); ③ 4 tugas setiap 2 minggu — seprai & sarung selimut dewasa + anti-tungau, pembersihan akuarium menyeluruh (Kamis bergantian, dicentang terpisah dari ganti kapas filter), lemari alat tulis/obat/baterai-kabel, kosmetik kamar mandi kecil & lemari; ④ 5 tugas bulanan — bersihkan mesin cuci (bola deterjen), jendela luar & kasa, sandaran tempat tidur Dabao & dinding belakang lemari buku kecil anti-jamur (dinding belakang tempat tidur besar setahun sekali), cuci keset, lemari/laci dapur & kamar mandi + periksa kedaluwarsa. Foto Before boleh saja; 6 tugas harian lainnya dan ganti kapas filter akuarium hari Kamis tidak perlu foto. Pukul 16:30 adalah waktu pengingat, bukan batas akhir: halaman Hari ini dan Tugas menampilkan daftar foto hari itu (Senin–Jumat termasuk foto makan malam); tepat pukul 16:30, yang belum diupload akan diingatkan dengan jelas dan pembantu menerima satu pengingat. Jika terlewat dari 16:30, tetap boleh upload terlambat / menyusul (malam itu atau sesudahnya, tidak diblokir). Tetapi pekerjaan yang tidak selesai hari itu statusnya belum selesai: ditampilkan di halaman Hari ini dan di “Pekerjaan belum selesai” pada halaman Tugas, dan setelah hari itu lewat tetap ditandai belum selesai / terlambat sampai diselesaikan menyusul; penyelesaian menyusul akan menampilkan tanggal menyusulnya, tidak berpura-pura sudah selesai hari itu. Jika benar-benar tidak bisa upload foto After, tidak boleh langsung dicentang selesai: pembantu harus menulis alasan/catatan pada pekerjaan itu dan mengirimnya untuk persetujuan majikan; setelah disetujui, sistem baru menandai selesai dan menyimpan alasannya. Jika belum atau tidak disetujui, foto harus dilengkapi; permintaan ini tidak pernah disetujui otomatis. Foto bisa dipilih banyak sekaligus untuk diupload bersamaan (Before, After, dan makan malam masing-masing maksimal 6 foto); sistem otomatis mengompresnya jadi file kecil, tetap jelas di HP dan hemat kuota serta waktu sinkronisasi.");
+  h+=biRow("📸 16:30","必須上傳 After（完成後）照片的工作，沒上傳不能勾選完成（不只晚餐）：①週一至週五固定「給小朋友做晚餐」（週末不排，晚餐照片必填）；②每週一至週五工作——週一清潔廚房、微波爐、冰箱與地板，週二孩子換床單＋除螨吸床墊、換大人枕頭套、清潔液拖地，週三清潔陽台與洗衣機外面，週四整理鞋櫃除臭擦拭（週四換魚缸過濾棉是分開的一項，不用照片），週五清潔小浴室與大浴室（除螨跟著大人、孩子換床單的節奏同步做）；③每兩週 4 項——成人換床單與被套＋除螨、魚缸大清潔（隔週四，與換過濾棉分開勾選）、整理兒童文具／藥品／電池電線櫃、整理小浴室化妝品與櫃子；④每月 5 項——清洗洗衣機（放洗衣球）、清潔外窗與紗窗、大寶床背面與小書櫃後牆壁除霉（大床背後牆壁一年一次）、清洗地墊、清潔廚房與浴室櫃子抽屜並檢查保質期。Before 照片可選；每日其他 6 項與週四換魚缸過濾棉不用上傳照片。16:30 是提醒時間、不是截止：今日頁與幫手待辦會列出當天需上傳清單（週一至週五包含晚餐照片；僱主待辦只列待審核申請，未上傳清單在今日頁看），16:30 一到，未上傳的會醒目提醒、幫手還會收到一次提醒；沒趕上 16:30 也可以遲傳／補傳（當天晚上或之後都可以，不會被擋）。但當天沒完成的工作就是未完成狀態，會列在今日頁與幫手待辦「未完成的工作」（僱主在今日／日曆／紀錄看），過了當天繼續列為未完成／逾期，直到補完成；補完成會標明補完成日期，不會假裝當天已完成。特殊情況真的沒辦法上傳 After 照片時，不能直接勾完成：幫手必須在該項工作裡寫下說明／備註，送給雇主批准；雇主批准後系統才標記完成並保留說明，未批准或被退回時必須補上傳照片，此申請不會自動批准。照片可以一次點選多張同時上傳（Before、After、晚餐每格最多 6 張），系統會自動壓縮成小檔，手機上看得清楚又省流量與同步時間。",
+    "Pekerjaan yang wajib upload foto After (sesudah), tanpa foto tidak bisa dicentang selesai (bukan hanya makan malam): ① memasak makan malam anak, tetap Senin–Jumat (akhir pekan tidak dijadwalkan, foto makan malam wajib); ② tugas Senin–Jumat — Senin dapur, microwave, kulkas & lantai; Selasa ganti seprai anak + vakum anti-tungau di kasur, ganti sarung bantal dewasa, pel dengan cairan pembersih; Rabu balkon & luar mesin cuci; Kamis rapikan lemari sepatu (hilangkan bau & lap; ganti kapas filter akuarium hari Kamis adalah tugas terpisah dan tidak perlu foto); Jumat kamar mandi kecil & besar (anti-tungau mengikuti jadwal ganti seprai anak dan dewasa); ③ 4 tugas setiap 2 minggu — seprai & sarung selimut dewasa + anti-tungau, pembersihan akuarium menyeluruh (Kamis bergantian, dicentang terpisah dari ganti kapas filter), lemari alat tulis/obat/baterai-kabel, kosmetik kamar mandi kecil & lemari; ④ 5 tugas bulanan — bersihkan mesin cuci (bola deterjen), jendela luar & kasa, sandaran tempat tidur Dabao & dinding belakang lemari buku kecil anti-jamur (dinding belakang tempat tidur besar setahun sekali), cuci keset, lemari/laci dapur & kamar mandi + periksa kedaluwarsa. Foto Before boleh saja; 6 tugas harian lainnya dan ganti kapas filter akuarium hari Kamis tidak perlu foto. Pukul 16:30 adalah waktu pengingat, bukan batas akhir: halaman Hari ini dan Tugas pembantu menampilkan daftar foto hari itu (Senin–Jumat termasuk foto makan malam; Tugas majikan hanya berisi permintaan yang perlu disetujui, daftar yang belum diupload dilihat di Hari ini); tepat pukul 16:30, yang belum diupload akan diingatkan dengan jelas dan pembantu menerima satu pengingat. Jika terlewat dari 16:30, tetap boleh upload terlambat / menyusul (malam itu atau sesudahnya, tidak diblokir). Tetapi pekerjaan yang tidak selesai hari itu statusnya belum selesai: ditampilkan di halaman Hari ini dan di “Pekerjaan belum selesai” pada halaman Tugas pembantu (majikan melihatnya di Hari ini / Kalender / Catatan), dan setelah hari itu lewat tetap ditandai belum selesai / terlambat sampai diselesaikan menyusul; penyelesaian menyusul akan menampilkan tanggal menyusulnya, tidak berpura-pura sudah selesai hari itu. Jika benar-benar tidak bisa upload foto After, tidak boleh langsung dicentang selesai: pembantu harus menulis alasan/catatan pada pekerjaan itu dan mengirimnya untuk persetujuan majikan; setelah disetujui, sistem baru menandai selesai dan menyimpan alasannya. Jika belum atau tidak disetujui, foto harus dilengkapi; permintaan ini tidak pernah disetujui otomatis. Foto bisa dipilih banyak sekaligus untuk diupload bersamaan (Before, After, dan makan malam masing-masing maksimal 6 foto); sistem otomatis mengompresnya jadi file kecil, tetap jelas di HP dan hemat kuota serta waktu sinkronisasi.");
   h+=biRow("🔄","照片傳錯不用怕：上傳後每一張都可以刪除或修改——縮圖右上角 ✕ 刪除、右下角 🔄 換一張，點照片放大後也有「換一張／刪除這張」按鈕。換照片不會取消完成勾選（已完成的工作也可以直接換）；刪除前會跳出確認，刪除已完成工作的最後一張 After 照片會同時取消勾選。幫手和雇主都可以操作，刪除／更換會同步給所有人。",
     "Salah upload foto tidak masalah: setiap foto yang sudah terupload bisa dihapus atau diubah — ✕ di kanan atas untuk menghapus, 🔄 di kanan bawah untuk mengganti, dan setelah foto diketuk untuk diperbesar juga ada tombol Ganti foto / Hapus foto ini. Mengganti foto tidak membatalkan tanda selesai (pekerjaan yang sudah selesai pun bisa langsung diganti fotonya); sebelum menghapus akan ada konfirmasi, dan menghapus foto After terakhir dari pekerjaan yang sudah selesai akan membatalkan tanda selesai. Pembantu dan majikan sama-sama bisa melakukannya, dan penghapusan / penggantian tersinkron ke semua orang.");
   h+=biRow("📸⭐","照片保留規則：🍱 晚餐照片永久保留、永不自動清理。其他照片（Before／After）保留 3 個月，超過就自動清理刪除（工作完成紀錄不會被刪，清理在連上雲端同步後自動執行並同步給所有人）。重要照片雇主點縮圖左上角 ☆ 收藏（變 ⭐），收藏的照片不會被自動刪除，幫手也不能刪除或更換收藏照片；雇主取消收藏後，超過 3 個月才會被清理。紀錄頁有照片保留統計（晚餐／收藏／其他各幾張、累計清理幾張）。",
     "Aturan penyimpanan foto: 🍱 foto makan malam disimpan selamanya, tidak pernah dibersihkan otomatis. Foto lain (Before/After) disimpan 3 bulan, lewat itu dibersihkan otomatis (catatan selesai tidak ikut terhapus; pembersihan berjalan setelah tersinkron ke cloud dan tersinkron ke semua orang). Foto penting diberi ⭐ oleh majikan di kiri atas gambar kecil; foto tersimpan tidak dihapus otomatis dan pembantu tidak bisa menghapus/menggantinya. Setelah majikan membatalkan simpanan, foto lewat 3 bulan baru dibersihkan. Statistiknya ada di halaman Catatan.");
-  h+=biRow("💧","水印防外流：幫手登入後，整個畫面（包括照片和彈出視窗）都有斜紋水印，顯示幫手的名字和當下時間，每分鐘更新；上傳的照片本身也燒入上傳者名字與上傳時間（底部條＋斜紋）。截圖或照片流到外面，都看得出是誰、什麼時候的，請勿把畫面截圖傳給外人。",
-    "Tanda air anti-bocor: setelah pembantu masuk, seluruh layar (termasuk foto dan jendela popup) memiliki tanda air miring yang menampilkan nama pembantu dan waktu saat ini, diperbarui setiap menit; foto yang diupload juga dibakar nama pengupload dan waktu upload (strip bawah + miring). Jika tangkapan layar atau foto bocor keluar, akan terlihat siapa dan kapan. Jangan kirim tangkapan layar ke orang luar.");
   h+=biRow(view.guideBi?"🍱 週一至週五":lang==="id"?"🍱 Senin–Jumat":"🍱 週一至週五","小朋友晚餐是週一至週五的固定任務，週六、週日不排。晚餐照片必填，週一至週五會列入 16:30 提醒清單；16:30 提醒上傳，遲傳也可以（沒趕上不會被擋，之後補傳即可）。當天沒做完／沒上傳照片勾選完成，就是未完成狀態，會留在未完成清單直到補完成。",
     "Makan malam anak adalah tugas tetap Senin–Jumat; Sabtu dan Minggu tidak dijadwalkan. Foto makan malam wajib dan Senin–Jumat masuk daftar pengingat 16:30; pengingat upload pukul 16:30, boleh upload terlambat (jika terlewat tidak diblokir, cukup upload menyusul). Jika hari itu tidak selesai / foto belum diupload untuk mencentang selesai, statusnya belum selesai dan tetap ada di daftar belum selesai sampai diselesaikan menyusul.");
   h+='</div>';
@@ -4565,13 +4559,13 @@ function recHtml(){
     histDates.sort();
     var hist=histDates.slice(-6);
     if(sch.last&&sch.last.presumed&&(!hist.length||hist[hist.length-1]<sch.last.date))
-      hist=hist.concat([sch.last.date+"🧪"]).slice(-6);
+      hist=hist.concat([sch.last.date+"📌"]).slice(-6);
     return '<div class="rowcard'+(sch.overdueDays>0?" row-overdue":sch.inDays===0?" row-todaydue":"")+
        '"><div class="ttl">'+task.icon+" "+esc(taskName(task))+freqTagHtml(task)+deferTag+'</div>'+
        schedHtml(task)+
        (hist.length?'<div class="chips">'+hist.map(function(d){
           var md=lang==="id"?d.slice(8,10)+"/"+d.slice(5,7):d.slice(5,10).replace("-","/");
-          return '<span class="chip">✓ '+md+(d.indexOf("🧪")>=0?" 🧪":"")+'</span>'}).join("")+'</div>':"")+
+          return '<span class="chip">✓ '+md+(d.indexOf("📌")>=0?" 📌":"")+'</span>'}).join("")+'</div>':"")+
        '</div>';
   }
   h+='<h2 class="sec">✨ '+t("periodicSec")+'</h2>'+schedLegendHtml();
@@ -4927,7 +4921,7 @@ function deferModal(occ){
    (isEmp?"":"<br>"+t("deferSub"))+'</div>'+schedHtml(occ.task)+
    '<label>'+t("deferType")+'</label><select id="df-type"><option value="defer">'+t("typeDefer")+'</option><option value="skip">'+t("typeSkip")+'</option></select>'+
    '<div id="df-datewrap"><label>'+t("newDate")+'</label><input type="date" id="df-date" aria-label="'+t("newDate")+'" min="'+todayStr()+'" value="'+addDays(occ.dueDate>todayStr()?occ.dueDate:todayStr(),1)+'"></div>'+
-   '<label>'+t("reason")+'</label><textarea id="df-reason" maxlength="1000" placeholder="'+t("reasonPh")+'"></textarea>'+writeHintHtml()+
+   '<label>'+t("reason")+(isEmp?"":' <span class="reqbadge">'+t("requiredTag")+'</span>')+'</label><textarea id="df-reason" maxlength="1000" placeholder="'+t("reasonPh")+'"></textarea>'+writeHintHtml()+'<div class="err" id="df-err"></div>'+
    '<div class="btnrow"><button class="btn-cancel" data-act="closemodal">'+t("cancel")+'</button>'+
    '<button class="btn-ok" id="df-send">'+(isEmp?t("applyChange"):t("sendReq"))+'</button></div>');
   document.getElementById("df-type").addEventListener("change",function(){
@@ -4937,12 +4931,13 @@ function deferModal(occ){
     var type=document.getElementById("df-type").value;
     var toDate=document.getElementById("df-date").value;
     var reason=cleanText(document.getElementById("df-reason").value,1000);
+    if(!isEmp&&!reason){formErr("df-err",t("errReasonRequired"));document.getElementById("df-reason").focus();return}
     if(type==="defer"&&!toDate){toast(t("deferErr"));document.getElementById("df-date").focus();return}
     if(type==="defer"&&toDate<todayStr()){toast(t("errDatePast"));return}
     var req={id:uid(),occId:occ.occId,taskId:occ.task.id,type:type,
       fromDate:occ.task.cat==="interval"?occ.origDate:occ.origDate,toDate:type==="defer"?toDate:null,
       reason:reason,by:me,status:isEmp?"approved":"pending",
-      createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),seenBy:[me]};
+      createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),seenBy:isEmp?[me]:[]};
     state.requests.push(req);
     if(isEmp)applyRequest(req);
     closeModal();toast(t("reqSent"));mutate();
@@ -5096,7 +5091,7 @@ function noPhotoModal(occ){
       var now=new Date().toISOString();
       var req={id:uid(),occId:fresh.occId,taskId:fresh.task.id,type:"nophoto",
         fromDate:fresh.dueDate,toDate:null,reason:note,by:me,
-        status:isEmp?"approved":"pending",createdAt:now,updatedAt:now,seenBy:[me]};
+        status:isEmp?"approved":"pending",createdAt:now,updatedAt:now,seenBy:isEmp?[me]:[]};
       if(isEmp){req.decidedAt=now;req.decidedBy=me}
       state.requests.push(req);
       if(isEmp)applyRequest(req);
@@ -5214,33 +5209,9 @@ document.getElementById("filepick").addEventListener("change",function(){
    step quality/size down until each photo is roughly <=60KB. Canvas
    re-encoding also strips EXIF/location metadata. */
 var webpOk=null;
-/* Burn uploader name + time into the photo: a clear strip along the
-   bottom plus faint diagonal repeats across the image, so cropping
-   the strip off does not remove the trace. */
-function drawPhotoWatermark(ctx,w,h){
-  try{
-    var txt=wmText();if(!txt)return;
-    var fs=Math.max(12,Math.round(w*0.03));
-    ctx.save();
-    ctx.translate(w/2,h/2);ctx.rotate(-24*Math.PI/180);
-    ctx.font="800 "+Math.round(fs*1.15)+"px sans-serif";
-    ctx.textAlign="center";ctx.textBaseline="middle";
-    ctx.fillStyle="rgba(255,255,255,.20)";
-    ctx.shadowColor="rgba(0,0,0,.35)";ctx.shadowBlur=3;
-    [-h/4,0,h/4].forEach(function(y){ctx.fillText(txt,0,y)});
-    ctx.restore();
-    ctx.font="700 "+fs+"px sans-serif";
-    ctx.textAlign="left";ctx.textBaseline="middle";
-    var bh=Math.round(fs*1.9),bw=Math.min(w,ctx.measureText(txt).width+fs*1.2);
-    ctx.fillStyle="rgba(0,0,0,.48)";ctx.fillRect(0,h-bh,bw,bh);
-    ctx.fillStyle="rgba(255,255,255,.96)";
-    ctx.fillText(txt,fs*0.6,h-bh/2,w-fs);
-  }catch(e){}
-}
 function encodePhoto(img,w,h,quality){
   var c=document.createElement("canvas");c.width=w;c.height=h;
   var ctx=c.getContext("2d");ctx.drawImage(img,0,0,w,h);
-  drawPhotoWatermark(ctx,w,h);
   if(webpOk===null)webpOk=c.toDataURL("image/webp",0.6).indexOf("data:image/webp")===0;
   return c.toDataURL(webpOk?"image/webp":"image/jpeg",quality);
 }
@@ -5361,6 +5332,7 @@ document.addEventListener("click",function(e){
     setTimeout(function(){var el=document.querySelector(".dayhero");
       if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60)}
   else if(act==="toggle"){
+    if(myRole()==="employer")return; /* employer views completion, helper checks it off */
     var occ=occById(occId);if(!occ||occ.presumedDone||occ.superseded)return;
     if(occ.done){
       confirmModal(t("confirmUncheck"),function(){
@@ -5380,8 +5352,9 @@ document.addEventListener("click",function(e){
       doComplete(occ);
     }
   }
-  else if(act==="addphoto"){pickPhoto(occId,el.getAttribute("data-slot"))}
+  else if(act==="addphoto"){if(myRole()==="employer")return;pickPhoto(occId,el.getAttribute("data-slot"))}
   else if(act==="repphoto"){
+    if(myRole()==="employer")return;
     /* modify an already-uploaded photo: pick a new one to swap in place */
     var recR=state.records[occId],slotR=el.getAttribute("data-slot");
     var srcR=photoList(recR,slotR)[parseInt(el.getAttribute("data-idx")||"0",10)];
@@ -5408,7 +5381,8 @@ document.addEventListener("click",function(e){
     closeModal();mutate();
   }
   else if(act==="delphoto"){
-    /* delete an already-uploaded photo (helper and employer both may);
+    if(myRole()==="employer")return;
+    /* delete an already-uploaded photo (helper only; employer views);
        always confirm first so a stray tap cannot wipe a photo */
     var rec3=state.records[occId],slot3=el.getAttribute("data-slot");
     var idx3=parseInt(el.getAttribute("data-idx")||"0",10);
@@ -5450,7 +5424,7 @@ document.addEventListener("click",function(e){
       var retNote4=slot4==="meal"?t("photoMealNote")
         :kept4?t("photoKeptNote")
         :t("photoCleanOn").replace("{date}",niceDate(addMonthsStr(pdate4,3)));
-      var canEdit4=myRole()==="employer"||!kept4;
+      var canEdit4=myRole()!=="employer"&&!kept4;
       openModal(
       '<img class="full" src="'+esc(src4)+'" alt="">'+
       (list4.length>1?'<div class="sub" style="text-align:center;margin-top:8px">'+(idx4+1)+" / "+list4.length+'</div>':"")+
@@ -5465,10 +5439,11 @@ document.addEventListener("click",function(e){
       (canEdit4?'<div class="btnrow">'+
       '<button class="btn-replace" data-act="repphoto" data-occ="'+esc(occId)+'" data-slot="'+esc(slot4)+'" data-idx="'+idx4+'">'+t("replacePhoto")+'</button>'+
       '<button class="btn-danger" data-act="delphoto" data-occ="'+esc(occId)+'" data-slot="'+esc(slot4)+'" data-idx="'+idx4+'">'+t("deletePhoto")+'</button>'+
-      '</div>':'<div class="sub" style="text-align:center;margin-top:10px">'+t("keptProtected")+'</div>'));
+      '</div>':(kept4&&myRole()!=="employer"?'<div class="sub" style="text-align:center;margin-top:10px">'+t("keptProtected")+'</div>':"")));
     }
   }
   else if(act==="like"){
+    if(myRole()==="employer")return;
     if(!state.records[occId]){var o2=occById(occId);state.records[occId]={taskId:o2.task.id,dueDate:o2.origDate,photos:{},likes:[]}}
     var rec5=state.records[occId];rec5.likes=rec5.likes||[];
     var i=rec5.likes.indexOf(me);
@@ -5476,8 +5451,8 @@ document.addEventListener("click",function(e){
     rec5.updatedAt=new Date().toISOString();
     mutate();
   }
-  else if(act==="defer"){var o3=occById(occId);if(o3)deferModal(o3)}
-  else if(act==="nophoto"){var o5=occById(occId);if(o5)noPhotoModal(o5)}
+  else if(act==="defer"){if(myRole()==="employer")return;var o3=occById(occId);if(o3)deferModal(o3)}
+  else if(act==="nophoto"){if(myRole()==="employer")return;var o5=occById(occId);if(o5)noPhotoModal(o5)}
   else if(act==="nudge"){if(myRole()!=="employer")return;var o4=occById(occId);if(o4)nudgeModal(o4)}
   else if(act==="addevent"){eventModal()}
   else if(act==="delevent"){
@@ -6095,7 +6070,6 @@ Promise.resolve().then(function(){return pull()}).then(function(){
   syncState=cloudStateAfterFail();cacheSave();render();
 });
 setInterval(function(){checkPhotoReminder(true)},30000);
-setInterval(updateWatermark,20000);
 /* a device waiting for employer approval polls faster, so it enters on
    its own shortly after the employer approves it */
 setInterval(function(){
