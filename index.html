@@ -176,6 +176,23 @@ h2.sec .cnt{background:var(--sun);color:#5c3d00;border-radius:999px;font-size:12
 .abtn.ghost{background:transparent}
 .abtn.liked{background:#ffe0ec;color:#c2185b;border-color:#ffb3d1}
 .abtn:disabled{opacity:.45}
+/* daily jobs other than children's dinner: small optional-photo button */
+.abtn.optupload{padding:5px 11px;font-size:12.5px;min-height:34px;background:transparent;
+  color:var(--muted);border:1.5px dashed var(--line);font-weight:800}
+.abtn.optupload:active{background:var(--soft);color:var(--teal-d)}
+.slot .optaddrow{margin-top:7px}
+.leaverow{width:100%;text-align:left;display:block}
+.leaverow:active{outline:2px solid var(--sun)}
+.leavefilters{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+/* small explanatory notes under admin headings: expandable, collapsed by default */
+details.notefold{margin-top:4px}
+details.notefold>summary{display:flex;align-items:center;gap:6px;list-style:none;cursor:pointer;
+  font-size:12.5px;font-weight:900;color:var(--muted);min-height:34px;padding:4px 2px}
+details.notefold>summary::-webkit-details-marker{display:none}
+details.notefold>summary .chev{font-size:18px;line-height:1;transition:transform .15s}
+details.notefold[open]>summary .chev{transform:rotate(90deg)}
+details.notefold .notebody{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.65;padding:2px 2px 6px}
+.admincard details.fold.catfold{box-shadow:none;border:1.5px solid var(--line);margin-top:14px}
 /* photos: each slot holds several compressed photos */
 .photos{margin-top:11px;display:flex;flex-direction:column;gap:12px}
 .slot .slbl{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:5px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
@@ -593,7 +610,7 @@ function freqTagBiHtml(task){
 /* ===== i18n ===== */
 var I18N={
 zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",username:"用戶名",password:"密碼",
- nameOpt:"顯示名字（可不填）",roleQ:"我是…",employer:"雇主",helper:"幫手",admin:"管理員",adminTitle:"👑 管理員・安全中心（最高權限）",adminClaimTitle:"👑 設定管理員（最高權限・只限 mama／Linda）",adminClaimNote:"目前還沒有管理員。首次認領不用等批准：由 mama（Linda）本人首次登錄後，用自己的雇主帳號直接在這台裝置認領（新裝置也可以），認領後 mama 就是管理員；其他雇主不能認領。認領後只有管理員能批准第四位新使用者與新裝置、看所有人最後登錄時間、停用帳號、撤銷裝置、匯出備份，以及設定／修改共同同步碼。管理員只能有一位，之後只能由管理員本人移交給另一位雇主，不能自行再認領。",adminClaimBtn:"👑 我是 mama（Linda），認領管理員",adminClaimConfirm:"確定認領管理員嗎？認領後 mama 就是唯一最高權限：新使用者、新裝置都要你批准，共同同步碼也只有你能改，其他雇主不能再認領，只能由你移交。請確認這是 mama（Linda）本人的帳號。",adminClaimedToast:"👑 已認領管理員，最高權限生效",adminOnlyLinda:"🔒 管理員首次只能由 mama（Linda）本人的雇主帳號認領，其他雇主不能認領。請 mama 登入後到「紀錄」頁認領；認領後只能由管理員本人移交。",adminWaitClaim:"⚠️ 尚未設定管理員：首次認領不用等批准，請 mama（Linda）用雇主帳號登入後直接認領管理員（其他雇主不能認領），之後新使用者與新裝置才由管理員批准。",goClaimAdmin:"👑 去認領管理員",adminIs:"管理員",adminYou:"你就是管理員（最高權限）",securityManagedBy:"安全設定、新使用者與新裝置批准、共同同步碼修改，都只有管理員可以操作。",adminTierNote:"權限分三級：👑 管理員（Linda，最高）批准新使用者／新裝置、看所有人最後登錄、停用帳號、撤銷裝置、改共同同步碼、匯出備份；👩 雇主看工作、批准遞延／無照片申請、催促與安排休假，不能改同步碼、不能批准裝置（只有管理員未認領前、或管理員本人新裝置恢復時，另一位雇主才能批准那一台）；🧕 幫手做工作、上傳照片、申請遞延／無照片說明。",allUsers:"👥 所有使用者・最後登錄時間",lastLogin:"最後登錄",lastSeen:"最後使用",neverLogin:"尚無登錄紀錄（下次登入會記錄）",loginCount:"登錄次數",approvedDevices:"已批准裝置",createdOn:"帳號建立",pendingApplicants:"🙋 等管理員批准（新使用者／新裝置）",allDevices:"📱 全部裝置",makeEmployer:"👩 設為雇主",makeHelper:"🧕 設為幫手",transferAdmin:"👑 移交管理員給她",transferConfirm:"確定把管理員（最高權限）移交給這個雇主帳號嗎？移交後你會變成一般雇主，不能再批准裝置或修改共同同步碼。",roleChangeConfirm:"確定更改這個帳號的權限等級嗎？",roleChangedToast:"✅ 權限已更改",adminTransferredToast:"👑 管理員已移交",onlyAdminCode:"🔒 共同同步碼只有管理員 {name} 可以設定與修改，其他雇主和幫手都不可以。需要換碼時請聯絡管理員。",relNow:"剛剛",relMin:"{n} 分鐘前",relHour:"{n} 小時前",relDay:"{n} 天前",goLogin:"登入開始",goReg:"註冊並開始",rememberNote:"📱 這支手機會記住登入：下次從同一個圖示打開，不用再輸密碼。只有按「退出」，或超過 30 天沒打開，才需要重新登入。",
+ nameOpt:"顯示名字（可不填）",roleQ:"我是…",employer:"雇主",helper:"幫手",admin:"管理員",adminTitle:"👑 管理員・安全中心（最高權限）",adminClaimTitle:"👑 設定管理員（最高權限・只限 mama／Linda）",adminClaimNote:"目前還沒有管理員。首次認領不用等批准：由 mama（Linda）本人首次登錄後，用自己的雇主帳號直接在這台裝置認領（新裝置也可以），認領後 mama 就是管理員；其他雇主不能認領。認領後只有管理員能批准第四位新使用者與新裝置、看所有人最後登錄時間、停用帳號、撤銷裝置、匯出備份，以及設定／修改共同同步碼。管理員只能有一位，之後只能由管理員本人移交給另一位雇主，不能自行再認領。",adminClaimBtn:"👑 我是 mama（Linda），認領管理員",adminClaimConfirm:"確定認領管理員嗎？認領後 mama 就是唯一最高權限：新使用者、新裝置都要你批准，共同同步碼也只有你能改，其他雇主不能再認領，只能由你移交。請確認這是 mama（Linda）本人的帳號。",adminClaimedToast:"👑 已認領管理員，最高權限生效",adminOnlyLinda:"🔒 管理員首次只能由 mama（Linda）本人的雇主帳號認領，其他雇主不能認領。請 mama 登入後到「紀錄」頁認領；認領後只能由管理員本人移交。",adminWaitClaim:"⚠️ 尚未設定管理員：首次認領不用等批准，請 mama（Linda）用雇主帳號登入後直接認領管理員（其他雇主不能認領），之後新使用者與新裝置才由管理員批准。",goClaimAdmin:"👑 去認領管理員",adminIs:"管理員",adminYou:"你就是管理員（最高權限）",securityManagedBy:"安全設定、新使用者與新裝置批准、共同同步碼修改，都只有管理員可以操作。",adminTierNote:"權限分三級：👑 管理員（Linda，最高）批准新使用者／新裝置、看所有人最後登錄、停用帳號、撤銷裝置、改共同同步碼、匯出備份；👩 雇主看工作、批准遞延／無照片申請、催促與安排休假，不能改同步碼、不能批准裝置（只有管理員未認領前、或管理員本人新裝置恢復時，另一位雇主才能批准那一台）；🧕 幫手做工作、上傳照片、申請遞延／無照片說明。",allUsers:"👥 所有使用者・最後登錄時間",lastLogin:"最後登錄",lastSeen:"最後使用",neverLogin:"尚無登錄紀錄（下次登入會記錄）",loginCount:"登錄次數",approvedDevices:"已批准裝置",createdOn:"帳號建立",pendingApplicants:"🙋 等管理員批准（新使用者／新裝置）",allDevices:"📱 歷史審核記錄",noteExpand:"說明",makeEmployer:"👩 設為雇主",makeHelper:"🧕 設為幫手",transferAdmin:"👑 移交管理員給她",transferConfirm:"確定把管理員（最高權限）移交給這個雇主帳號嗎？移交後你會變成一般雇主，不能再批准裝置或修改共同同步碼。",roleChangeConfirm:"確定更改這個帳號的權限等級嗎？",roleChangedToast:"✅ 權限已更改",adminTransferredToast:"👑 管理員已移交",onlyAdminCode:"🔒 共同同步碼只有管理員 {name} 可以設定與修改，其他雇主和幫手都不可以。需要換碼時請聯絡管理員。",relNow:"剛剛",relMin:"{n} 分鐘前",relHour:"{n} 小時前",relDay:"{n} 天前",goLogin:"登入開始",goReg:"註冊並開始",rememberNote:"📱 這支手機會記住登入：下次從同一個圖示打開，不用再輸密碼。只有按「退出」，或超過 30 天沒打開，才需要重新登入。",
  userPh:"例如 linda",passPh:"設定一組密碼",namePh:"例如 Linda",
  errFill:"請填用戶名和密碼",errExist:"這個用戶名已註冊，請直接登入",errNoUser:"找不到這個用戶名，請先註冊",
  errPass:"密碼不對，請再試一次",syncCode:"家戶同步碼（大家用同一組）",syncCodePh:"填目前正在用的同步碼",
@@ -605,7 +622,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  todayTasks:"今天的工作",dayTasks:"這天的工作",progress:"完成進度",allDone:"全部完成，辛苦了！🎉",
  dailySec:"每日工作",weeklySec:"每週工作",bigSec:"定期大掃除",overdueSec:"逾期未完成",
  overdue:"逾期",deferredTag:"已遞延",skippedTag:"本次跳過",doneAt:"完成於",historyTag:"歷史紀錄",
- before:"Before 之前（可選）",after:"After 之後",mealPhoto:"晚餐照片",addPhoto:"上傳照片",photoOpt:"照片（可選）",
+ before:"Before 之前（可選）",after:"After 之後",mealPhoto:"晚餐照片",addPhoto:"上傳照片",photoOpt:"照片（非必填）",addPhotoOpt:"Upload 照片（非必填）",addMoreOpt:"Upload 更多照片（非必填）",
  tapUpload:"點此多選上傳",like:"讚",defer:"申請遞延",deferDirect:"改日期",nudge:"催促一下",askQ:"問問看",
  future:"即將到來",nextDue:"下次",lastDone:"上次完成",dueOn:"到期日",
  lastShort:"上次",nextShort:"下次",noRecord:"無紀錄",overdueDays:"逾期 {n} 天",
@@ -621,6 +638,9 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  eventType:"類型",typeLeave:"休假",typeSpecial:"特別安排",save:"儲存",cancel:"取消",del:"刪除",
  todoTitle:"待辦與提醒",pendingSec:"待審核的申請",myReqSec:"我的申請",decidedSec:"已處理的申請",nudgeSec:"催促訊息",unfinishedSec:"未完成的工作",empTodoHint:"這裡只列需要你審核的東西（新裝置、遞延／改日期、無照片完成申請）。幫手未完成的工作請到「今日」「日曆」或「紀錄」查看，不在這裡重複列出。",helperTodoHint:"逾期未完成會放在最上方，先補做；下面是提醒：雇主催促、你的申請結果、休假安排。今天的工作在「今日」分類裡做。",todoGoToday:"去「今日」做工作",todoWorkSummary:"未完成工作：逾期 {od} 項 · 今天 {td} 項",nudgeUnread:"未讀催促",nudgeFrom:"雇主催促",errReasonRequired:"請先填寫理由，雇主看理由才好審核。",requiredTag:"必填",
  upcomingSec:"未來 7 天",eventsSec:"休假與特別安排",nonePending:"目前沒有待處理的申請 👍",
+ leaveQuery:"休假結果查詢",leaveAll:"全部",leaveYear:"本年",leaveMonth:"本月",leaveUpcoming:"即將休假",leavePast:"已休完",leaveOngoing:"正在休假",
+ leaveSummary:"共 {n} 次 · 共 {d} 天",leaveTaken:"已休 {d} 天",leaveNotYet:"還沒休 {d} 天",leaveDays:"{d} 天",
+ leaveNone:"這個範圍沒有休假紀錄",leaveQueryHint:"點一筆跳到那一天；只算「休假」，特別安排不算。",goExecute:"去執行 ›",viewDay:"查看那天 ›",
  noneUnfinished:"沒有未完成的工作，太棒了 🎉",noneUpcoming:"未來 7 天沒有定期大掃除",
  approve:"批准",reject:"不批准",autoApproved:"2 天未回覆，自動批准",approved:"已批准",rejected:"未批准",pending:"等待確認",
  reqDefer:"申請遞延到",reqSkip:"申請本次跳過",reason:"理由",fromDate:"原定",toDate:"改到",
@@ -634,6 +654,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  recTitle:"紀錄與匯出",stat3m:"近 3 個月完成率",statDone:"已完成（近3個月）",statMiss:"未完成（近3個月）",
  exportCsv:"⬇️ 匯出清單（Excel CSV）",copyList:"📋 複製清單文字",copied:"已複製！",exportNote:"清單包含近 3 個月每項工作的日期與完成狀態。",
  periodicSec:"全部任務總覽（上次／下次／逾期）",recDaily:"每日工作",recWeekly:"每週工作",recBiweekly:"每兩週工作",recMonthly:"每月工作",recExpandHint:"點開分類看細項（上次／下次／逾期）；❗是逾期＋今天到期還沒完成的數量",recOverdueN:"⚠ 逾期 {n} 項",recTodayN:"● 今天到期 {n} 項",recentSec:"最近完成的紀錄",noneRecent:"還沒有完成紀錄",
+ allTasks:"全部任務總覽",overviewCalHint:"全部任務的內容與頻率，點開分類看細項。",exportOverview:"⬇️ 導出任務清單（CSV）",shareOverview:"📤 分享任務清單",copyOverview:"📋 複製任務清單",shareCopied:"已複製任務清單，可貼到 LINE 分享",csvFreq:"頻率",csvDetail:"任務內容",
  cloudSec:"雲端同步設定",cloudNote:"雲端資料表已建立；下方新版 SQL 是安全強化，請雇主在 Supabase SQL Editor 執行一次，執行後按重新整理確認顯示「已同步」。要讓雲端通，請用匯出的檔案在 Chrome 開啟（在 Muse 裡面開，外部連線被擋，雲端不會通），並填好家戶同步碼（雇主和幫手用同一組）。",
  cloudStatus:"目前狀態",codeFilled:"已填同步碼（不顯示內容）",codeMissing:"尚未填同步碼，請在下面補填",saveCodeSync:"儲存同步碼並立即同步",helperCodeNote:"請向雇主確認目前正在用的同步碼，填在上面這格，再按「儲存同步碼並立即同步」。",helperSetupBanner:"尚未填同步碼，資料先存在這支手機。請向雇主確認目前同步碼，到「紀錄」頁最下方填好。",helperLockedBanner:"同步碼不對，打不開雲端資料，資料先存在這支手機。請向雇主確認目前同步碼，到「紀錄」頁最下方填好。",sqlRef:"SQL（雲端安全強化，雇主執行一次）",goFillCode:"去補填",
  codeJoinNote:"上面這格填「目前正在用的同步碼」：第一次設定、或雇主換好新碼後，其他人跟著填同一組新碼。⚠️ 不要直接在這格填一組全新的碼想換密碼——雲端資料是用舊碼加密的，會打不開。換密碼請用下面「更換同步碼」。",
@@ -833,7 +854,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  dowShort:["日","一","二","三","四","五","六"],
  months:["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]},
 id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",username:"Nama pengguna",password:"Kata sandi",
- nameOpt:"Nama tampilan (boleh kosong)",roleQ:"Saya adalah…",employer:"Majikan",helper:"Pembantu",admin:"Admin",adminTitle:"👑 Admin・Pusat keamanan (izin tertinggi)",adminClaimTitle:"👑 Tetapkan admin (izin tertinggi・khusus mama/Linda)",adminClaimNote:"Belum ada admin. Klaim pertama tidak perlu menunggu persetujuan: Linda sendiri mengklaim langsung di perangkat ini (termasuk perangkat baru) dengan akun majikannya. Setelah itu hanya admin yang bisa menyetujui pengguna keempat & perangkat baru, melihat waktu masuk terakhir semua orang, menonaktifkan akun, mencabut perangkat, mengekspor cadangan, dan mengatur/mengganti kode sinkronisasi bersama; majikan lain dan pembantu tidak bisa. Admin hanya satu orang dan hanya bisa diserahkan oleh admin sendiri.",adminClaimBtn:"👑 Saya mama (Linda), klaim admin",adminClaimConfirm:"Yakin mengklaim admin? Kamu menjadi satu-satunya izin tertinggi: pengguna & perangkat baru harus kamu setujui, kode bersama hanya kamu yang bisa mengganti. Pastikan ini akun Linda sendiri.",adminClaimedToast:"👑 Admin sudah diklaim, izin tertinggi berlaku",adminOnlyLinda:"🔒 Admin pertama hanya bisa diklaim akun majikan mama (Linda) sendiri; majikan lain tidak bisa mengklaim. Mama masuk lalu klaim di halaman Catatan; setelah itu hanya bisa diserahkan oleh admin sendiri.",adminWaitClaim:"⚠️ Admin belum ditetapkan: klaim pertama tidak perlu menunggu persetujuan; mama (Linda) masuk dengan akun majikan dan langsung klaim admin (majikan lain tidak bisa mengklaim); setelah itu pengguna & perangkat baru disetujui admin.",goClaimAdmin:"👑 Klaim admin",adminIs:"Admin",adminYou:"Kamu adalah admin (izin tertinggi)",securityManagedBy:"Pengaturan keamanan, persetujuan pengguna & perangkat baru, dan ganti kode bersama hanya bisa dilakukan admin.",adminTierNote:"Tiga tingkat izin: 👑 Admin (Linda, tertinggi) menyetujui pengguna/perangkat baru, melihat masuk terakhir semua orang, menonaktifkan akun, mencabut perangkat, mengganti kode bersama, ekspor cadangan; 👩 Majikan melihat pekerjaan, menyetujui penundaan/tanpa foto, mengingatkan & mengatur libur — tidak bisa mengganti kode atau menyetujui perangkat (kecuali sebelum admin diklaim, atau memulihkan perangkat baru admin sendiri); 🧕 Pembantu mengerjakan tugas, upload foto, meminta penundaan/alasan tanpa foto.",allUsers:"👥 Semua pengguna・waktu masuk terakhir",lastLogin:"Terakhir masuk",lastSeen:"Terakhir aktif",neverLogin:"Belum ada catatan masuk (masuk berikutnya akan tercatat)",loginCount:"Jumlah masuk",approvedDevices:"Perangkat disetujui",createdOn:"Akun dibuat",pendingApplicants:"🙋 Menunggu persetujuan admin (pengguna/perangkat baru)",allDevices:"📱 Semua perangkat",makeEmployer:"👩 Jadikan majikan",makeHelper:"🧕 Jadikan pembantu",transferAdmin:"👑 Serahkan admin kepadanya",transferConfirm:"Yakin menyerahkan admin (izin tertinggi) ke akun majikan ini? Setelah itu kamu menjadi majikan biasa dan tidak bisa lagi menyetujui perangkat atau mengganti kode bersama.",roleChangeConfirm:"Yakin mengubah tingkat izin akun ini?",roleChangedToast:"✅ Izin sudah diubah",adminTransferredToast:"👑 Admin sudah diserahkan",onlyAdminCode:"🔒 Kode sinkronisasi bersama hanya bisa diatur & diganti oleh admin {name}; majikan lain dan pembantu tidak bisa. Hubungi admin jika perlu ganti kode.",relNow:"baru saja",relMin:"{n} menit lalu",relHour:"{n} jam lalu",relDay:"{n} hari lalu",goLogin:"Masuk sekarang →",goReg:"Daftar & mulai",rememberNote:"📱 HP ini mengingat login: lain kali buka dari ikon yang sama, tidak perlu isi kata sandi lagi. Hanya setelah menekan Keluar, atau tidak dibuka lebih dari 30 hari, harus masuk lagi.",
+ nameOpt:"Nama tampilan (boleh kosong)",roleQ:"Saya adalah…",employer:"Majikan",helper:"Pembantu",admin:"Admin",adminTitle:"👑 Admin・Pusat keamanan (izin tertinggi)",adminClaimTitle:"👑 Tetapkan admin (izin tertinggi・khusus mama/Linda)",adminClaimNote:"Belum ada admin. Klaim pertama tidak perlu menunggu persetujuan: Linda sendiri mengklaim langsung di perangkat ini (termasuk perangkat baru) dengan akun majikannya. Setelah itu hanya admin yang bisa menyetujui pengguna keempat & perangkat baru, melihat waktu masuk terakhir semua orang, menonaktifkan akun, mencabut perangkat, mengekspor cadangan, dan mengatur/mengganti kode sinkronisasi bersama; majikan lain dan pembantu tidak bisa. Admin hanya satu orang dan hanya bisa diserahkan oleh admin sendiri.",adminClaimBtn:"👑 Saya mama (Linda), klaim admin",adminClaimConfirm:"Yakin mengklaim admin? Kamu menjadi satu-satunya izin tertinggi: pengguna & perangkat baru harus kamu setujui, kode bersama hanya kamu yang bisa mengganti. Pastikan ini akun Linda sendiri.",adminClaimedToast:"👑 Admin sudah diklaim, izin tertinggi berlaku",adminOnlyLinda:"🔒 Admin pertama hanya bisa diklaim akun majikan mama (Linda) sendiri; majikan lain tidak bisa mengklaim. Mama masuk lalu klaim di halaman Catatan; setelah itu hanya bisa diserahkan oleh admin sendiri.",adminWaitClaim:"⚠️ Admin belum ditetapkan: klaim pertama tidak perlu menunggu persetujuan; mama (Linda) masuk dengan akun majikan dan langsung klaim admin (majikan lain tidak bisa mengklaim); setelah itu pengguna & perangkat baru disetujui admin.",goClaimAdmin:"👑 Klaim admin",adminIs:"Admin",adminYou:"Kamu adalah admin (izin tertinggi)",securityManagedBy:"Pengaturan keamanan, persetujuan pengguna & perangkat baru, dan ganti kode bersama hanya bisa dilakukan admin.",adminTierNote:"Tiga tingkat izin: 👑 Admin (Linda, tertinggi) menyetujui pengguna/perangkat baru, melihat masuk terakhir semua orang, menonaktifkan akun, mencabut perangkat, mengganti kode bersama, ekspor cadangan; 👩 Majikan melihat pekerjaan, menyetujui penundaan/tanpa foto, mengingatkan & mengatur libur — tidak bisa mengganti kode atau menyetujui perangkat (kecuali sebelum admin diklaim, atau memulihkan perangkat baru admin sendiri); 🧕 Pembantu mengerjakan tugas, upload foto, meminta penundaan/alasan tanpa foto.",allUsers:"👥 Semua pengguna・waktu masuk terakhir",lastLogin:"Terakhir masuk",lastSeen:"Terakhir aktif",neverLogin:"Belum ada catatan masuk (masuk berikutnya akan tercatat)",loginCount:"Jumlah masuk",approvedDevices:"Perangkat disetujui",createdOn:"Akun dibuat",pendingApplicants:"🙋 Menunggu persetujuan admin (pengguna/perangkat baru)",allDevices:"📱 Riwayat peninjauan",noteExpand:"Penjelasan",makeEmployer:"👩 Jadikan majikan",makeHelper:"🧕 Jadikan pembantu",transferAdmin:"👑 Serahkan admin kepadanya",transferConfirm:"Yakin menyerahkan admin (izin tertinggi) ke akun majikan ini? Setelah itu kamu menjadi majikan biasa dan tidak bisa lagi menyetujui perangkat atau mengganti kode bersama.",roleChangeConfirm:"Yakin mengubah tingkat izin akun ini?",roleChangedToast:"✅ Izin sudah diubah",adminTransferredToast:"👑 Admin sudah diserahkan",onlyAdminCode:"🔒 Kode sinkronisasi bersama hanya bisa diatur & diganti oleh admin {name}; majikan lain dan pembantu tidak bisa. Hubungi admin jika perlu ganti kode.",relNow:"baru saja",relMin:"{n} menit lalu",relHour:"{n} jam lalu",relDay:"{n} hari lalu",goLogin:"Masuk sekarang →",goReg:"Daftar & mulai",rememberNote:"📱 HP ini mengingat login: lain kali buka dari ikon yang sama, tidak perlu isi kata sandi lagi. Hanya setelah menekan Keluar, atau tidak dibuka lebih dari 30 hari, harus masuk lagi.",
  userPh:"mis. linda",passPh:"Buat kata sandi",namePh:"mis. Linda",
  errFill:"Isi nama pengguna dan kata sandi",errExist:"Nama pengguna sudah terdaftar, silakan masuk",errNoUser:"Nama pengguna tidak ditemukan, silakan daftar dulu",
  errPass:"Kata sandi salah, coba lagi",syncCode:"Kode sinkronisasi rumah (sama untuk semua)",syncCodePh:"Isi kode yang sedang dipakai",
@@ -845,7 +866,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  todayTasks:"Pekerjaan hari ini",dayTasks:"Pekerjaan hari ini",progress:"Kemajuan",allDone:"Semua selesai, terima kasih! 🎉",
  dailySec:"Tugas harian",weeklySec:"Tugas mingguan",bigSec:"Pembersihan berkala",overdueSec:"Terlambat, belum selesai",
  overdue:"Terlambat",deferredTag:"Ditunda",skippedTag:"Dilewati kali ini",doneAt:"Selesai pada",historyTag:"Catatan lama",
- before:"Before / Sebelum (boleh)",after:"After / Sesudah",mealPhoto:"Foto makan malam",addPhoto:"Upload foto",photoOpt:"Foto (boleh)",
+ before:"Before / Sebelum (boleh)",after:"After / Sesudah",mealPhoto:"Foto makan malam",addPhoto:"Upload foto",photoOpt:"Foto (tidak wajib)",addPhotoOpt:"Upload foto (tidak wajib)",addMoreOpt:"Upload foto lagi (tidak wajib)",
  tapUpload:"Ketuk: pilih foto",like:"Suka",defer:"Minta tunda",deferDirect:"Ubah tanggal",nudge:"Ingatkan",askQ:"Tanya",
  future:"Akan datang",nextDue:"Berikutnya",lastDone:"Terakhir selesai",dueOn:"Jatuh tempo",
  lastShort:"Terakhir",nextShort:"Berikutnya",noRecord:"belum ada",overdueDays:"Terlambat {n} hari",
@@ -861,6 +882,9 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  eventType:"Jenis",typeLeave:"Libur",typeSpecial:"Acara khusus",save:"Simpan",cancel:"Batal",del:"Hapus",
  todoTitle:"Tugas & pengingat",pendingSec:"Permintaan menunggu persetujuan",myReqSec:"Permintaan saya",decidedSec:"Permintaan yang sudah diproses",nudgeSec:"Pesan pengingat",unfinishedSec:"Pekerjaan belum selesai",empTodoHint:"Di sini hanya hal yang perlu kamu setujui (perangkat baru, permintaan penundaan / ubah tanggal, selesai tanpa foto). Pekerjaan pembantu yang belum selesai lihat di Hari ini, Kalender, atau Catatan — tidak diulang di sini.",helperTodoHint:"Pekerjaan terlambat yang belum selesai ditaruh paling atas, kerjakan menyusul dulu; di bawahnya pengingat: pesan majikan, hasil permintaanmu, dan libur. Pekerjaan hari ini dikerjakan di halaman Hari ini.",todoGoToday:"Kerjakan di Hari ini",todoWorkSummary:"Belum selesai: terlambat {od} · hari ini {td}",nudgeUnread:"Belum dibaca",nudgeFrom:"Pesan majikan",errReasonRequired:"Tulis alasannya dulu ya, supaya majikan bisa menilai.",requiredTag:"wajib",
  upcomingSec:"7 hari ke depan",eventsSec:"Libur & acara khusus",nonePending:"Tidak ada permintaan menunggu 👍",
+ leaveQuery:"Cek hasil libur",leaveAll:"Semua",leaveYear:"Tahun ini",leaveMonth:"Bulan ini",leaveUpcoming:"Libur berikutnya",leavePast:"Sudah libur",leaveOngoing:"Sedang libur",
+ leaveSummary:"Total {n} kali · {d} hari",leaveTaken:"Sudah diambil {d} hari",leaveNotYet:"Belum diambil {d} hari",leaveDays:"{d} hari",
+ leaveNone:"Tidak ada catatan libur di rentang ini",leaveQueryHint:"Ketuk satu baris untuk lompat ke tanggalnya; hanya “Libur” yang dihitung, acara khusus tidak.",goExecute:"Kerjakan ›",viewDay:"Lihat tanggalnya ›",
  noneUnfinished:"Tidak ada pekerjaan tertunda, hebat 🎉",noneUpcoming:"Tidak ada pembersihan berkala dalam 7 hari",
  approve:"Setujui",reject:"Tidak setuju",autoApproved:"2 hari tanpa jawaban, otomatis disetujui",approved:"Disetujui",rejected:"Tidak disetujui",pending:"Menunggu",
  reqDefer:"Minta tunda ke",reqSkip:"Minta lewati kali ini",reason:"Alasan",fromDate:"Semula",toDate:"Diubah ke",
@@ -874,6 +898,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  recTitle:"Catatan & ekspor",stat3m:"Selesai 3 bulan terakhir",statDone:"Selesai (3 bln)",statMiss:"Belum selesai (3 bln)",
  exportCsv:"⬇️ Ekspor daftar (Excel CSV)",copyList:"📋 Salin daftar",copied:"Sudah disalin!",exportNote:"Daftar berisi tanggal dan status setiap pekerjaan 3 bulan terakhir.",
  periodicSec:"Ringkasan semua tugas (terakhir / berikutnya / terlambat)",recDaily:"Pekerjaan harian",recWeekly:"Pekerjaan mingguan",recBiweekly:"Pekerjaan setiap 2 minggu",recMonthly:"Pekerjaan bulanan",recExpandHint:"Ketuk kelompok untuk lihat detail (terakhir / berikutnya / terlambat); ❗ adalah jumlah yang terlambat + jatuh tempo hari ini dan belum selesai",recOverdueN:"⚠ Terlambat {n}",recTodayN:"● Jatuh tempo hari ini {n}",recentSec:"Terakhir selesai",noneRecent:"Belum ada catatan selesai",
+ allTasks:"Ringkasan semua tugas",overviewCalHint:"Isi dan frekuensi semua tugas; ketuk kelompok untuk lihat detailnya.",exportOverview:"⬇️ Ekspor daftar tugas (CSV)",shareOverview:"📤 Bagikan daftar tugas",copyOverview:"📋 Salin daftar tugas",shareCopied:"Daftar tugas sudah disalin, bisa ditempel untuk dibagikan",csvFreq:"Frekuensi",csvDetail:"Isi tugas",
  cloudSec:"Pengaturan sinkronisasi cloud",cloudNote:"Tabel cloud sudah dibuat; SQL versi baru di bawah adalah penguatan keamanan, majikan jalankan sekali di SQL Editor Supabase, lalu muat ulang dan pastikan tampil Tersinkron. Agar cloud terhubung, buka berkas yang diekspor di Chrome (jika dibuka di dalam Muse, koneksi luar terblokir dan cloud tidak akan terhubung), lalu isi kode sinkronisasi rumah (majikan dan pembantu memakai kode yang sama).",
  cloudStatus:"Status saat ini",codeFilled:"Kode sudah diisi (tidak ditampilkan)",codeMissing:"Kode belum diisi, silakan isi di bawah",saveCodeSync:"Simpan kode & sinkronkan sekarang",helperCodeNote:"Tanyakan kode sinkronisasi yang sedang dipakai kepada majikan, isi di kotak di atas, lalu ketuk \u201cSimpan kode & sinkronkan sekarang\u201d.",helperSetupBanner:"Kode sinkronisasi belum diisi, data sementara tersimpan di HP ini. Tanyakan kode saat ini kepada majikan, lalu isi di bagian bawah halaman Catatan.",helperLockedBanner:"Kode sinkronisasi salah, data cloud tidak bisa dibuka; data sementara tersimpan di HP ini. Tanyakan kode saat ini kepada majikan, lalu isi di bagian bawah halaman Catatan.",sqlRef:"SQL (penguatan keamanan cloud, majikan jalankan sekali)",goFillCode:"Isi kode",
  codeJoinNote:"Kotak di atas untuk kode yang sedang dipakai: pertama kali mengatur, atau setelah majikan mengganti kode, isi kode baru yang sama di sini lalu sinkronkan.",
@@ -1309,6 +1334,18 @@ function safePhoto(src){
    compressed data URLs; old records stored a single string and are
    read as a one-photo array, so existing photos keep showing. */
 var MAX_PHOTOS_PER_SLOT=6;
+/* Daily jobs other than children's dinner get a small optional
+   ("非必填 / tidak wajib") upload button: same compressed upload and
+   same 3-month cleanup (⭐-kept exempt) as other non-meal photos,
+   capped at 5 photos. It never blocks ticking the job done and is
+   not in the 16:30 reminder list. */
+var MAX_OPT_PHOTOS=5;
+function isOptDailyPhoto(task,slot){
+  return slot==="photo"&&!!task&&task.cat==="daily"&&task.photo!=="meal"&&!task.noPhoto;
+}
+function photoSlotLimit(task,slot){
+  return isOptDailyPhoto(task,slot)?MAX_OPT_PHOTOS:MAX_PHOTOS_PER_SLOT;
+}
 function photoList(rec,slot){
   if(!rec||!rec.photos)return [];
   var v=rec.photos[slot],arr=Array.isArray(v)?v:(v?[v]:[]);
@@ -3084,7 +3121,7 @@ function badgeCount(){
   return n;
 }
 /* ===== view state ===== */
-var view={tab:"today",date:todayStr(),calMode:"month",cursor:todayStr().slice(0,7),authMode:"login",authRole:"helper",guideBi:false,openCats:{}};
+var view={tab:"today",date:todayStr(),calMode:"month",cursor:todayStr().slice(0,7),authMode:"login",authRole:"helper",guideBi:false,openCats:{},leaveFilter:"all"};
 /* Folded categories remember whether the user opened them, so a
    re-render after checking a task / uploading a photo / syncing does
    not snap the category shut mid-update. In-memory only. */
@@ -3555,7 +3592,9 @@ function doAuth(){
    Mon-Fri weekly jobs (incl. anti-mite riding on child/adult sheet
    changes), all 4 biweekly jobs and all 5 monthly jobs. Exceptions:
    daily #1-6 and the Thursday fish-tank filter-cotton change (w4) need
-   no photo; the biweekly fish-tank deep clean (b2) and the Thursday
+   no photo (daily #1-6 instead get a small optional 非必填 upload
+   button, max 5 compressed photos, same 3-month cleanup, never
+   blocking completion); the biweekly fish-tank deep clean (b2) and the Thursday
    shoe-cabinet job (w6) do require an After photo. Children's dinner
    (d7) is fixed Mon-Fri only, never weekends, and is always in the
    16:30 reminder list on those days. 16:30 is a reminder time, NOT a
@@ -3662,17 +3701,26 @@ function photoSlotHtml(occ,slot,label){
       '<button class="rep" data-act="repphoto" data-occ="'+esc(occ.occId)+'" data-slot="'+slot+'" data-idx="'+i+'" aria-label="'+t("replacePhoto")+'" title="'+t("replacePhoto")+'">🔄</button>':"")+
       '</div>';
   }).join("");
-  var add=isEmp?(list.length?"":'<div class="photonone">📷<br>'+t("empPhotoNone")+'</div>')
-    :list.length<MAX_PHOTOS_PER_SLOT?
+  var optDaily=isOptDailyPhoto(occ.task,slot);
+  var slotLimit=photoSlotLimit(occ.task,slot);
+  /* optional daily photos: small 非必填 button under the thumbs,
+     not the big upload tile the required slots use */
+  var add=optDaily?""
+    :isEmp?(list.length?"":'<div class="photonone">📷<br>'+t("empPhotoNone")+'</div>')
+    :list.length<slotLimit?
     '<button class="addtile" data-act="addphoto" data-occ="'+esc(occ.occId)+'" data-slot="'+slot+'" '+(future?"disabled":"")+'>'+
     '<span class="ph"><span class="big">📷</span>'+(list.length?t("addMore"):t("tapUpload"))+'</span></button>':"";
+  var optAdd=(optDaily&&!isEmp&&list.length<slotLimit)
+    ?'<div class="optaddrow"><button class="abtn optupload" data-act="addphoto" data-occ="'+esc(occ.occId)+
+      '" data-slot="'+slot+'" '+(future?"disabled":"")+'>📷 '+
+      t(list.length?"addMoreOpt":"addPhotoOpt")+'</button></div>':"";
   var cleanedNote=(!isMeal&&occ.record&&occ.record.photosCleaned&&!list.length)
     ?'<div class="writehint">🧹 '+t("photoCleanedTag").replace("{n}",occ.record.photosCleaned)+'</div>':"";
   return '<div class="slot"><div class="slbl">'+label+
     (list.length?'<span class="cnt">'+list.length+" "+t("photoUnit")+'</span>':"")+
     '<span class="hint">'+(isEmp?(list.length?t("empPhotoHint")+" · ":""):t(list.length?"photoEditHint":"multiHint")+" · ")+
       t(isMeal?"mealForeverHint":"retentionHint")+'</span></div>'+
-    '<div class="thumbs">'+thumbs+add+'</div>'+cleanedNote+'</div>';
+    '<div class="thumbs">'+thumbs+add+'</div>'+optAdd+cleanedNote+'</div>';
 }
 /* Unfinished state: a job due today or earlier that is not done (and not
    skipped / baseline-marked) is unfinished; after its day it stays
@@ -3775,13 +3823,18 @@ function taskCardHtml(occ,opts){
     }
     if(occ.pendingNoPhoto&&occ.pendingNoPhoto.by===me)
       acts+='<button class="abtn ghost" data-act="cancelreq" data-v="'+esc(occ.pendingNoPhoto.id)+'">'+t("cancelReq")+'</button>';
-    if(!isEmp&&task.photo!=="beforeafter"&&task.photo!=="meal"&&!task.noPhoto&&!photoList(rec,"photo").length&&!future)
-      acts+='<button class="abtn" data-act="addphoto" data-occ="'+esc(occ.occId)+'" data-slot="photo">📷 '+t("addPhoto")+'</button>';
+    if(!isEmp&&isOptDailyPhoto(task,"photo")&&!photoList(rec,"photo").length&&!future&&!occ.presumedDone&&!(rec&&rec.seeded))
+      acts+='<button class="abtn optupload" data-act="addphoto" data-occ="'+esc(occ.occId)+'" data-slot="photo">📷 '+t("addPhotoOpt")+'</button>';
     if(myRole()==="helper"&&!occ.pendingReq&&(task.cat!=="interval"||occ.isNextDue||occ.overdue))
       acts+='<button class="abtn sun" data-act="defer" data-occ="'+esc(occ.occId)+'">🙋 '+t("defer")+'</button>';
     if(isEmp)
       acts+='<button class="abtn coral" data-act="nudge" data-occ="'+esc(occ.occId)+'">💬 '+t("nudge")+'</button>';
   }
+  /* optional daily photo stays available after ticking done, so the
+     helper can still add one afterwards (it is never required) */
+  if(occ.done&&!occ.skipped&&!occ.superseded&&!isEmp&&isOptDailyPhoto(task,"photo")&&
+     !photoList(rec,"photo").length&&!future&&!occ.presumedDone&&!(rec&&rec.seeded))
+    acts+='<button class="abtn optupload" data-act="addphoto" data-occ="'+esc(occ.occId)+'" data-slot="photo">📷 '+t("addPhotoOpt")+'</button>';
   if(!isEmp&&rec&&(occ.done||hasAnyPhotos(rec))){
     acts+='<button class="abtn '+(liked?"liked":"")+'" data-act="like" data-occ="'+esc(occ.occId)+'">'+(liked?"❤️":"🤍")+' '+t("like")+(likes.length?" "+likes.length:"")+'</button>';
   }
@@ -3929,11 +3982,146 @@ function dayHtml(dateStr){
   return h;
 }
 /* ===== calendar ===== */
+/* Leave-result lookup inside the calendar: every 休假 (type "leave"
+   only, special arrangements excluded) with filters — all / viewed
+   year / viewed month / upcoming / already taken — plus count and
+   day totals (days clipped to the filtered range). Tap a row to
+   jump the calendar to that date. */
+function leaveQueryHtml(){
+  var td=todayStr(),f=view.leaveFilter||"all";
+  var y=view.cursor.slice(0,4),ym=view.cursor;
+  var range=null;
+  if(f==="year")range=[y+"-01-01",y+"-12-31"];
+  else if(f==="month"){
+    var p=ym.split("-"),last=new Date(+p[0],+p[1],0).getDate();
+    range=[ym+"-01",ym+"-"+pad(last)];
+  }
+  function overlapDays(e,lo,hi){
+    var s=e.date>lo?e.date:lo,en=(e.endDate||e.date)<hi?(e.endDate||e.date):hi;
+    return en>=s?diffDays(en,s)+1:0;
+  }
+  var all=state.events.filter(function(e){return e.type==="leave"})
+    .sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+  var rows=all.filter(function(e){
+    var en=e.endDate||e.date;
+    if(range)return overlapDays(e,range[0],range[1])>0;
+    if(f==="upcoming")return en>=td;
+    if(f==="past")return en<td;
+    return true;
+  });
+  var totalDays=0,takenDays=0;
+  rows.forEach(function(e){
+    var lo=range?range[0]:"0000-01-01",hi=range?range[1]:"9999-12-31";
+    totalDays+=overlapDays(e,lo,hi);
+    takenDays+=overlapDays(e,lo,hi<td?hi:td);
+  });
+  var filters=[["all",t("leaveAll")],["year",y+" · "+t("leaveYear")],
+    ["month",t("months")[+ym.slice(5,7)-1]+" · "+t("leaveMonth")],
+    ["upcoming",t("leaveUpcoming")],["past",t("leavePast")]];
+  var h='<details class="fold catfold" data-cat="leavequery"'+catOpenAttr("leavequery")+
+    '><summary><span class="catname">🌴 '+t("leaveQuery")+'</span>'+
+    '<span class="cnt">'+all.length+'</span><span class="chev">›</span></summary><div class="foldbody">'+
+    '<div class="leavefilters">'+filters.map(function(x){
+      return '<button class="abtn'+(f===x[0]?" primary":"")+'" data-act="leavefilter" data-v="'+x[0]+'">'+esc(x[1])+'</button>';
+    }).join("")+'</div>'+
+    '<div class="chips" style="margin:0 0 10px"><span class="chip">'+
+      t("leaveSummary").replace("{n}",rows.length).replace("{d}",totalDays)+'</span>'+
+      '<span class="chip">'+t("leaveTaken").replace("{d}",takenDays)+'</span>'+
+      '<span class="chip">'+t("leaveNotYet").replace("{d}",totalDays-takenDays)+'</span></div>';
+  if(!rows.length)h+='<div class="empty"><span class="big">🌴</span>'+t("leaveNone")+'</div>';
+  else h+='<div class="list">'+rows.map(function(e){
+    var en=e.endDate||e.date,days=diffDays(en,e.date)+1;
+    var st=en<td?'<span class="tag skip">✅ '+t("leavePast")+'</span>'
+      :e.date<=td?'<span class="tag meal">🌴 '+t("leaveOngoing")+'</span>'
+      :'<span class="tag cat">🔜 '+t("leaveUpcoming")+'</span>';
+    return '<button class="rowcard leaverow" data-act="pickday" data-v="'+esc(e.date)+'">'+
+      '<div class="ttl">🌴 '+userTextHtml(e.title)+'</div>'+
+      '<div class="meta">'+niceDateFull(e.date)+(en!==e.date?" → "+niceDate(en):"")+
+      ' · '+t("leaveDays").replace("{d}",days)+' · '+esc(displayName(e.by))+'</div>'+
+      '<div class="tags">'+st+'</div></button>';
+  }).join("")+'</div>';
+  h+='<div class="schedlegend">'+t("leaveQueryHint")+'</div></div></details>';
+  return h;
+}
+/* All-tasks overview inside the calendar: task contents and frequency
+   only — no completion dates, no unfinished/overdue status (that fuller
+   view stays on 紀錄). Grouped daily / weekly / biweekly / monthly like
+   the records overview, each category folded. Employers can export the
+   list as CSV, share it as text, or copy it (same employer-only rule as
+   the other exports); the exported/shared list likewise carries only
+   category, task, frequency and task detail. */
+function overviewGroups(){
+  return [["daily","☀️","recDaily",function(x){return x.cat==="daily"}],
+   ["weekly","🗓️","recWeekly",function(x){return x.cat==="weekly"}],
+   ["biweekly","🔁","recBiweekly",function(x){return x.cat==="interval"&&x.interval===14}],
+   ["monthly","🌙","recMonthly",function(x){return x.cat==="interval"&&x.interval!==14}]];
+}
+function taskOverviewCalHtml(){
+  var h='<details class="fold catfold" data-cat="cal-overview"'+catOpenAttr("cal-overview")+
+    '><summary><span class="catname">✨ '+t("allTasks")+'</span>'+
+    '<span class="cnt">'+TASKS.length+'</span><span class="chev">›</span></summary><div class="foldbody">'+
+    '<div class="schedlegend">'+t("overviewCalHint")+'</div>';
+  if(myRole()==="employer")
+    h+='<div class="actions" style="margin:0 0 4px">'+
+       '<button class="abtn primary" data-act="exportoverview">'+t("exportOverview")+'</button>'+
+       '<button class="abtn" data-act="shareoverview">'+t("shareOverview")+'</button>'+
+       '<button class="abtn" data-act="copyoverview">'+t("copyOverview")+'</button></div>';
+  overviewGroups().forEach(function(g){
+    var items=TASKS.filter(g[3]);
+    if(!items.length)return;
+    h+='<details class="fold catfold" data-cat="cal-ov-'+g[0]+'"'+catOpenAttr("cal-ov-"+g[0])+
+       '><summary><span class="catname">'+g[1]+" "+t(g[2])+'</span>'+
+       '<span class="cnt">'+items.length+'</span>'+
+       '<span class="chev">›</span></summary><div class="foldbody"><div class="list">'+
+       items.map(function(task){
+         var detail=taskDetail(task);
+         return '<div class="rowcard"><div class="ttl">'+task.icon+" "+esc(taskName(task))+freqTagHtml(task)+'</div>'+
+           (detail?'<div class="meta">'+esc(detail)+'</div>':"")+'</div>';
+       }).join("")+'</div></div></details>';
+  });
+  return h+'</div></details>';
+}
+function overviewListText(){
+  var lines=["✨ "+t("allTasks")+par(TASKS.length)];
+  overviewGroups().forEach(function(g){
+    var items=TASKS.filter(g[3]);
+    if(!items.length)return;
+    lines.push("",g[1]+" "+t(g[2])+par(items.length));
+    items.forEach(function(task){
+      lines.push("・"+task.icon+" "+taskName(task)+"〔"+freqLabel(task,lang)+"〕");
+      var detail=taskDetail(task);
+      if(detail)lines.push("　　"+detail);
+    });
+  });
+  return lines.join("\n");
+}
+function overviewCsvText(){
+  var head=[t("csvCat"),t("csvTask"),t("csvFreq"),t("csvDetail")];
+  var lines=[head.map(function(v){return '"'+csvSafe(v).replace(/"/g,'""')+'"'}).join(",")];
+  overviewGroups().forEach(function(g){
+    TASKS.filter(g[3]).forEach(function(task){
+      var vals=[t(g[2]),taskName(task),freqLabel(task,lang),taskDetail(task)];
+      lines.push(vals.map(function(v){
+        return '"'+csvSafe(v).replace(/"/g,'""')+'"'}).join(","));
+    });
+  });
+  return lines.join("\n");
+}
+function copyTextToast(txt,okMsg){
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(txt).then(function(){toast(okMsg)})
+      .catch(function(){toast(t("errGeneric"))});
+  else{
+    var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");toast(okMsg)}catch(err){}
+    ta.remove();
+  }
+}
 function calHtml(){
   var h='<div class="datenav"><button class="navbtn'+(view.calMode==="month"?" on":"")+'" data-act="calmode" data-v="month">📅 '+t("calMonth")+'</button>'+
         '<button class="navbtn'+(view.calMode==="year"?" on":"")+'" data-act="calmode" data-v="year">🗓️ '+t("calYear")+'</button>'+
         '<span class="sp"></span><button class="navbtn" data-act="addevent">'+t("addEvent")+'</button></div>';
-  if(view.calMode==="year")return h+yearHtml();
+  if(view.calMode==="year")return h+yearHtml()+taskOverviewCalHtml()+leaveQueryHtml();
   var parts=view.cursor.split("-"),y=+parts[0],m=+parts[1]-1;
   var first=new Date(y,m,1),startDow=first.getDay();
   var daysIn=new Date(y,m+1,0).getDate(),prevDays=new Date(y,m,0).getDate();
@@ -3966,6 +4154,8 @@ function calHtml(){
      '<span><i style="background:var(--pink)"></i>'+t("legendBig")+'</span>'+
      '<span><i style="background:var(--teal)"></i>'+t("legendDone")+'</span>'+
      '<span><i style="background:var(--red)"></i>'+t("legendOd")+'</span></div>';
+  h+=taskOverviewCalHtml();
+  h+=leaveQueryHtml();
   h+=dayHtml(view.date);
   return h;
 }
@@ -4010,11 +4200,14 @@ function reqCardHtml(r){
         (r.reason?userTextHtml(r.reason):"—")+
         (r.status==="approved"&&r.decidedBy?'<br>'+t("approvedByLabel")+colon()+esc(displayName(r.decidedBy)):"")+
       '</div>'+(task?schedHtml(task):"")+'<div class="tags">'+statusTag+'</div>';
-    if(r.status==="pending"&&myRole()==="employer")
-      nh+='<div class="actions"><button class="abtn primary" data-act="approvereq" data-v="'+esc(r.id)+'">'+t("approveNoPhoto")+'</button>'+
-         '<button class="abtn coral" data-act="rejectreq" data-v="'+esc(r.id)+'">'+t("rejectNoPhoto")+'</button></div>';
-    if(r.status==="pending"&&r.by===me)
-      nh+='<div class="actions"><button class="abtn ghost" data-act="cancelreq" data-v="'+esc(r.id)+'">'+t("cancelReq")+'</button></div>';
+    nh+='<div class="actions">'+
+      (task&&r.occId?'<button class="abtn primary" data-act="jumptask" data-occ="'+esc(r.occId)+'">'+t("goExecute")+'</button>':"")+
+      (r.status==="pending"&&myRole()==="employer"
+        ?'<button class="abtn primary" data-act="approvereq" data-v="'+esc(r.id)+'">'+t("approveNoPhoto")+'</button>'+
+         '<button class="abtn coral" data-act="rejectreq" data-v="'+esc(r.id)+'">'+t("rejectNoPhoto")+'</button>':"")+
+      (r.status==="pending"&&r.by===me
+        ?'<button class="abtn ghost" data-act="cancelreq" data-v="'+esc(r.id)+'">'+t("cancelReq")+'</button>':"")+
+      '</div>';
     return nh+'</div>';
   }
   var h='<div class="rowcard"><div class="ttl">'+(task?task.icon+" "+esc(taskName(task))+freqTagHtml(task):"")+'</div>'+
@@ -4022,11 +4215,14 @@ function reqCardHtml(r){
     (r.type==="skip"?t("reqSkip"):t("toDate")+" "+niceDate(r.toDate))+
     '<br>'+t("reason")+colon()+(r.reason?userTextHtml(r.reason):"—")+'<br>'+esc(displayName(r.by))+' · '+niceDate(r.createdAt.slice(0,10))+" "+timeHM(r.createdAt)+'</div>'+
     (task?schedHtml(task):"")+'<div class="tags">'+statusTag+'</div>';
-  if(r.status==="pending"&&myRole()==="employer")
-    h+='<div class="actions"><button class="abtn primary" data-act="approvereq" data-v="'+esc(r.id)+'">✅ '+t("approve")+'</button>'+
-       '<button class="abtn coral" data-act="rejectreq" data-v="'+esc(r.id)+'">✕ '+t("reject")+'</button></div>';
-  if(r.status==="pending"&&r.by===me)
-    h+='<div class="actions"><button class="abtn ghost" data-act="cancelreq" data-v="'+esc(r.id)+'">'+t("cancelReq")+'</button></div>';
+  h+='<div class="actions">'+
+    (task&&r.occId?'<button class="abtn primary" data-act="jumptask" data-occ="'+esc(r.occId)+'">'+t("goExecute")+'</button>':"")+
+    (r.status==="pending"&&myRole()==="employer"
+      ?'<button class="abtn primary" data-act="approvereq" data-v="'+esc(r.id)+'">✅ '+t("approve")+'</button>'+
+       '<button class="abtn coral" data-act="rejectreq" data-v="'+esc(r.id)+'">✕ '+t("reject")+'</button>':"")+
+    (r.status==="pending"&&r.by===me
+      ?'<button class="abtn ghost" data-act="cancelreq" data-v="'+esc(r.id)+'">'+t("cancelReq")+'</button>':"")+
+    '</div>';
   return h+'</div>';
 }
 function devStatusTag(d){
@@ -4178,9 +4374,11 @@ function todoHtml(){
         '<div class="meta">💬 '+userTextHtml(n.message)+'<br>'+esc(displayName(n.by))+' · '+niceDate(n.createdAt.slice(0,10))+" "+timeHM(n.createdAt)+'</div>'+
         (task?schedHtml(task):"");
       if(n.reply)x+='<div class="meta">↩️ '+userTextHtml(n.reply)+" "+par(esc(displayName(n.replyBy||"")))+'</div>';
-      if(unread)x+='<div class="actions"><input maxlength="1000" id="reply-'+esc(n.id)+'" placeholder="'+t("replyPh")+" "+par(t("writeHintShort"))+'" style="flex:1 1 160px">'+
+      x+='<div class="actions">'+
+        (task&&n.occId?'<button class="abtn primary" data-act="jumptask" data-occ="'+esc(n.occId)+'">'+t("goExecute")+'</button>':"")+
+        (unread?'<input maxlength="1000" id="reply-'+esc(n.id)+'" placeholder="'+t("replyPh")+" "+par(t("writeHintShort"))+'" style="flex:1 1 160px">'+
         '<button class="abtn primary" data-act="replynudge" data-v="'+esc(n.id)+'">'+t("sendReply")+'</button>'+
-        '<button class="abtn" data-act="readnudge" data-v="'+esc(n.id)+'">👌 '+t("gotIt")+'</button></div>';
+        '<button class="abtn" data-act="readnudge" data-v="'+esc(n.id)+'">👌 '+t("gotIt")+'</button>':"")+'</div>';
       return x+'</div>';
     }).join("")+'</div>';
   }
@@ -4214,7 +4412,8 @@ function todoHtml(){
     return '<div class="rowcard"><div class="ttl">'+(e.type==="leave"?"🌴":"⭐")+" "+userTextHtml(e.title)+'</div>'+
       '<div class="meta">'+niceDateFull(e.date)+(e.endDate&&e.endDate!==e.date?" → "+niceDate(e.endDate):"")+
       ' · '+esc(displayName(e.by))+'</div>'+
-      ((myRole()==="employer"||e.by===me)?'<div class="actions"><button class="abtn ghost" data-act="delevent" data-v="'+esc(e.id)+'">🗑️ '+t("del")+'</button></div>':"")+'</div>';
+      '<div class="actions"><button class="abtn primary" data-act="pickday" data-v="'+esc(e.date)+'">'+t("viewDay")+'</button>'+
+      ((myRole()==="employer"||e.by===me)?'<button class="abtn ghost" data-act="delevent" data-v="'+esc(e.id)+'">🗑️ '+t("del")+'</button>':"")+'</div></div>';
   }).join("")+'</div>';
   return h;
 }
@@ -4237,6 +4436,8 @@ function guideAfterTag(task){
     :lang==="id"?"After wajib · pengingat 16:30, boleh terlambat":"After 必填 · 16:30 提醒，遲傳可")+'</span>';
   if(task.noPhoto)return '<span class="tag">🚫📷 '+(view.guideBi?"不用照片 / Tidak perlu foto"
     :lang==="id"?"Tidak perlu foto":"不用照片")+'</span>';
+  if(isOptDailyPhoto(task,"photo"))return '<span class="tag">📷 '+(view.guideBi?"Upload 照片（非必填）/ Upload foto (tidak wajib)"
+    :lang==="id"?"Upload foto (tidak wajib)":"Upload 照片（非必填）")+'</span>';
   return "";
 }
 function catchupHtml(bilingual,fold){
@@ -4293,8 +4494,8 @@ function guideHtml(){
     "Pekerjaan terlambat disusul satu per hari sesuai urutan saran di bawah, tidak perlu dikejar selesai di hari yang sama.");
   h+=biRow("","勾選完成前會跳出確認框，請確認真的做完再按「確認完成」，避免誤觸。",
     "Sebelum mencentang selesai akan muncul kotak konfirmasi; pastikan benar-benar selesai lalu tekan “Konfirmasi selesai” agar tidak salah tekan.");
-  h+=biRow("📸 16:30","必須上傳 After（完成後）照片的工作，沒上傳不能勾選完成（不只晚餐）：①週一至週五固定「給小朋友做晚餐」（週末不排，晚餐照片必填）；②每週一至週五工作——週一清潔廚房、微波爐、冰箱與地板，週二孩子換床單＋除螨吸床墊、換大人枕頭套、清潔液拖地，週三清潔陽台與洗衣機外面，週四整理鞋櫃除臭擦拭（週四換魚缸過濾棉是分開的一項，不用照片），週五清潔小浴室與大浴室（除螨跟著大人、孩子換床單的節奏同步做）；③每兩週 4 項——成人換床單與被套＋除螨、魚缸大清潔（隔週四，與換過濾棉分開勾選）、整理兒童文具／藥品／電池電線櫃、整理小浴室化妝品與櫃子；④每月 5 項——清洗洗衣機（放洗衣球）、清潔外窗與紗窗、大寶床背面與小書櫃後牆壁除霉（大床背後牆壁一年一次）、清洗地墊、清潔廚房與浴室櫃子抽屜並檢查保質期。Before 照片可選；每日其他 6 項與週四換魚缸過濾棉不用上傳照片。16:30 是提醒時間、不是截止：今日頁與幫手待辦會列出當天需上傳清單（週一至週五包含晚餐照片；僱主待辦只列待審核申請，未上傳清單在今日頁看），16:30 一到，未上傳的會醒目提醒、幫手還會收到一次提醒；沒趕上 16:30 也可以遲傳／補傳（當天晚上或之後都可以，不會被擋）。但當天沒完成的工作就是未完成狀態，會列在今日頁與幫手待辦「未完成的工作」（僱主在今日／日曆／紀錄看），過了當天繼續列為未完成／逾期，直到補完成；補完成會標明補完成日期，不會假裝當天已完成。特殊情況真的沒辦法上傳 After 照片時，不能直接勾完成：幫手必須在該項工作裡寫下說明／備註，送給雇主批准；雇主批准後系統才標記完成並保留說明，未批准或被退回時必須補上傳照片，此申請不會自動批准。照片可以一次點選多張同時上傳（Before、After、晚餐每格最多 6 張），系統會自動壓縮成小檔，手機上看得清楚又省流量與同步時間。",
-    "Pekerjaan yang wajib upload foto After (sesudah), tanpa foto tidak bisa dicentang selesai (bukan hanya makan malam): ① memasak makan malam anak, tetap Senin–Jumat (akhir pekan tidak dijadwalkan, foto makan malam wajib); ② tugas Senin–Jumat — Senin dapur, microwave, kulkas & lantai; Selasa ganti seprai anak + vakum anti-tungau di kasur, ganti sarung bantal dewasa, pel dengan cairan pembersih; Rabu balkon & luar mesin cuci; Kamis rapikan lemari sepatu (hilangkan bau & lap; ganti kapas filter akuarium hari Kamis adalah tugas terpisah dan tidak perlu foto); Jumat kamar mandi kecil & besar (anti-tungau mengikuti jadwal ganti seprai anak dan dewasa); ③ 4 tugas setiap 2 minggu — seprai & sarung selimut dewasa + anti-tungau, pembersihan akuarium menyeluruh (Kamis bergantian, dicentang terpisah dari ganti kapas filter), lemari alat tulis/obat/baterai-kabel, kosmetik kamar mandi kecil & lemari; ④ 5 tugas bulanan — bersihkan mesin cuci (bola deterjen), jendela luar & kasa, sandaran tempat tidur Dabao & dinding belakang lemari buku kecil anti-jamur (dinding belakang tempat tidur besar setahun sekali), cuci keset, lemari/laci dapur & kamar mandi + periksa kedaluwarsa. Foto Before boleh saja; 6 tugas harian lainnya dan ganti kapas filter akuarium hari Kamis tidak perlu foto. Pukul 16:30 adalah waktu pengingat, bukan batas akhir: halaman Hari ini dan Tugas pembantu menampilkan daftar foto hari itu (Senin–Jumat termasuk foto makan malam; Tugas majikan hanya berisi permintaan yang perlu disetujui, daftar yang belum diupload dilihat di Hari ini); tepat pukul 16:30, yang belum diupload akan diingatkan dengan jelas dan pembantu menerima satu pengingat. Jika terlewat dari 16:30, tetap boleh upload terlambat / menyusul (malam itu atau sesudahnya, tidak diblokir). Tetapi pekerjaan yang tidak selesai hari itu statusnya belum selesai: ditampilkan di halaman Hari ini dan di “Pekerjaan belum selesai” pada halaman Tugas pembantu (majikan melihatnya di Hari ini / Kalender / Catatan), dan setelah hari itu lewat tetap ditandai belum selesai / terlambat sampai diselesaikan menyusul; penyelesaian menyusul akan menampilkan tanggal menyusulnya, tidak berpura-pura sudah selesai hari itu. Jika benar-benar tidak bisa upload foto After, tidak boleh langsung dicentang selesai: pembantu harus menulis alasan/catatan pada pekerjaan itu dan mengirimnya untuk persetujuan majikan; setelah disetujui, sistem baru menandai selesai dan menyimpan alasannya. Jika belum atau tidak disetujui, foto harus dilengkapi; permintaan ini tidak pernah disetujui otomatis. Foto bisa dipilih banyak sekaligus untuk diupload bersamaan (Before, After, dan makan malam masing-masing maksimal 6 foto); sistem otomatis mengompresnya jadi file kecil, tetap jelas di HP dan hemat kuota serta waktu sinkronisasi.");
+  h+=biRow("📸 16:30","必須上傳 After（完成後）照片的工作，沒上傳不能勾選完成（不只晚餐）：①週一至週五固定「給小朋友做晚餐」（週末不排，晚餐照片必填）；②每週一至週五工作——週一清潔廚房、微波爐、冰箱與地板，週二孩子換床單＋除螨吸床墊、換大人枕頭套、清潔液拖地，週三清潔陽台與洗衣機外面，週四整理鞋櫃除臭擦拭（週四換魚缸過濾棉是分開的一項，不用照片），週五清潔小浴室與大浴室（除螨跟著大人、孩子換床單的節奏同步做）；③每兩週 4 項——成人換床單與被套＋除螨、魚缸大清潔（隔週四，與換過濾棉分開勾選）、整理兒童文具／藥品／電池電線櫃、整理小浴室化妝品與櫃子；④每月 5 項——清洗洗衣機（放洗衣球）、清潔外窗與紗窗、大寶床背面與小書櫃後牆壁除霉（大床背後牆壁一年一次）、清洗地墊、清潔廚房與浴室櫃子抽屜並檢查保質期。Before 照片可選；每日其他 6 項（晚餐以外）照片非必填，每項有一個小小的「Upload 照片（非必填）」按鈕，想傳可以傳、最多 5 張，一樣自動壓縮、保留 3 個月後自動清理（雇主 ⭐ 收藏不刪），沒傳也能勾選完成、不列入 16:30 提醒；週四換魚缸過濾棉不用上傳照片。16:30 是提醒時間、不是截止：今日頁與幫手待辦會列出當天需上傳清單（週一至週五包含晚餐照片；僱主待辦只列待審核申請，未上傳清單在今日頁看），16:30 一到，未上傳的會醒目提醒、幫手還會收到一次提醒；沒趕上 16:30 也可以遲傳／補傳（當天晚上或之後都可以，不會被擋）。但當天沒完成的工作就是未完成狀態，會列在今日頁與幫手待辦「未完成的工作」（僱主在今日／日曆／紀錄看），過了當天繼續列為未完成／逾期，直到補完成；補完成會標明補完成日期，不會假裝當天已完成。特殊情況真的沒辦法上傳 After 照片時，不能直接勾完成：幫手必須在該項工作裡寫下說明／備註，送給雇主批准；雇主批准後系統才標記完成並保留說明，未批准或被退回時必須補上傳照片，此申請不會自動批准。照片可以一次點選多張同時上傳（Before、After、晚餐每格最多 6 張），系統會自動壓縮成小檔，手機上看得清楚又省流量與同步時間。",
+    "Pekerjaan yang wajib upload foto After (sesudah), tanpa foto tidak bisa dicentang selesai (bukan hanya makan malam): ① memasak makan malam anak, tetap Senin–Jumat (akhir pekan tidak dijadwalkan, foto makan malam wajib); ② tugas Senin–Jumat — Senin dapur, microwave, kulkas & lantai; Selasa ganti seprai anak + vakum anti-tungau di kasur, ganti sarung bantal dewasa, pel dengan cairan pembersih; Rabu balkon & luar mesin cuci; Kamis rapikan lemari sepatu (hilangkan bau & lap; ganti kapas filter akuarium hari Kamis adalah tugas terpisah dan tidak perlu foto); Jumat kamar mandi kecil & besar (anti-tungau mengikuti jadwal ganti seprai anak dan dewasa); ③ 4 tugas setiap 2 minggu — seprai & sarung selimut dewasa + anti-tungau, pembersihan akuarium menyeluruh (Kamis bergantian, dicentang terpisah dari ganti kapas filter), lemari alat tulis/obat/baterai-kabel, kosmetik kamar mandi kecil & lemari; ④ 5 tugas bulanan — bersihkan mesin cuci (bola deterjen), jendela luar & kasa, sandaran tempat tidur Dabao & dinding belakang lemari buku kecil anti-jamur (dinding belakang tempat tidur besar setahun sekali), cuci keset, lemari/laci dapur & kamar mandi + periksa kedaluwarsa. Foto Before boleh saja; foto untuk 6 tugas harian lainnya (selain makan malam) tidak wajib — tiap tugas ada tombol kecil “Upload foto (tidak wajib)”, boleh upload maksimal 5 foto, sama-sama dikompres otomatis dan dibersihkan otomatis setelah 3 bulan (yang diberi ⭐ oleh majikan tidak dihapus), tanpa foto tetap bisa dicentang selesai dan tidak masuk pengingat 16:30; ganti kapas filter akuarium hari Kamis tidak perlu foto. Pukul 16:30 adalah waktu pengingat, bukan batas akhir: halaman Hari ini dan Tugas pembantu menampilkan daftar foto hari itu (Senin–Jumat termasuk foto makan malam; Tugas majikan hanya berisi permintaan yang perlu disetujui, daftar yang belum diupload dilihat di Hari ini); tepat pukul 16:30, yang belum diupload akan diingatkan dengan jelas dan pembantu menerima satu pengingat. Jika terlewat dari 16:30, tetap boleh upload terlambat / menyusul (malam itu atau sesudahnya, tidak diblokir). Tetapi pekerjaan yang tidak selesai hari itu statusnya belum selesai: ditampilkan di halaman Hari ini dan di “Pekerjaan belum selesai” pada halaman Tugas pembantu (majikan melihatnya di Hari ini / Kalender / Catatan), dan setelah hari itu lewat tetap ditandai belum selesai / terlambat sampai diselesaikan menyusul; penyelesaian menyusul akan menampilkan tanggal menyusulnya, tidak berpura-pura sudah selesai hari itu. Jika benar-benar tidak bisa upload foto After, tidak boleh langsung dicentang selesai: pembantu harus menulis alasan/catatan pada pekerjaan itu dan mengirimnya untuk persetujuan majikan; setelah disetujui, sistem baru menandai selesai dan menyimpan alasannya. Jika belum atau tidak disetujui, foto harus dilengkapi; permintaan ini tidak pernah disetujui otomatis. Foto bisa dipilih banyak sekaligus untuk diupload bersamaan (Before, After, dan makan malam masing-masing maksimal 6 foto); sistem otomatis mengompresnya jadi file kecil, tetap jelas di HP dan hemat kuota serta waktu sinkronisasi.");
   h+=biRow("🔄","照片傳錯不用怕：上傳後每一張都可以刪除或修改——縮圖右上角 ✕ 刪除、右下角 🔄 換一張，點照片放大後也有「換一張／刪除這張」按鈕。換照片不會取消完成勾選（已完成的工作也可以直接換）；刪除前會跳出確認，刪除已完成工作的最後一張 After 照片會同時取消勾選。幫手和雇主都可以操作，刪除／更換會同步給所有人。",
     "Salah upload foto tidak masalah: setiap foto yang sudah terupload bisa dihapus atau diubah — ✕ di kanan atas untuk menghapus, 🔄 di kanan bawah untuk mengganti, dan setelah foto diketuk untuk diperbesar juga ada tombol Ganti foto / Hapus foto ini. Mengganti foto tidak membatalkan tanda selesai (pekerjaan yang sudah selesai pun bisa langsung diganti fotonya); sebelum menghapus akan ada konfirmasi, dan menghapus foto After terakhir dari pekerjaan yang sudah selesai akan membatalkan tanda selesai. Pembantu dan majikan sama-sama bisa melakukannya, dan penghapusan / penggantian tersinkron ke semua orang.");
   h+=biRow("📸⭐","照片保留規則：🍱 晚餐照片永久保留、永不自動清理。其他照片（Before／After）保留 3 個月，超過就自動清理刪除（工作完成紀錄不會被刪，清理在連上雲端同步後自動執行並同步給所有人）。重要照片雇主點縮圖左上角 ☆ 收藏（變 ⭐），收藏的照片不會被自動刪除，幫手也不能刪除或更換收藏照片；雇主取消收藏後，超過 3 個月才會被清理。紀錄頁有照片保留統計（晚餐／收藏／其他各幾張、累計清理幾張）。",
@@ -4432,12 +4633,19 @@ function userAdminCardHtml(u){
   }
   return h+'</div>';
 }
+/* Small explanatory note under an admin heading, expandable and
+   collapsed by default (remembered only within this session). */
+function noteFoldHtml(key,innerHtml){
+  return '<details class="notefold" data-cat="note-'+key+'"'+catOpenAttr("note-"+key)+
+    '><summary><span>'+t("noteExpand")+'</span><span class="chev">›</span></summary>'+
+    '<div class="notebody">'+innerHtml+'</div></details>';
+}
 function adminCenterHtml(){
   var ak=adminKey();
   if(!ak){
     if(myRole()!=="employer")return "";
     return '<div class="admincard" id="admin-claim"><h2>'+t("adminClaimTitle")+'</h2>'+
-      '<div class="meta" style="line-height:1.65;font-weight:600">'+t("adminClaimNote")+'</div>'+
+      noteFoldHtml("adminclaim",t("adminClaimNote"))+
       (canClaimAdmin()
         ?'<div class="actions"><button class="abtn sun" id="claim-admin-btn" data-act="claimadmin">'+t("adminClaimBtn")+'</button></div>'
         :'<div class="meta" style="margin-top:8px;font-weight:800">'+t("adminOnlyLinda")+'</div>')+
@@ -4447,8 +4655,7 @@ function adminCenterHtml(){
     var ax=state.users[ak];
     return '<div class="admincard"><h2>👑 '+t("adminIs")+colon()+esc(ax.name||ak)+
       ' <span class="tag cat">'+esc(ak)+'</span></h2>'+
-      '<div class="meta" style="line-height:1.65;font-weight:600">'+t("securityManagedBy")+
-      "<br>"+esc(onlyAdminCodeText())+'</div></div>';
+      noteFoldHtml("adminwho",t("securityManagedBy")+"<br>"+esc(onlyAdminCodeText()))+'</div>';
   }
   var rank=function(u){var x=state.users[u];return x.admin?0:x.role==="employer"?1:2};
   var userKeys=Object.keys(state.users).sort(function(a,b){
@@ -4461,19 +4668,26 @@ function adminCenterHtml(){
     return (r[da.status]-r[db.status])||((db.updatedAt||"")<(da.updatedAt||"")?-1:1)});
   var h='<div class="admincard"><h2>'+t("adminTitle")+'</h2>'+
     '<div class="meta" style="line-height:1.65;font-weight:600">👑 '+t("adminYou")+" · "+
-    esc(myUser().name||me)+' <span class="tag cat">'+esc(me)+'</span><br>'+t("adminTierNote")+'</div>'+
+    esc(myUser().name||me)+' <span class="tag cat">'+esc(me)+'</span></div>'+
+    noteFoldHtml("admintier",t("adminTierNote"))+
     '<h2 class="sec">'+t("pendingApplicants")+' <span class="cnt">'+pdevs.length+'</span></h2>'+
-    '<div class="schedlegend">'+t("devSecNote")+'</div>'+
+    noteFoldHtml("devsec",t("devSecNote"))+
     (pdevs.length?'<div class="list" style="margin-top:10px">'+
        pdevs.map(function(d){return deviceCardHtml(d.id+":"+d.user,d,false)}).join("")+'</div>'
      :'<div class="meta" style="margin-top:8px;font-weight:700">'+t("devNone")+'</div>')+
     '<h2 class="sec">'+t("allUsers")+' <span class="cnt">'+userKeys.length+'</span></h2>'+
-    '<div class="schedlegend">'+t("usersNote")+'</div>'+
+    noteFoldHtml("users",t("usersNote"))+
     '<div class="list" style="margin-top:10px">'+userKeys.map(userAdminCardHtml).join("")+'</div>'+
-    '<h2 class="sec">'+t("allDevices")+' <span class="cnt">'+devKeys.length+'</span></h2>'+
-    (devKeys.length?'<div class="list" style="margin-top:10px">'+
+    /* 歷史審核記錄 (formerly 全部裝置): everything below the heading —
+       the whole device review history — expandable, collapsed by default */
+    '<details class="fold catfold" data-cat="admin-devices"'+catOpenAttr("admin-devices")+
+    '><summary><span class="catname">'+t("allDevices")+'</span>'+
+    '<span class="cnt">'+devKeys.length+'</span><span class="chev">›</span></summary>'+
+    '<div class="foldbody">'+
+    (devKeys.length?'<div class="list">'+
        devKeys.map(function(k){return deviceCardHtml(k,state.devices[k],true)}).join("")+'</div>'
-     :'<div class="meta" style="margin-top:8px;font-weight:700">'+t("devNone")+'</div>')+
+     :'<div class="meta" style="font-weight:700">'+t("devNone")+'</div>')+
+    '</div></details>'+
     '</div>';
   return h;
 }
@@ -5156,12 +5370,13 @@ document.getElementById("filepick").addEventListener("change",function(){
   document.getElementById("filepick").multiple=true;
   var occ0=occById(target.occId);if(!occ0)return;
   if(target.replaceSrc)files=files.slice(0,1);
+  var slotLimit=photoSlotLimit(occ0.task,target.slot);
   var room=target.replaceSrc?1:
-    MAX_PHOTOS_PER_SLOT-photoList(occ0.record,target.slot).length;
-  if(room<=0){toast(t("photoLimit").replace("{n}",MAX_PHOTOS_PER_SLOT));return}
+    slotLimit-photoList(occ0.record,target.slot).length;
+  if(room<=0){toast(t("photoLimit").replace("{n}",slotLimit));return}
   if(files.length>room){
     files=files.slice(0,room);
-    toast(t("photoLimit").replace("{n}",MAX_PHOTOS_PER_SLOT));
+    toast(t("photoLimit").replace("{n}",slotLimit));
   }else toast(t("compressing"));
   /* compress one by one so a big multi-select does not spike memory */
   var done=[],failed=0,chain=Promise.resolve();
@@ -5187,14 +5402,14 @@ document.getElementById("filepick").addEventListener("change",function(){
         var v=(i===at)?done[0]:src;
         if(swapped.indexOf(v)<0)swapped.push(v);
       });
-      if(at<0&&swapped.indexOf(done[0])<0&&swapped.length<MAX_PHOTOS_PER_SLOT)
+      if(at<0&&swapped.indexOf(done[0])<0&&swapped.length<slotLimit)
         swapped.push(done[0]);
       list=swapped;
       if(list.indexOf(target.replaceSrc)<0)
         rec.photoDeleted=(rec.photoDeleted||[]).concat(photoHash(target.replaceSrc));
     }else{
       done.forEach(function(src){
-        if(list.indexOf(src)<0&&list.length<MAX_PHOTOS_PER_SLOT)list.push(src);
+        if(list.indexOf(src)<0&&list.length<slotLimit)list.push(src);
       });
     }
     if(list.length)rec.photos[target.slot]=list;else delete rec.photos[target.slot];
@@ -5317,19 +5532,51 @@ document.addEventListener("click",function(e){
   }
   else if(act==="guidebi"){view.guideBi=!view.guideBi;render()}
   else if(act==="jumptask"){
+    /* Link a todo / reminder item to its execution card. The card may
+       not be on the current page at all (todo request & nudge cards,
+       a future deferred date, a finished job), so navigate first:
+       unfinished due today-or-earlier lives on Today (overdue zone /
+       today categories); anything else lives on its due date in the
+       calendar. Then open folded categories, scroll and flash it. */
     var jump=function(){
       var el=document.getElementById("tc-"+String(occId).replace("@","-"));
       if(el){
-        /* the card may sit inside a folded category: open it first */
         var p=el.parentElement;
         while(p){if(p.tagName==="DETAILS"){p.open=true;
           if(p.getAttribute("data-cat"))view.openCats[p.getAttribute("data-cat")]=true}
           p=p.parentElement}
         el.scrollIntoView({behavior:"smooth",block:"center"});
-        el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},1600);return true}
+        el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},2000);return true}
       return false;
     };
-    if(!jump()){view.tab="today";view.date=todayStr();render();setTimeout(jump,60)}
+    if(jump())return;
+    var jo=occById(occId),td0=todayStr();
+    if(jo&&!jo.done&&!jo.skipped&&jo.dueDate<=td0){
+      view.tab="today";view.date=td0;view.cursor=td0.slice(0,7);
+    }else if(jo){
+      view.tab="cal";view.calMode="month";
+      view.date=jo.dueDate;view.cursor=jo.dueDate.slice(0,7);
+    }else{
+      view.tab="today";view.date=td0;view.cursor=td0.slice(0,7);
+    }
+    render();
+    setTimeout(function(){
+      if(jump())return;
+      /* fallback: the occurrence's original date in the calendar */
+      var jo2=occById(occId);
+      if(jo2&&jo2.origDate&&jo2.origDate!==view.date){
+        view.tab="cal";view.calMode="month";
+        view.date=jo2.origDate;view.cursor=jo2.origDate.slice(0,7);
+        render();setTimeout(jump,80);
+      }
+    },80);
+  }
+  else if(act==="leavefilter"){
+    view.leaveFilter=v;view.openCats["leavequery"]=true;render();
+    setTimeout(function(){
+      var el=document.querySelector('[data-cat="leavequery"]');
+      if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+    },60);
   }
   else if(act==="refresh"){syncState="syncing";renderSyncPill();
     pull().then(function(){syncState=cloudStateAfterPull();reconcileSession();autoApproveCheck();render()})
@@ -5358,7 +5605,11 @@ document.addEventListener("click",function(e){
   }
   else if(act==="yearnav"){view.cursor=(+view.cursor.split("-")[0]+(+v))+"-"+view.cursor.split("-")[1];render()}
   else if(act==="pickmonth"){view.cursor=v;view.calMode="month";render()}
-  else if(act==="pickday"){view.date=v;view.cursor=v.slice(0,7);render();
+  else if(act==="pickday"){
+    /* also used from todo / leave lookup: switch to the calendar so
+       the tap visibly lands on that day instead of doing nothing */
+    view.tab="cal";view.calMode="month";
+    view.date=v;view.cursor=v.slice(0,7);render();
     setTimeout(function(){var el=document.querySelector(".dayhero");
       if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60)}
   else if(act==="toggle"){
@@ -5537,6 +5788,28 @@ document.addEventListener("click",function(e){
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);
     a.download="house-tasks-"+todayStr()+".csv";a.click();toast(t("exported"));
     setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+  }
+  else if(act==="exportoverview"){
+    if(myRole()!=="employer")return;
+    var blob3=new Blob(["\ufeff"+overviewCsvText()],{type:"text/csv;charset=utf-8"});
+    var a4=document.createElement("a");a4.href=URL.createObjectURL(blob3);
+    a4.download="house-all-tasks-"+todayStr()+".csv";a4.click();toast(t("exported"));
+    setTimeout(function(){URL.revokeObjectURL(a4.href)},2000);
+  }
+  else if(act==="copyoverview"){
+    if(myRole()!=="employer")return;
+    copyTextToast(overviewListText(),t("copied"));
+  }
+  else if(act==="shareoverview"){
+    if(myRole()!=="employer")return;
+    var shareTxt=overviewListText();
+    if(navigator.share){
+      navigator.share({title:t("allTasks"),text:shareTxt}).catch(function(err){
+        /* user closed the share sheet: stay quiet; anything else
+           (no share target, blocked) falls back to copying the list */
+        if(!err||err.name!=="AbortError")copyTextToast(shareTxt,t("shareCopied"));
+      });
+    }else copyTextToast(shareTxt,t("shareCopied"));
   }
   else if(act==="copylist"||act==="copysql"){
     if(act==="copylist"&&myRole()!=="employer")return;
