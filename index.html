@@ -530,13 +530,14 @@ var SQL_SETUP=[
 
 /* ===== Tasks (bilingual) ===== */
 var TASKS=[
- {id:"d1",cat:"daily",icon:"🧹",zh:"清潔桌面與家用設備灰塵",idn:"Bersihkan debu di meja dan peralatan rumah"},
- {id:"d2",cat:"daily",icon:"🌀",zh:"吸塵拖地（包括床底下）",idn:"Vakum dan pel lantai (termasuk bawah tempat tidur)",dzh:"使用多功能吸塵器／拖把機",did:"Gunakan mesin vakum / pel multifungsi"},
- {id:"d3",cat:"daily",icon:"🛏️",zh:"整理所有床鋪",idn:"Rapikan semua tempat tidur"},
- {id:"d4",cat:"daily",icon:"🚽",zh:"清潔桌子與廁所，檢查馬桶後小藍球",idn:"Bersihkan meja dan toilet, periksa bola biru kecil di belakang toilet"},
- {id:"d5",cat:"daily",icon:"🪟",zh:"擦門框與窗台灰塵",idn:"Lap debu di kusen pintu dan ambang jendela"},
- {id:"d6",cat:"daily",icon:"🗄️",zh:"整理各櫃子擺放",idn:"Rapikan isi lemari-lemari",dzh:"放藥的、放電池的、放清潔用品的櫃子",did:"Lemari obat, baterai, dan perlengkapan kebersihan"},
+ {id:"d1",cat:"daily",weekdays:[1,2,3,4,5],icon:"🧹",zh:"清潔桌面與家用設備灰塵",idn:"Bersihkan debu di meja dan peralatan rumah"},
+ {id:"d2",cat:"daily",weekdays:[1,2,3,4,5],icon:"🌀",zh:"吸塵拖地（包括床底下）",idn:"Vakum dan pel lantai (termasuk bawah tempat tidur)",dzh:"使用多功能吸塵器／拖把機",did:"Gunakan mesin vakum / pel multifungsi"},
+ {id:"d3",cat:"daily",weekdays:[1,2,3,4,5],icon:"🛏️",zh:"整理所有床鋪",idn:"Rapikan semua tempat tidur"},
+ {id:"d4",cat:"daily",weekdays:[1,2,3,4,5],icon:"🚽",zh:"清潔桌子與廁所，檢查馬桶後小藍球",idn:"Bersihkan meja dan toilet, periksa bola biru kecil di belakang toilet"},
+ {id:"d5",cat:"daily",weekdays:[1,2,3,4,5],icon:"🪟",zh:"擦門框與窗台灰塵",idn:"Lap debu di kusen pintu dan ambang jendela"},
+ {id:"d6",cat:"daily",weekdays:[1,2,3,4,5],icon:"🗄️",zh:"整理各櫃子擺放",idn:"Rapikan isi lemari-lemari",dzh:"放藥的、放電池的、放清潔用品的櫃子",did:"Lemari obat, baterai, dan perlengkapan kebersihan"},
  {id:"d7",cat:"daily",weekdays:[1,2,3,4,5],icon:"🍳",photo:"meal",afterReq:true,zh:"給小朋友做晚餐",idn:"Masak makan malam untuk anak-anak",dzh:"週一至週五固定，週末不排；晚餐照片必填，列入 16:30 提醒清單。16:30 是提醒時間、不是截止，沒趕上也可以遲傳／補傳；當天沒完成就是未完成狀態。",did:"Tetap Senin–Jumat, akhir pekan tidak dijadwalkan; foto makan malam wajib dan masuk daftar pengingat 16:30. Pukul 16:30 adalah waktu pengingat, bukan batas akhir — boleh upload terlambat / menyusul. Jika tidak selesai hari itu, statusnya belum selesai."},
+ {id:"d8",cat:"daily",weekdays:[6,0],start:"2026-12-26",icon:"🛏️",zh:"整理床鋪和馬桶清洗",idn:"Rapikan tempat tidur dan bersihkan toilet",dzh:"週六、週日各一次，獨立勾選；週末未完成週一提醒補做。",did:"Sabtu dan Minggu masing-masing sekali, dicentang tersendiri; jika belum selesai di akhir pekan, diingatkan menyusul hari Senin."},
  {id:"w1",cat:"weekly",photo:"beforeafter",afterReq:true,weekday:1,icon:"🍽️",zh:"清潔廚房、微波爐、冰箱與地板",idn:"Bersihkan dapur, microwave, kulkas, dan lantai"},
  {id:"w2",cat:"weekly",photo:"beforeafter",afterReq:true,weekday:2,icon:"🛌",zh:"孩子換床單＋除螨：去掉舊床單 → 用除螨機在孩子床墊上吸螨蟲 → 換上乾淨床單；換大人枕頭套，清潔液拖地",idn:"Ganti seprai anak + anti-tungau: lepas seprai lama → vakum tungau di kasur anak dengan mesin anti-tungau → pasang seprai bersih; ganti sarung bantal dewasa, pel lantai dengan cairan pembersih",
    dzh:"除螨跟換床單同步做，不要隔著床單吸：先去掉舊床單，用除螨機（吸塵器配件，先用濕抹布擦刷頭）直接在孩子床墊上吸螨蟲，再換上乾淨床單；換枕頭套時一併吸所有枕頭。大人床墊等每兩週換成人床單時再同步除螨。",did:"Anti-tungau dikerjakan bersamaan dengan ganti seprai, jangan vakum di atas seprai: lepas seprai lama, vakum tungau langsung di kasur anak dengan mesin anti-tungau (aksesori vakum; lap kepala sikat dengan kain basah dulu), lalu pasang seprai bersih; saat ganti sarung bantal, vakum juga semua bantal. Kasur dewasa di-vakum anti-tungau saat ganti seprai dewasa setiap 2 minggu."},
@@ -544,6 +545,7 @@ var TASKS=[
  {id:"w4",cat:"weekly",weekday:4,icon:"🐠",noPhoto:true,zh:"換魚缸過濾棉",idn:"Ganti kapas filter akuarium",dzh:"每週四一次，獨立勾選；不用上傳照片。魚缸大清潔是另一項，每兩週一次、隔週四（見定期任務），整理鞋櫃也是分開的一項。",did:"Setiap hari Kamis, seminggu sekali, dicentang tersendiri; tidak perlu upload foto. Pembersihan akuarium menyeluruh adalah tugas terpisah, setiap 2 minggu pada hari Kamis bergantian (lihat tugas berkala), dan merapikan lemari sepatu juga tugas terpisah."},
  {id:"w6",cat:"weekly",photo:"beforeafter",afterReq:true,weekday:4,icon:"👟",zh:"整理鞋櫃（除臭、擦拭）",idn:"Rapikan lemari sepatu (hilangkan bau & lap)",dzh:"每週四一次，獨立勾選；After 照片必填，16:30 提醒上傳，遲傳也可以。",did:"Setiap hari Kamis, seminggu sekali, dicentang tersendiri; foto After wajib, diingatkan pukul 16:30 dan boleh upload terlambat."},
  {id:"w5",cat:"weekly",photo:"beforeafter",afterReq:true,weekday:5,icon:"🛁",zh:"清潔小浴室與大浴室",idn:"Bersihkan kamar mandi kecil dan kamar mandi besar"},
+ {id:"w7",cat:"weekly",photo:"beforeafter",afterReq:true,weekday:5,start:"2026-12-19",icon:"🧸",zh:"給小朋友換枕頭套",idn:"Ganti sarung bantal anak-anak",dzh:"每週五一次，獨立勾選；After 照片必填，16:30 提醒上傳，遲傳也可以。",did:"Setiap hari Jumat, seminggu sekali, dicentang tersendiri; foto After wajib, diingatkan pukul 16:30 dan boleh upload terlambat."},
  {id:"b1",cat:"interval",interval:14,anchor:3,icon:"🛏️",photo:"beforeafter",afterReq:true,zh:"成人換床單與被套＋除螨：去掉舊床單 → 用除螨機在成人床墊上吸螨蟲 → 換上乾淨床單與被套",idn:"Ganti seprai & sarung selimut dewasa + anti-tungau: lepas seprai lama → vakum tungau di kasur dewasa dengan mesin anti-tungau → pasang seprai dan sarung selimut bersih",
    dzh:"除螨跟換床單同步做，不要隔著床單吸：先去掉舊床單與被套，用除螨機（吸塵器配件，先用濕抹布擦刷頭）直接在成人床墊上吸螨蟲，再換上乾淨床單與被套。",did:"Anti-tungau dikerjakan bersamaan dengan ganti seprai, jangan vakum di atas seprai: lepas seprai dan sarung selimut lama, vakum tungau langsung di kasur dewasa dengan mesin anti-tungau (aksesori vakum; lap kepala sikat dengan kain basah dulu), lalu pasang seprai dan sarung selimut bersih.",history:["2026-10-20","2026-11-10","2026-11-24","2026-12-08"]},
  {id:"b2",cat:"interval",interval:14,anchor:4,icon:"🐟",photo:"beforeafter",afterReq:true,zh:"魚缸大清潔",idn:"Bersihkan akuarium secara menyeluruh",dzh:"每兩週一次、隔週四，獨立勾選；與每週四換過濾棉是分開的兩項。這項 After 照片必填，16:30 提醒上傳，遲傳也可以（換過濾棉不用照片）。",did:"Setiap 2 minggu, pada hari Kamis bergantian, dicentang tersendiri; ini tugas terpisah dari ganti kapas filter setiap Kamis. Foto After untuk tugas ini wajib, diingatkan pukul 16:30 dan boleh upload terlambat (ganti kapas filter tidak perlu foto).",history:["2026-10-22","2026-10-29","2026-11-20","2026-12-03"]},
@@ -558,22 +560,39 @@ var TASKS=[
    dzh:"擦灰、重新擺放整齊，檢查物品保質期",did:"Bersihkan debu, tata ulang barang dengan rapi, periksa tanggal kedaluwarsa barang",history:["2026-10-16","2026-11-16"]}
 ];
 var TASKMAP={}; TASKS.forEach(function(t){TASKMAP[t.id]=t});
+/* Daily work d1-d7 is weekday work only: Mon-Fri, never Sat/Sun.
+   The one weekend job is d8 整理床鋪和馬桶清洗, Sat and Sun each once,
+   ticked independently per day. */
+function isWeekend(ds){var d=parseDate(ds).getDay();return d===0||d===6}
+function nextWorkday(ds){var d=ds;while(isWeekend(d))d=addDays(d,1);return d}
+function isWeekendTask(task){return !!(task&&task.cat==="daily"&&task.weekdays&&task.weekdays.length===2&&task.weekdays.indexOf(6)>=0&&task.weekdays.indexOf(0)>=0)}
+/* Weekend overdue-reminder pause: on Sat/Sun no overdue reminders are
+   produced at all (overdue zone, unfinished counts, nudges, 16:30 photo
+   reminder, todo overdue block, records counts). Friday work and the
+   weekend job left unfinished are reminded on Monday instead. Overdue
+   days count workdays only, so they never grow over a weekend:
+   Fri due -> Mon is 1, Sat/Sun due -> Mon is 1. */
+function overdueReminderPaused(){return isWeekend(todayStr())}
+function overdueWorkdays(due,td){var n=0,d=due;while(d<td){d=addDays(d,1);if(!isWeekend(d))n++}return n}
+function nudgeReminderVisible(n){return !overdueReminderPaused()||!(n&&n.date&&n.date<todayStr())}
 function taskScheduledOn(task,ds){
+  if(task.start&&ds<task.start)return false;
   var dow=parseDate(ds).getDay();
   if(task.cat==="daily")return !task.weekdays||task.weekdays.indexOf(dow)>=0;
   if(task.cat==="weekly")return task.weekday===dow;
   return false;
 }
 function catLabel(task,lang){
+  if(isWeekendTask(task))return lang==="id"?"Akhir pekan (Sabtu–Minggu)":"週末（週六、週日）";
   if(task.cat==="daily"&&task.weekdays)return lang==="id"?"Senin–Jumat":"週一至週五";
-  if(task.cat==="daily")return lang==="id"?"Tugas harian":"每日";
+  if(task.cat==="daily")return lang==="id"?"Hari kerja (Senin–Jumat)":"工作日（週一至週五）";
   if(task.cat==="weekly")return lang==="id"?"Tugas mingguan":"每週";
   if(task.interval===2)return lang==="id"?"Setiap 2 hari":"每 2 天";
   if(task.interval===14)return lang==="id"?"Setiap 2 minggu":"每兩週";
   return lang==="id"?"Setiap bulan":"每月";
 }
 /* small frequency note shown beside every task name:
-   每日 / 週一至週五 (children's dinner, never weekends) /
+   週一至週五 (all daily work incl. children's dinner, never weekends) /
    每週・週四 (only weekly jobs name their weekday) / 每兩週 / 每月
    — biweekly and monthly jobs have no fixed weekday, so none is shown
    (Indonesian likewise) */
@@ -587,15 +606,17 @@ function freqKey(task){
 function freqLabel(task,lang){
   var k=freqKey(task);
   if(lang==="id"){
+    if(k==="daily"&&isWeekendTask(task))return "Sabtu–Minggu";
     if(k==="daily"&&task.weekdays)return "Senin–Jumat";
-    if(k==="daily")return "Harian";
+    if(k==="daily")return "Senin–Jumat";
     if(k==="weekly")return "Mingguan · "+FREQ_WD_ID[task.weekday];
     if(k==="bi")return "Setiap 2 minggu";
     if(task.interval===2)return "Setiap 2 hari";
     return "Bulanan";
   }
+  if(k==="daily"&&isWeekendTask(task))return "週六、週日";
   if(k==="daily"&&task.weekdays)return "週一至週五";
-  if(k==="daily")return "每日";
+  if(k==="daily")return "週一至週五";
   if(k==="weekly")return "每週・"+FREQ_WD_ZH[task.weekday];
   if(k==="bi")return "每兩週";
   if(task.interval===2)return "每 2 天";
@@ -620,28 +641,28 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  tabToday:"今日",tabCal:"日曆",tabTodo:"待辦",tabRec:"紀錄",tabGuide:"說明",
  guideTitle:"工作時間表",catchupTitle:"逾期補做建議順序",catchupNote:"一天補一項就好，不用同日堆疊；週二孩子換床單日只排小整理。做完勾選後，下次會自動回到錨定星期。",suggestedOn:"建議補做",noneCatchup:"目前沒有逾期定期工作 👍",next14:"未來 14 天定期工作",anchorDay:"固定",
  todayTasks:"今天的工作",dayTasks:"這天的工作",progress:"完成進度",allDone:"全部完成，辛苦了！🎉",
- dailySec:"每日工作",weeklySec:"每週工作",bigSec:"定期大掃除",overdueSec:"逾期未完成",
+ dailySec:"工作日工作（週一至週五）",weekendSec:"週末工作（週六、週日）",weeklySec:"每週工作",bigSec:"定期大掃除",overdueSec:"逾期未完成",
  overdue:"逾期",deferredTag:"已遞延",skippedTag:"本次跳過",doneAt:"完成於",historyTag:"歷史紀錄",
  before:"Before 之前（可選）",after:"After 之後",mealPhoto:"晚餐照片",addPhoto:"上傳照片",photoOpt:"照片（非必填）",addPhotoOpt:"Upload 照片（非必填）",addMoreOpt:"Upload 更多照片（非必填）",
  tapUpload:"點此多選上傳",like:"讚",defer:"申請遞延",deferDirect:"改日期",nudge:"催促一下",askQ:"問問看",
  future:"即將到來",nextDue:"下次",lastDone:"上次完成",dueOn:"到期日",
  lastShort:"上次",nextShort:"下次",noRecord:"無紀錄",overdueDays:"逾期 {n} 天",
- dueToday:"今天到期",dueTomorrow:"明天到期",inDays:"還有 {n} 天",
- schedLegend:"✓ 綠＝上次完成　→ 藍＝下次應完成　● 黃＝今天／明天到期　⚠ 橘紅＝已逾期（越紅逾時越久，數字＝逾時天數）　○ 灰＝還沒到期（數字＝還剩幾天）",
+ dueToday:"今天到期",mondayMakeup:"週一補做",dueTomorrow:"明天到期",inDays:"還有 {n} 天",
+ schedLegend:"✓ 綠＝上次完成　→ 藍＝下次應完成　● 黃＝今天／明天到期　⚠ 橘紅＝已逾期（越紅逾時越久，數字＝逾時工作天數；週六、週日不提醒逾期，週一才提醒）　○ 灰＝還沒到期（數字＝還剩幾天）",
  csvLast:"上次完成",csvNext:"下次應完成",csvOverdueDays:"逾時天數",
  mealRemind:"🍱 週一至週五晚餐照片：16:30 提醒上傳，遲傳也可以",mealLate:"🍱 晚餐照片還沒上傳，16:30 已過，現在補傳也可以",
  mealDone:"晚餐照片已上傳，謝謝！🍱",
  pendingReq:"有申請等你確認（遞延／無照片完成）",nudgeForYou:"雇主有訊息給你",decidedForYou:"你的申請有回覆了",
  upcoming:"即將到期（3 天內）",leaveToday:"今天休假／特別安排",
- calMonth:"月",calYear:"年",legendDaily:"每日",legendWeekly:"每週",legendBig:"定期大掃除",legendDone:"已完成",legendOd:"逾期",
- addEvent:"＋ 休假／特別安排",eventTitle:"內容",eventTitlePh:"例如：休假、回鄉、家裡有客人",eventDate:"開始日期",eventEnd:"結束日期（可不填）",
+ calMonth:"月",calYear:"年",legendDaily:"每日／週末",legendWeekly:"每週",legendBig:"定期大掃除",legendDone:"已完成",legendOd:"逾期",
+ addEvent:"＋ 休假／特別安排",eventTitle:"內容",eventTitlePh:"例如：休假、回鄉、家裡有客人",eventDate:"開始日期",eventEnd:"結束日期（可不填）",eventDays:"休假天數（可不填；半天填 0.5，週末 1.5 天填 1.5）",
  eventType:"類型",typeLeave:"休假",typeSpecial:"特別安排",save:"儲存",cancel:"取消",del:"刪除",
- todoTitle:"待辦與提醒",pendingSec:"待審核的申請",myReqSec:"我的申請",decidedSec:"已處理的申請",nudgeSec:"催促訊息",unfinishedSec:"未完成的工作",empTodoHint:"這裡只列需要你審核的東西（新裝置、遞延／改日期、無照片完成申請）。幫手未完成的工作請到「今日」「日曆」或「紀錄」查看，不在這裡重複列出。",helperTodoHint:"逾期未完成會放在最上方，先補做；下面是提醒：雇主催促、你的申請結果、休假安排。今天的工作在「今日」分類裡做。",todoGoToday:"去「今日」做工作",todoWorkSummary:"未完成工作：逾期 {od} 項 · 今天 {td} 項",nudgeUnread:"未讀催促",nudgeFrom:"雇主催促",errReasonRequired:"請先填寫理由，雇主看理由才好審核。",requiredTag:"必填",
+ todoTitle:"待辦與提醒",pendingSec:"待審核的申請",myReqSec:"我的申請",decidedSec:"已處理的申請",nudgeSec:"催促訊息",unfinishedSec:"未完成的工作",empTodoHint:"這裡只列需要你審核的東西（新裝置、遞延／改日期、無照片完成申請）。幫手未完成的工作請到「今日」「日曆」或「紀錄」查看，不在這裡重複列出。",helperTodoHint:"逾期未完成會放在最上方，先補做（週六、週日不提醒逾期，週五和週末未完成的週一才提醒）；下面是提醒：雇主催促、你的申請結果、休假安排。今天的工作在「今日」分類裡做。",todoGoToday:"去「今日」做工作",todoWorkSummary:"未完成工作：逾期 {od} 項 · 今天 {td} 項",nudgeUnread:"未讀催促",nudgeFrom:"雇主催促",errReasonRequired:"請先填寫理由，雇主看理由才好審核。",requiredTag:"必填",
  upcomingSec:"未來 7 天",eventsSec:"休假與特別安排",nonePending:"目前沒有待處理的申請 👍",
  leaveQuery:"休假結果查詢",leaveAll:"全部",leaveYear:"本年",leaveMonth:"本月",leaveUpcoming:"即將休假",leavePast:"已休完",leaveOngoing:"正在休假",
  leaveSummary:"共 {n} 次 · 共 {d} 天",leaveTaken:"已休 {d} 天",leaveNotYet:"還沒休 {d} 天",leaveDays:"{d} 天",
  leaveNone:"這個範圍沒有休假紀錄",leaveQueryHint:"點一筆跳到那一天；只算「休假」，特別安排不算。",goExecute:"去執行 ›",viewDay:"查看那天 ›",
- noneUnfinished:"沒有未完成的工作，太棒了 🎉",noneUpcoming:"未來 7 天沒有定期大掃除",
+ noneUnfinished:"沒有未完成的工作，太棒了 🎉",weekendNote:"週末只排 1 項「整理床鋪和馬桶清洗」（週六、週日各一次、獨立勾選）；其他每日工作只排週一至週五。週六、週日不提醒逾期，週五和週末未完成的週一才提醒補做。",errWeekendDaily:"這項只能改到週一至週五工作日，週六、週日不能選，請改選工作日（週末工作未完成也是週一補做）。",noneUpcoming:"未來 7 天沒有定期大掃除",
  approve:"批准",reject:"不批准",autoApproved:"2 天未回覆，自動批准",approved:"已批准",rejected:"未批准",pending:"等待確認",
  reqDefer:"申請遞延到",reqSkip:"申請本次跳過",reason:"理由",fromDate:"原定",toDate:"改到",
  cancelReq:"取消申請",gotIt:"知道了",replyPh:"回覆（可不填）",sendReply:"回覆",
@@ -653,7 +674,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  sendNudge:"送出",
  recTitle:"紀錄與匯出",stat3m:"近 3 個月完成率",statDone:"已完成（近3個月）",statMiss:"未完成（近3個月）",
  exportCsv:"⬇️ 匯出清單（Excel CSV）",copyList:"📋 複製清單文字",copied:"已複製！",exportNote:"清單包含近 3 個月每項工作的日期與完成狀態。",
- periodicSec:"全部任務總覽（上次／下次／逾期）",recDaily:"每日工作",recWeekly:"每週工作",recBiweekly:"每兩週工作",recMonthly:"每月工作",recExpandHint:"點開分類看細項（上次／下次／逾期）；❗是逾期＋今天到期還沒完成的數量",recOverdueN:"⚠ 逾期 {n} 項",recTodayN:"● 今天到期 {n} 項",recentSec:"最近完成的紀錄",noneRecent:"還沒有完成紀錄",
+ periodicSec:"全部任務總覽（上次／下次／逾期）",recDaily:"工作日工作（週一至週五）",recWeekend:"週末工作（週六、週日）",recWeekly:"每週工作",recBiweekly:"每兩週工作",recMonthly:"每月工作",recExpandHint:"點開分類看細項（上次／下次／逾期）；❗是逾期＋今天到期還沒完成的數量",recOverdueN:"⚠ 逾期 {n} 項",recTodayN:"● 今天到期 {n} 項",recentSec:"最近完成的紀錄",noneRecent:"還沒有完成紀錄",
  allTasks:"全部任務總覽",overviewCalHint:"全部任務的內容與頻率，點開分類看細項。",exportOverview:"⬇️ 導出任務清單（CSV）",shareOverview:"📤 分享任務清單",copyOverview:"📋 複製任務清單",shareCopied:"已複製任務清單，可貼到 LINE 分享",csvFreq:"頻率",csvDetail:"任務內容",
  cloudSec:"雲端同步設定",cloudNote:"雲端資料表已建立；下方新版 SQL 是安全強化，請雇主在 Supabase SQL Editor 執行一次，執行後按重新整理確認顯示「已同步」。要讓雲端通，請用匯出的檔案在 Chrome 開啟（在 Muse 裡面開，外部連線被擋，雲端不會通），並填好家戶同步碼（雇主和幫手用同一組）。",
  cloudStatus:"目前狀態",codeFilled:"已填同步碼（不顯示內容）",codeMissing:"尚未填同步碼，請在下面補填",saveCodeSync:"儲存同步碼並立即同步",helperCodeNote:"請向雇主確認目前正在用的同步碼，填在上面這格，再按「儲存同步碼並立即同步」。",helperSetupBanner:"尚未填同步碼，資料先存在這支手機。請向雇主確認目前同步碼，到「紀錄」頁最下方填好。",helperLockedBanner:"同步碼不對，打不開雲端資料，資料先存在這支手機。請向雇主確認目前同步碼，到「紀錄」頁最下方填好。",sqlRef:"SQL（雲端安全強化，雇主執行一次）",goFillCode:"去補填",
@@ -810,7 +831,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  statusDone:"已完成",statusMiss:"未完成",statusSkip:"跳過",statusDefer:"遞延",
  csvDate:"日期",csvTask:"工作",csvCat:"類別",csvStatus:"狀態",csvDoneAt:"完成時間",csvNote:"備註",
  backStep:"返回",nextStep:"下一步",backTop:"回到最上面",replyForYou:"幫手回覆了你的催促",
- archiveSec:"歷史存檔（外勞註記）",archiveNote:"以中文清單為準，印尼文補充細節已併入任務說明。除螨跟換床單同步：週二孩子換床單時吸孩子床墊、每兩週成人換床單時吸成人床墊，都是先去掉舊床單再用除螨機吸床墊螨蟲、最後換上乾淨床單（另含大寶床背面與小書櫃後牆壁除霉；週四三項分開：換魚缸過濾棉每週四一次、不用照片，魚缸大清潔每兩週隔週四、After 必填，整理鞋櫃每週四一次、After 必填）。小朋友晚餐只排週一至週五、週末不排，晚餐照片必填並列入 16:30 提醒清單；16:30 是提醒時間不是截止，遲傳／補傳都可以，當天沒完成標記未完成、之後補完成會顯示補完成日期。下次到期以最後完成日加週期、再落到該項錨定星期推算，同日有兩項定期工作時系統自動錯開。正式啟用基準：每日與每週工作 12/14（含）以前一律算已完成、不列待辦，12/15 起由幫手實際勾選／上傳更新；每兩週／每月已代入之前註記的完成日期，只認有日期記錄，依最後完成日＋週期計算下次到期，逾期未做的列入待辦並標註逾期天數。",
+ archiveSec:"歷史存檔（外勞註記）",archiveNote:"以中文清單為準，印尼文補充細節已併入任務說明。除螨跟換床單同步：週二孩子換床單時吸孩子床墊、每兩週成人換床單時吸成人床墊，都是先去掉舊床單再用除螨機吸床墊螨蟲、最後換上乾淨床單（另含大寶床背面與小書櫃後牆壁除霉；週四三項分開：換魚缸過濾棉每週四一次、不用照片，魚缸大清潔每兩週隔週四、After 必填，整理鞋櫃每週四一次、After 必填）。每日工作（含小朋友晚餐）只排週一至週五工作日；週六、週日只排 1 項「整理床鋪和馬桶清洗」（各一次、獨立勾選），週末不提醒逾期，週五和週末未完成的週一才提醒補做，晚餐照片必填並列入 16:30 提醒清單；16:30 是提醒時間不是截止，遲傳／補傳都可以，當天沒完成標記未完成、之後補完成會顯示補完成日期。下次到期以最後完成日加週期、再落到該項錨定星期推算，同日有兩項定期工作時系統自動錯開。正式啟用基準：工作日每日與每週工作 12/14（含）以前一律算已完成、不列待辦，12/15 起由幫手實際勾選／上傳更新；每兩週／每月已代入之前註記的完成日期，只認有日期記錄，依最後完成日＋週期計算下次到期，逾期未做的列入待辦並標註逾期天數。",
  histCount:"筆歷史完成紀錄",exportArchive:"⬇️ 匯出歷史存檔（CSV）",errDatePast:"新日期不能早於今天",
  noPhotoBtn:"📝 沒照片？寫說明申請",noPhotoBtnEmp:"📝 無照片批准完成",
  noPhotoTitle:"沒有 After 照片，不能直接完成 📸",
@@ -829,10 +850,10 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  reqNoPhoto:"申請無照片完成",approveNoPhoto:"✅ 批准並標記完成",rejectNoPhoto:"✕ 不批准，請補照片",
  photoExempt:"✅ 無照片・已批准",photoPending:"🙋 說明審核中",approvedByLabel:"批准人",decidedByLabel:"處理人",
  baselineTitle:"📌 正式啟用基準（12/14 以前已完成 · 12/15 起正式記錄）",
- baselineDaily:"每日與每週工作：12/14（含）以前一律算已完成（不列入待辦、不用補勾）；12/15 起由幫手實際勾選／上傳更新，沒勾就列未完成。",
+ baselineDaily:"工作日每日與每週工作：每日工作只排週一至週五；週末只排 1 項「整理床鋪和馬桶清洗」（週六、週日各一次）。週六、週日不提醒逾期，週五和週末未完成的週一才提醒補做。12/14（含）以前一律算已完成（不列入待辦、不用補勾）；12/15 起由幫手實際勾選／上傳更新，沒勾就列未完成。",
  baselineOther:"每兩週／每月工作：已把之前註記的完成日期全部代入，只認有日期的完成記錄；依最後完成日＋週期計算下次到期，過期未做的列入待辦並標註逾期天數，幫手從今天起補做更新。",
- baselineTodo:"目前逾期未完成共 {n} 項：每週未完成 {w} 項、每兩週／每月逾期 {i} 項、12/15 起每日未勾 {d} 項。逾期補做在下方「歷史遺留・逾期未完成」分類裡，今天的工作在「今天要做的工作」分類裡勾選／上傳更新。",
- presumedTag:"已標記完成（至 12/14）",presumedLine:"✅ 12/14（含）以前每日／每週工作，已標記完成",
+ baselineTodo:"目前逾期未完成共 {n} 項：每週未完成 {w} 項、每兩週／每月逾期 {i} 項、12/15 起工作日每日未勾 {d} 項。逾期補做在下方「歷史遺留・逾期未完成」分類裡，今天的工作在「今天要做的工作」分類裡勾選／上傳更新。",
+ presumedTag:"已標記完成（至 12/14）",presumedLine:"✅ 12/14（含）以前工作日每日／每週工作，已標記完成",
  origLabel:"原文",writeHint:"✏️ 可用中文或印尼文寫，對方切換語言會看到翻譯版（家事常用詞彙自動翻譯，數字時間保留）。",
  writeHintShort:"中文／印尼文皆可，對方看到翻譯版",
  statusPresumed:"已標記完成（至 12/14）",supersededTag:"舊週期・不列待辦",
@@ -864,28 +885,28 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  tabToday:"Hari ini",tabCal:"Kalender",tabTodo:"Tugas",tabRec:"Catatan",tabGuide:"Panduan",
  guideTitle:"Jadwal pekerjaan",catchupTitle:"Urutan menyusul pekerjaan terlambat",catchupNote:"Satu pekerjaan susulan per hari saja, jangan ditumpuk di hari yang sama; hari Selasa (ganti seprai anak) hanya untuk merapikan yang ringan. Setelah dicentang selesai, jadwal berikutnya kembali ke hari tetapnya.",suggestedOn:"Disarankan dikerjakan",noneCatchup:"Tidak ada pekerjaan berkala yang terlambat 👍",next14:"Pekerjaan berkala 14 hari ke depan",anchorDay:"Tetap",
  todayTasks:"Pekerjaan hari ini",dayTasks:"Pekerjaan hari ini",progress:"Kemajuan",allDone:"Semua selesai, terima kasih! 🎉",
- dailySec:"Tugas harian",weeklySec:"Tugas mingguan",bigSec:"Pembersihan berkala",overdueSec:"Terlambat, belum selesai",
+ dailySec:"Pekerjaan hari kerja (Senin–Jumat)",weekendSec:"Pekerjaan akhir pekan (Sabtu–Minggu)",weeklySec:"Tugas mingguan",bigSec:"Pembersihan berkala",overdueSec:"Terlambat, belum selesai",
  overdue:"Terlambat",deferredTag:"Ditunda",skippedTag:"Dilewati kali ini",doneAt:"Selesai pada",historyTag:"Catatan lama",
  before:"Before / Sebelum (boleh)",after:"After / Sesudah",mealPhoto:"Foto makan malam",addPhoto:"Upload foto",photoOpt:"Foto (tidak wajib)",addPhotoOpt:"Upload foto (tidak wajib)",addMoreOpt:"Upload foto lagi (tidak wajib)",
  tapUpload:"Ketuk: pilih foto",like:"Suka",defer:"Minta tunda",deferDirect:"Ubah tanggal",nudge:"Ingatkan",askQ:"Tanya",
  future:"Akan datang",nextDue:"Berikutnya",lastDone:"Terakhir selesai",dueOn:"Jatuh tempo",
  lastShort:"Terakhir",nextShort:"Berikutnya",noRecord:"belum ada",overdueDays:"Terlambat {n} hari",
- dueToday:"Jatuh tempo hari ini",dueTomorrow:"Jatuh tempo besok",inDays:"{n} hari lagi",
- schedLegend:"✓ hijau = terakhir selesai　→ biru = berikutnya harus selesai　● kuning = jatuh tempo hari ini/besok　⚠ oranye-merah = sudah terlambat (semakin merah semakin lama, angka = hari terlambat)　○ abu-abu = belum jatuh tempo (angka = sisa hari)",
+ dueToday:"Jatuh tempo hari ini",mondayMakeup:"Senin menyusul",dueTomorrow:"Jatuh tempo besok",inDays:"{n} hari lagi",
+ schedLegend:"✓ hijau = terakhir selesai　→ biru = berikutnya harus selesai　● kuning = jatuh tempo hari ini/besok　⚠ oranye-merah = sudah terlambat (semakin merah semakin lama, angka = hari kerja terlambat; Sabtu–Minggu tidak ada pengingat terlambat, diingatkan hari Senin)　○ abu-abu = belum jatuh tempo (angka = sisa hari)",
  csvLast:"Terakhir selesai",csvNext:"Berikutnya harus selesai",csvOverdueDays:"Hari terlambat",
  mealRemind:"🍱 Foto makan malam Senin–Jumat: pengingat upload 16:30, boleh terlambat",mealLate:"🍱 Foto makan malam belum diupload, sudah lewat 16:30, boleh upload menyusul sekarang",
  mealDone:"Foto makan malam sudah diupload, terima kasih! 🍱",
  pendingReq:"Ada permintaan menunggu persetujuan (penundaan / selesai tanpa foto)",nudgeForYou:"Ada pesan dari majikan",decidedForYou:"Permintaanmu sudah dijawab",
  upcoming:"Segera jatuh tempo (3 hari)",leaveToday:"Hari ini libur / acara khusus",
- calMonth:"Bulan",calYear:"Tahun",legendDaily:"Harian",legendWeekly:"Mingguan",legendBig:"Berkala",legendDone:"Selesai",legendOd:"Terlambat",
- addEvent:"＋ Libur / acara khusus",eventTitle:"Isi",eventTitlePh:"mis. libur, pulang kampung, ada tamu",eventDate:"Tanggal mulai",eventEnd:"Tanggal selesai (boleh kosong)",
+ calMonth:"Bulan",calYear:"Tahun",legendDaily:"Harian/akhir pekan",legendWeekly:"Mingguan",legendBig:"Berkala",legendDone:"Selesai",legendOd:"Terlambat",
+ addEvent:"＋ Libur / acara khusus",eventTitle:"Isi",eventTitlePh:"mis. libur, pulang kampung, ada tamu",eventDate:"Tanggal mulai",eventEnd:"Tanggal selesai (boleh kosong)",eventDays:"Jumlah hari libur (boleh kosong; setengah hari isi 0.5)",
  eventType:"Jenis",typeLeave:"Libur",typeSpecial:"Acara khusus",save:"Simpan",cancel:"Batal",del:"Hapus",
- todoTitle:"Tugas & pengingat",pendingSec:"Permintaan menunggu persetujuan",myReqSec:"Permintaan saya",decidedSec:"Permintaan yang sudah diproses",nudgeSec:"Pesan pengingat",unfinishedSec:"Pekerjaan belum selesai",empTodoHint:"Di sini hanya hal yang perlu kamu setujui (perangkat baru, permintaan penundaan / ubah tanggal, selesai tanpa foto). Pekerjaan pembantu yang belum selesai lihat di Hari ini, Kalender, atau Catatan — tidak diulang di sini.",helperTodoHint:"Pekerjaan terlambat yang belum selesai ditaruh paling atas, kerjakan menyusul dulu; di bawahnya pengingat: pesan majikan, hasil permintaanmu, dan libur. Pekerjaan hari ini dikerjakan di halaman Hari ini.",todoGoToday:"Kerjakan di Hari ini",todoWorkSummary:"Belum selesai: terlambat {od} · hari ini {td}",nudgeUnread:"Belum dibaca",nudgeFrom:"Pesan majikan",errReasonRequired:"Tulis alasannya dulu ya, supaya majikan bisa menilai.",requiredTag:"wajib",
+ todoTitle:"Tugas & pengingat",pendingSec:"Permintaan menunggu persetujuan",myReqSec:"Permintaan saya",decidedSec:"Permintaan yang sudah diproses",nudgeSec:"Pesan pengingat",unfinishedSec:"Pekerjaan belum selesai",empTodoHint:"Di sini hanya hal yang perlu kamu setujui (perangkat baru, permintaan penundaan / ubah tanggal, selesai tanpa foto). Pekerjaan pembantu yang belum selesai lihat di Hari ini, Kalender, atau Catatan — tidak diulang di sini.",helperTodoHint:"Pekerjaan terlambat yang belum selesai ditaruh paling atas, kerjakan menyusul dulu (Sabtu–Minggu tidak ada pengingat terlambat; tugas Jumat dan akhir pekan yang belum selesai diingatkan hari Senin); di bawahnya pengingat: pesan majikan, hasil permintaanmu, dan libur. Pekerjaan hari ini dikerjakan di halaman Hari ini.",todoGoToday:"Kerjakan di Hari ini",todoWorkSummary:"Belum selesai: terlambat {od} · hari ini {td}",nudgeUnread:"Belum dibaca",nudgeFrom:"Pesan majikan",errReasonRequired:"Tulis alasannya dulu ya, supaya majikan bisa menilai.",requiredTag:"wajib",
  upcomingSec:"7 hari ke depan",eventsSec:"Libur & acara khusus",nonePending:"Tidak ada permintaan menunggu 👍",
  leaveQuery:"Cek hasil libur",leaveAll:"Semua",leaveYear:"Tahun ini",leaveMonth:"Bulan ini",leaveUpcoming:"Libur berikutnya",leavePast:"Sudah libur",leaveOngoing:"Sedang libur",
  leaveSummary:"Total {n} kali · {d} hari",leaveTaken:"Sudah diambil {d} hari",leaveNotYet:"Belum diambil {d} hari",leaveDays:"{d} hari",
  leaveNone:"Tidak ada catatan libur di rentang ini",leaveQueryHint:"Ketuk satu baris untuk lompat ke tanggalnya; hanya “Libur” yang dihitung, acara khusus tidak.",goExecute:"Kerjakan ›",viewDay:"Lihat tanggalnya ›",
- noneUnfinished:"Tidak ada pekerjaan tertunda, hebat 🎉",noneUpcoming:"Tidak ada pembersihan berkala dalam 7 hari",
+ noneUnfinished:"Tidak ada pekerjaan tertunda, hebat 🎉",weekendNote:"Akhir pekan hanya 1 tugas: “Rapikan tempat tidur dan bersihkan toilet” (Sabtu dan Minggu masing-masing sekali, dicentang tersendiri); tugas harian lain hanya Senin–Jumat. Sabtu–Minggu tidak ada pengingat terlambat; tugas Jumat dan akhir pekan yang belum selesai diingatkan menyusul hari Senin.",errWeekendDaily:"Tugas ini hanya bisa dipindah ke hari kerja Senin–Jumat; Sabtu dan Minggu tidak bisa dipilih, silakan pilih hari kerja (tugas akhir pekan yang belum selesai juga menyusul hari Senin).",noneUpcoming:"Tidak ada pembersihan berkala dalam 7 hari",
  approve:"Setujui",reject:"Tidak setuju",autoApproved:"2 hari tanpa jawaban, otomatis disetujui",approved:"Disetujui",rejected:"Tidak disetujui",pending:"Menunggu",
  reqDefer:"Minta tunda ke",reqSkip:"Minta lewati kali ini",reason:"Alasan",fromDate:"Semula",toDate:"Diubah ke",
  cancelReq:"Batalkan permintaan",gotIt:"Mengerti",replyPh:"Balasan (boleh kosong)",sendReply:"Balas",
@@ -897,7 +918,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  sendNudge:"Kirim",
  recTitle:"Catatan & ekspor",stat3m:"Selesai 3 bulan terakhir",statDone:"Selesai (3 bln)",statMiss:"Belum selesai (3 bln)",
  exportCsv:"⬇️ Ekspor daftar (Excel CSV)",copyList:"📋 Salin daftar",copied:"Sudah disalin!",exportNote:"Daftar berisi tanggal dan status setiap pekerjaan 3 bulan terakhir.",
- periodicSec:"Ringkasan semua tugas (terakhir / berikutnya / terlambat)",recDaily:"Pekerjaan harian",recWeekly:"Pekerjaan mingguan",recBiweekly:"Pekerjaan setiap 2 minggu",recMonthly:"Pekerjaan bulanan",recExpandHint:"Ketuk kelompok untuk lihat detail (terakhir / berikutnya / terlambat); ❗ adalah jumlah yang terlambat + jatuh tempo hari ini dan belum selesai",recOverdueN:"⚠ Terlambat {n}",recTodayN:"● Jatuh tempo hari ini {n}",recentSec:"Terakhir selesai",noneRecent:"Belum ada catatan selesai",
+ periodicSec:"Ringkasan semua tugas (terakhir / berikutnya / terlambat)",recDaily:"Pekerjaan hari kerja (Senin–Jumat)",recWeekend:"Pekerjaan akhir pekan (Sabtu–Minggu)",recWeekly:"Pekerjaan mingguan",recBiweekly:"Pekerjaan setiap 2 minggu",recMonthly:"Pekerjaan bulanan",recExpandHint:"Ketuk kelompok untuk lihat detail (terakhir / berikutnya / terlambat); ❗ adalah jumlah yang terlambat + jatuh tempo hari ini dan belum selesai",recOverdueN:"⚠ Terlambat {n}",recTodayN:"● Jatuh tempo hari ini {n}",recentSec:"Terakhir selesai",noneRecent:"Belum ada catatan selesai",
  allTasks:"Ringkasan semua tugas",overviewCalHint:"Isi dan frekuensi semua tugas; ketuk kelompok untuk lihat detailnya.",exportOverview:"⬇️ Ekspor daftar tugas (CSV)",shareOverview:"📤 Bagikan daftar tugas",copyOverview:"📋 Salin daftar tugas",shareCopied:"Daftar tugas sudah disalin, bisa ditempel untuk dibagikan",csvFreq:"Frekuensi",csvDetail:"Isi tugas",
  cloudSec:"Pengaturan sinkronisasi cloud",cloudNote:"Tabel cloud sudah dibuat; SQL versi baru di bawah adalah penguatan keamanan, majikan jalankan sekali di SQL Editor Supabase, lalu muat ulang dan pastikan tampil Tersinkron. Agar cloud terhubung, buka berkas yang diekspor di Chrome (jika dibuka di dalam Muse, koneksi luar terblokir dan cloud tidak akan terhubung), lalu isi kode sinkronisasi rumah (majikan dan pembantu memakai kode yang sama).",
  cloudStatus:"Status saat ini",codeFilled:"Kode sudah diisi (tidak ditampilkan)",codeMissing:"Kode belum diisi, silakan isi di bawah",saveCodeSync:"Simpan kode & sinkronkan sekarang",helperCodeNote:"Tanyakan kode sinkronisasi yang sedang dipakai kepada majikan, isi di kotak di atas, lalu ketuk \u201cSimpan kode & sinkronkan sekarang\u201d.",helperSetupBanner:"Kode sinkronisasi belum diisi, data sementara tersimpan di HP ini. Tanyakan kode saat ini kepada majikan, lalu isi di bagian bawah halaman Catatan.",helperLockedBanner:"Kode sinkronisasi salah, data cloud tidak bisa dibuka; data sementara tersimpan di HP ini. Tanyakan kode saat ini kepada majikan, lalu isi di bagian bawah halaman Catatan.",sqlRef:"SQL (penguatan keamanan cloud, majikan jalankan sekali)",goFillCode:"Isi kode",
@@ -1054,7 +1075,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  statusDone:"Selesai",statusMiss:"Belum selesai",statusSkip:"Dilewati",statusDefer:"Ditunda",
  csvDate:"Tanggal",csvTask:"Pekerjaan",csvCat:"Kategori",csvStatus:"Status",csvDoneAt:"Waktu selesai",csvNote:"Catatan",
  backStep:"Kembali",nextStep:"Berikutnya",backTop:"Ke atas",replyForYou:"Pembantu membalas pesanmu",
- archiveSec:"Arsip lama (catatan pembantu)",archiveNote:"Daftar bahasa Mandarin jadi acuan; detail tambahan bahasa Indonesia sudah digabung ke keterangan tugas. Anti-tungau bersamaan dengan ganti seprai: Selasa kasur anak, setiap 2 minggu hari Rabu kasur dewasa — lepas seprai lama, vakum tungau di kasur, lalu pasang seprai bersih. Tiga tugas hari Kamis terpisah: ganti kapas filter akuarium setiap Kamis tanpa foto, pembersihan akuarium menyeluruh setiap 2 minggu pada Kamis bergantian dengan foto After wajib, dan rapikan lemari sepatu setiap Kamis dengan foto After wajib. Makan malam anak hanya Senin–Jumat, akhir pekan tidak dijadwalkan; foto makan malam wajib dan masuk daftar pengingat 16:30. Pukul 16:30 adalah waktu pengingat, bukan batas akhir — boleh upload terlambat / menyusul; pekerjaan yang tidak selesai hari itu ditandai belum selesai, dan jika diselesaikan menyusul tanggalnya akan ditampilkan. Jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, lalu digeser ke hari tetap tugas itu; jika dua tugas berkala jatuh di hari yang sama, sistem otomatis memisahkannya. Patokan mulai resmi: tugas harian dan mingguan sampai 14/12 (termasuk) semuanya dihitung selesai dan tidak masuk daftar tertunda; mulai 15/12 pembantu mencentang / upload sendiri. Tugas setiap 2 minggu / bulanan sudah dimasukkan dari tanggal selesai yang dicatat sebelumnya; hanya catatan bertanggal yang diakui, jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, dan yang terlambat masuk daftar tertunda dengan jumlah hari terlambatnya.",
+ archiveSec:"Arsip lama (catatan pembantu)",archiveNote:"Daftar bahasa Mandarin jadi acuan; detail tambahan bahasa Indonesia sudah digabung ke keterangan tugas. Anti-tungau bersamaan dengan ganti seprai: Selasa kasur anak, setiap 2 minggu hari Rabu kasur dewasa — lepas seprai lama, vakum tungau di kasur, lalu pasang seprai bersih. Tiga tugas hari Kamis terpisah: ganti kapas filter akuarium setiap Kamis tanpa foto, pembersihan akuarium menyeluruh setiap 2 minggu pada Kamis bergantian dengan foto After wajib, dan rapikan lemari sepatu setiap Kamis dengan foto After wajib. Pekerjaan harian (termasuk makan malam anak) hanya Senin–Jumat (hari kerja); Sabtu–Minggu hanya 1 tugas “Rapikan tempat tidur dan bersihkan toilet” (masing-masing sekali, dicentang tersendiri), akhir pekan tidak ada pengingat terlambat, tugas Jumat dan akhir pekan yang belum selesai diingatkan menyusul hari Senin; foto makan malam wajib dan masuk daftar pengingat 16:30. Pukul 16:30 adalah waktu pengingat, bukan batas akhir — boleh upload terlambat / menyusul; pekerjaan yang tidak selesai hari itu ditandai belum selesai, dan jika diselesaikan menyusul tanggalnya akan ditampilkan. Jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, lalu digeser ke hari tetap tugas itu; jika dua tugas berkala jatuh di hari yang sama, sistem otomatis memisahkannya. Patokan mulai resmi: tugas harian hari kerja dan mingguan sampai 14/12 (termasuk) semuanya dihitung selesai dan tidak masuk daftar tertunda; mulai 15/12 pembantu mencentang / upload sendiri. Tugas setiap 2 minggu / bulanan sudah dimasukkan dari tanggal selesai yang dicatat sebelumnya; hanya catatan bertanggal yang diakui, jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, dan yang terlambat masuk daftar tertunda dengan jumlah hari terlambatnya.",
  histCount:"catatan selesai lama",exportArchive:"⬇️ Ekspor arsip lama (CSV)",errDatePast:"Tanggal baru tidak boleh sebelum hari ini",
  noPhotoBtn:"📝 Tanpa foto? Tulis alasan & minta izin",noPhotoBtnEmp:"📝 Setujui selesai tanpa foto",
  noPhotoTitle:"Tanpa foto After, belum bisa langsung selesai 📸",
@@ -1073,10 +1094,10 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  reqNoPhoto:"Minta selesai tanpa foto",approveNoPhoto:"✅ Setujui & tandai selesai",rejectNoPhoto:"✕ Tidak setuju, upload foto",
  photoExempt:"✅ Disetujui",photoPending:"🙋 Alasan ditinjau",approvedByLabel:"Disetujui oleh",decidedByLabel:"Diputuskan oleh",
  baselineTitle:"📌 Patokan mulai resmi (sampai 14/12 selesai · mulai 15/12 dicatat resmi)",
- baselineDaily:"Tugas harian dan mingguan: sampai 14/12 (termasuk) semuanya dihitung selesai (tidak masuk daftar tertunda, tidak perlu dicentang menyusul); mulai 15/12 pembantu mencentang / upload sendiri, jika tidak dicentang dihitung belum selesai.",
+ baselineDaily:"Tugas harian hari kerja dan mingguan: tugas harian hanya Senin–Jumat; akhir pekan hanya 1 tugas “Rapikan tempat tidur dan bersihkan toilet” (Sabtu dan Minggu masing-masing sekali). Sabtu–Minggu tidak ada pengingat terlambat; tugas Jumat dan akhir pekan yang belum selesai diingatkan menyusul hari Senin. Sampai 14/12 (termasuk) semuanya dihitung selesai (tidak masuk daftar tertunda, tidak perlu dicentang menyusul); mulai 15/12 pembantu mencentang / upload sendiri, jika tidak dicentang dihitung belum selesai.",
  baselineOther:"Tugas setiap 2 minggu / bulanan: semua tanggal selesai yang dicatat sebelumnya sudah dimasukkan; hanya catatan selesai bertanggal yang diakui. Jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode; yang sudah lewat dan belum dikerjakan masuk daftar tertunda dengan jumlah hari terlambatnya, dan pembantu mengerjakannya menyusul mulai hari ini.",
- baselineTodo:"Tugas terlambat belum selesai saat ini ada {n}: mingguan belum selesai {w}, setiap 2 minggu / bulanan terlambat {i}, harian mulai 15/12 belum dicentang {d}. Pekerjaan terlambat dikerjakan menyusul di kelompok “Pekerjaan lama yang terlambat” di bawah, dan pekerjaan hari ini dicentang / diupload di kelompok “Pekerjaan hari ini”.",
- presumedTag:"Ditandai selesai (sampai 14/12)",presumedLine:"✅ Tugas harian/mingguan sampai 14/12 (termasuk) sudah ditandai selesai",
+ baselineTodo:"Tugas terlambat belum selesai saat ini ada {n}: mingguan belum selesai {w}, setiap 2 minggu / bulanan terlambat {i}, harian hari kerja mulai 15/12 belum dicentang {d}. Pekerjaan terlambat dikerjakan menyusul di kelompok “Pekerjaan lama yang terlambat” di bawah, dan pekerjaan hari ini dicentang / diupload di kelompok “Pekerjaan hari ini”.",
+ presumedTag:"Ditandai selesai (sampai 14/12)",presumedLine:"✅ Tugas harian hari kerja/mingguan sampai 14/12 (termasuk) sudah ditandai selesai",
  origLabel:"Teks asli",writeHint:"✏️ Boleh tulis bahasa Indonesia atau Mandarin; pihak lain akan melihat terjemahannya saat mengganti bahasa (kosakata rumah tangga umum diterjemahkan otomatis, angka dan jam tetap).",
  writeHintShort:"Indonesia / Mandarin boleh, pihak lain melihat terjemahan",
  statusPresumed:"Ditandai selesai (sampai 14/12)",supersededTag:"Minggu lama・tidak masuk daftar",
@@ -1150,7 +1171,7 @@ var USER_DICT=[
 ["這週","minggu ini"],["下週","minggu depan"],["上週","minggu lalu"],
 ["這個月","bulan ini"],["下個月","bulan depan"],["上個月","bulan lalu"],
 ["每兩週","setiap 2 minggu"],["每週","setiap minggu"],["每月","setiap bulan"],["每天","setiap hari"],
-["週末","akhir pekan"],["平日","hari kerja"],
+["整理床鋪和馬桶清洗","rapikan tempat tidur dan bersihkan toilet"],["整理床鋪","rapikan tempat tidur"],["馬桶清洗","bersihkan toilet"],["週末","akhir pekan"],["工作日","hari kerja"],["平日","hari kerja"],
 ["星期一","Senin"],["星期二","Selasa"],["星期三","Rabu"],["星期四","Kamis"],["星期五","Jumat"],["星期六","Sabtu"],["星期日","Minggu"],["星期天","Minggu"],
 ["週一","Senin"],["週二","Selasa"],["週三","Rabu"],["週四","Kamis"],["週五","Jumat"],["週六","Sabtu"],["週日","Minggu"],["週天","Minggu"],
 ["時間不夠","waktunya tidak cukup"],["沒時間","tidak ada waktu"],["時間","waktu"],["不夠","tidak cukup"],
@@ -1179,6 +1200,7 @@ var USER_DICT=[
 ["生病","sakit"],["不舒服","tidak enak badan"],["頭痛","sakit kepala"],["發燒","demam"],["感冒","flu"],
 ["咳嗽","batuk"],["肚子痛","sakit perut"],["牙痛","sakit gigi"],["休息","istirahat"],["休息","beristirahat"],
 ["出門","pergi keluar"],["外出","pergi keluar"],["旅行","jalan-jalan"],["旅遊","jalan-jalan"],
+["去台中","ke Taichung"],["台中","Taichung"],["親戚婚禮","pernikahan saudara"],["婚禮","pernikahan"],["親戚","saudara"],["計劃","rencana"],
 ["學校","sekolah"],["上學","sekolah"],["補習","les"],["運動","olahraga"],["游泳","berenang"],
 ["公園","taman"],["超市","supermarket"],["市場","pasar"],["銀行","bank"],["機場","bandara"],
 ["車站","stasiun"],["火車","kereta"],["飛機","pesawat"],["護照","paspor"],["簽證","visa"],
@@ -1488,6 +1510,41 @@ function cleanupOldPhotos(){
 }
 
 /* ===== state ===== */
+/* Leave records Linda imported from her notebook on 2026-12-17
+   (Bella's 2026 leave: 2/18-19 two days, 4/18 Sat one day,
+   6/27-28 weekend 1.5 days, 8/8-9 Taichung family wedding two
+   days, 12/31 Thu half day — 7 days in total). Fixed ids so every
+   phone seeds the same records exactly once and sync never
+   duplicates them; a deleted one stays deleted (tombstone), and a
+   leave already entered by hand for the same dates only gains the
+   day count instead of being duplicated. */
+var LEAVE_SEED=[
+ {id:"leave-2026-02-18",title:"休假",date:"2026-02-18",endDate:"2026-02-19",days:2},
+ {id:"leave-2026-04-18",title:"休假",date:"2026-04-18",endDate:null,days:1},
+ {id:"leave-2026-06-27",title:"週末休假",date:"2026-06-27",endDate:"2026-06-28",days:1.5},
+ {id:"leave-2026-08-08",title:"休假・計劃去台中（親戚婚禮）",date:"2026-08-08",endDate:"2026-08-09",days:2},
+ {id:"leave-2026-12-31",title:"休假半天",date:"2026-12-31",endDate:null,days:0.5}
+];
+function seedLeaveRecords(st){
+  if(!Array.isArray(st.events))st.events=[];
+  var gone=(st.deleted&&st.deleted.events)||[];
+  var added=false;
+  LEAVE_SEED.forEach(function(seed){
+    if(gone.indexOf(seed.id)>=0)return;
+    var same=st.events.filter(function(e){
+      return e.id===seed.id||(e.type==="leave"&&e.date===seed.date&&
+        (e.endDate||null)===(seed.endDate||null))})[0];
+    if(same){
+      if(same.days==null){same.days=seed.days;added=true}
+      return;
+    }
+    st.events.push({id:seed.id,title:seed.title,date:seed.date,
+      endDate:seed.endDate,days:seed.days,type:"leave",by:"history",
+      createdAt:"2026-12-17T12:00:00.000Z",updatedAt:"2026-12-17T12:00:00.000Z"});
+    added=true;
+  });
+  return added;
+}
 function seedHistory(st){
   var added=false;
   TASKS.forEach(function(task){
@@ -1499,6 +1556,7 @@ function seedHistory(st){
       }
     });
   });
+  if(seedLeaveRecords(st))added=true;
   return added;
 }
 function defaultState(){
@@ -1682,8 +1740,10 @@ function sanitizeState(st){
   out.events=cleanList(st.events,500,function(e){
     if(!e||typeof e!=="object"||typeof e.id!=="string"||e.id.length>80)return null;
     if(!isDateStr(e.date))return null;
+    var evDays=(typeof e.days==="number"&&isFinite(e.days)&&e.days>0&&e.days<=366)
+      ?Math.max(0.5,Math.round(e.days*2)/2):undefined;
     return {id:e.id,title:cleanText(e.title,120),date:e.date,
-      endDate:isDateStr(e.endDate)?e.endDate:null,
+      endDate:isDateStr(e.endDate)?e.endDate:null,days:evDays,
       type:e.type==="leave"?"leave":"special",by:cleanText(e.by,30),
       createdAt:isIsoStr(e.createdAt)?e.createdAt:out.startedAt,
       updatedAt:isIsoStr(e.updatedAt)?e.updatedAt:""};
@@ -1752,7 +1812,11 @@ function ensureSeeded(){
   if(!Array.isArray(state.deleted.users))state.deleted.users=[];
   if(!state.care||typeof state.care!=="object")state.care=defaultCare();
   if(!state.care.checks||typeof state.care.checks!=="object")state.care.checks={};
-  return seedHistory(state);
+  var seeded=seedHistory(state);
+  /* newly seeded records (e.g. imported leave) are local changes the
+     cloud has not seen: mark dirty so the next pull pushes them */
+  if(seeded)lsSet("hh_dirty","1");
+  return seeded;
 }
 function appStartDate(){
   var dates=[];
@@ -2873,6 +2937,7 @@ function unfinishedWeekly(){
   TASKS.forEach(function(task){
     if(task.cat!=="weekly")return;
     var ds=latestWeeklyDate(task);
+    if(task.start&&ds<task.start)return;
     var occ=occById(task.id+"@"+ds);
     if(occ&&occ.dueDate<todayStr()&&!occ.done&&!occ.skipped&&!occ.superseded)out.push(occ);
   });
@@ -2891,6 +2956,9 @@ function unfinishedDailyAfterBaseline(){
   return out.sort(function(a,b){return a.dueDate<b.dueDate?-1:1});
 }
 function unfinishedAll(){
+  /* Sat/Sun: no overdue zone / todo overdue block / overdue counts;
+     Friday and weekend unfinished work resumes here on Monday. */
+  if(overdueReminderPaused())return [];
   return overdueInterval().concat(unfinishedWeekly(),unfinishedDailyAfterBaseline())
     .sort(function(a,b){return a.dueDate<b.dueDate?-1:a.dueDate>b.dueDate?1:0});
 }
@@ -2921,7 +2989,7 @@ function occsForDate(dateStr,includeOverdue){
   var out=[],dow=parseDate(dateStr).getDay();
   var resolved=resolvedIntervalDues(dateStr);
   TASKS.forEach(function(task){
-    if((task.cat==="daily"&&taskScheduledOn(task,dateStr))||(task.cat==="weekly"&&task.weekday===dow)){
+    if((task.cat==="daily"&&taskScheduledOn(task,dateStr))||(task.cat==="weekly"&&task.weekday===dow&&(!task.start||dateStr>=task.start))){
       var occId=task.id+"@"+dateStr;
       var def=approvedDeferFor(occId);
       if(def&&def.toDate!==dateStr){
@@ -3011,7 +3079,7 @@ function lastCompletion(task){
        (rec.doneDate===best.date&&(rec.doneAt||"")>(best.at||"")))
       best={date:rec.doneDate,at:rec.doneAt||null,seeded:!!rec.seeded,presumed:false};
   });
-  if(task.cat==="daily"||task.cat==="weekly"){
+  if((task.cat==="daily"||task.cat==="weekly")&&(!task.start||task.start<=PRESUMED_THROUGH)){
     /* marked complete through the baseline: daily last = 2026-12-14,
        weekly last = its most recent occurrence on/before that date */
     var presumed=PRESUMED_THROUGH;
@@ -3023,6 +3091,7 @@ function lastCompletion(task){
   return best;
 }
 function occResolved(task,ds){
+  if(task.start&&ds<task.start)return true;
   var rec=state.records[task.id+"@"+ds];
   if(rec&&((rec.doneDate&&!rec.skipped)||rec.skipped))return true;
   if(presumedThrough(task,ds)){
@@ -3065,12 +3134,13 @@ function taskSchedule(task){
   if(schedCache[task.id])return schedCache[task.id];
   var next=nextDueDate(task),td=todayStr();
   var out={last:lastCompletion(task),next:next,
-    overdueDays:Math.max(0,diffDays(td,next)),inDays:diffDays(next,td)};
+    overdueDays:overdueWorkdays(next,td),inDays:diffDays(next,td)};
   schedCache[task.id]=out;
   return out;
 }
 function schedStatusText(next){
-  var td=todayStr(),od=diffDays(td,next),inD=diffDays(next,td);
+  var td=todayStr(),od=overdueWorkdays(next,td),inD=diffDays(next,td);
+  if(next<td&&overdueReminderPaused())return t("mondayMakeup");
   if(od>0)return t("overdueDays").replace("{n}",od);
   if(inD===0)return t("dueToday");
   if(inD===1)return t("dueTomorrow");
@@ -3080,7 +3150,9 @@ function schedStatusText(next){
    future occurrences in the guide's next-14-days list */
 function schedChipsHtml(task,overrideNext){
   var sch=taskSchedule(task),next=overrideNext||sch.next,td=todayStr();
-  var od=Math.max(0,diffDays(td,next)),inD=diffDays(next,td);
+  var paused=overdueReminderPaused()&&next<td;
+  var shownNext=paused?nextWorkday(td):next;
+  var od=paused?0:overdueWorkdays(next,td),inD=diffDays(shownNext,td);
   var lastChip;
   if(sch.last){
     var tm=(sch.last.at&&!sch.last.seeded&&sch.last.date>=addDays(td,-6))?
@@ -3091,9 +3163,10 @@ function schedChipsHtml(task,overrideNext){
     lastChip='<span class="schip last none">— '+t("lastShort")+" "+t("noRecord")+'</span>';
   }
   var nextChip='<span class="schip next'+(od>0?" od":inD<=1?" soon":"")+'">→ '+
-    t("nextShort")+" "+niceDate(next)+'</span>';
+    t("nextShort")+" "+niceDate(shownNext)+'</span>';
   var stCls,stSym;
-  if(od>0){stSym="⚠ ";stCls=od>=7?"st-od3":od>=3?"st-od2":"st-od1"}
+  if(paused){stSym="○ ";stCls="st-future"}
+  else if(od>0){stSym="⚠ ";stCls=od>=7?"st-od3":od>=3?"st-od2":"st-od1"}
   else if(inD===0){stSym="● ";stCls="st-today"}
   else if(inD===1){stSym="● ";stCls="st-soon"}
   else{stSym="○ ";stCls="st-future"}
@@ -3116,7 +3189,7 @@ function badgeCount(){
     n0+=state.nudges.filter(function(x){return x.reply&&x.by===me&&!(x.replyReadBy||[]).includes(me)}).length;
     return n0;
   }
-  var n=state.nudges.filter(function(x){return !(x.readBy||[]).includes(me)}).length;
+  var n=state.nudges.filter(function(x){return !(x.readBy||[]).includes(me)&&nudgeReminderVisible(x)}).length;
   n+=state.requests.filter(function(r){return r.by===me&&r.status!=="pending"&&!(r.seenBy||[]).includes(me)}).length;
   return n;
 }
@@ -3292,7 +3365,7 @@ function bannersHtml(){
     var rp=state.nudges.filter(function(x){return x.reply&&x.by===me&&!(x.replyReadBy||[]).includes(me)}).length;
     if(rp)h+='<div class="banner good">↩️<span>'+t("replyForYou")+par(rp)+'</span><button data-act="tab" data-v="todo">'+t("tabTodo")+'</button></div>';
   }else{
-    var unreadNudges=state.nudges.filter(function(x){return !(x.readBy||[]).includes(me)}).slice().reverse();
+    var unreadNudges=state.nudges.filter(function(x){return !(x.readBy||[]).includes(me)&&nudgeReminderVisible(x)}).slice().reverse();
     if(unreadNudges.length){
       var nlines=unreadNudges.slice(0,3).map(function(x){
         var tk=TASKMAP[x.taskId];
@@ -3610,6 +3683,9 @@ function requiredPhotoCount(occ){
   return photoList(occ.record,requiredSlot(occ.task)).length;
 }
 function todayPhotoOccs(){
+  /* Sat/Sun: no 16:30 photo reminder (list or toast); Friday photos
+     still missing are reminded again on Monday. */
+  if(overdueReminderPaused())return [];
   var out=occsForDate(todayStr(),true);
   unfinishedWeekly().concat(unfinishedDailyAfterBaseline()).forEach(function(o){
     if(!out.some(function(x){return x.occId===o.occId}))out.push(o);
@@ -3641,7 +3717,7 @@ function photoReminderHtml(){
     var status=has?t("photoUploaded")+" "+requiredPhotoCount(o)+" "+t("photoUnit"):(o.done&&o.approvedNoPhoto)?t("photoExempt"):
       o.pendingNoPhoto?t("photoPending"):t("photoMissing");
     return '<li><button class="jumpbtn" data-act="jumptask" data-occ="'+esc(o.occId)+'"><span class="pr-name">'+o.task.icon+" "+esc(taskName(o.task))+freqTagHtml(o.task)+
-      (o.overdue?' <span class="tag od">⚠ '+t("overdueDays").replace("{n}",diffDays(todayStr(),o.dueDate))+
+      (o.overdue?' <span class="tag od">⚠ '+t("overdueDays").replace("{n}",overdueWorkdays(o.dueDate,todayStr()))+
         " · "+niceDate(o.dueDate)+"</span>":"")+
       '</span><span class="pr-status">'+status+" ›</span></button></li>";
   }).join("");
@@ -3795,7 +3871,7 @@ function taskCardHtml(occ,opts){
   var noteBox="";
   var occNudges=state.nudges.filter(function(x){return x.occId===occ.occId});
   var unreadOccNudge=occNudges.filter(function(x){return !(x.readBy||[]).includes(me)&&x.by!==me}).slice(-1)[0];
-  if(unreadOccNudge&&!isEmp)
+  if(unreadOccNudge&&!isEmp&&nudgeReminderVisible(unreadOccNudge))
     noteBox+='<div class="notebox">💬 <b>'+t("nudgeFrom")+'</b> '+userTextHtml(unreadOccNudge.message)+
       '<br>'+esc(displayName(unreadOccNudge.by))+' · '+niceDate(unreadOccNudge.createdAt.slice(0,10))+" "+timeHM(unreadOccNudge.createdAt)+
       ' <button class="abtn primary" data-act="tab" data-v="todo">'+t("tabTodo")+'</button></div>';
@@ -3827,7 +3903,7 @@ function taskCardHtml(occ,opts){
       acts+='<button class="abtn optupload" data-act="addphoto" data-occ="'+esc(occ.occId)+'" data-slot="photo">📷 '+t("addPhotoOpt")+'</button>';
     if(myRole()==="helper"&&!occ.pendingReq&&(task.cat!=="interval"||occ.isNextDue||occ.overdue))
       acts+='<button class="abtn sun" data-act="defer" data-occ="'+esc(occ.occId)+'">🙋 '+t("defer")+'</button>';
-    if(isEmp)
+    if(isEmp&&!(overdueReminderPaused()&&occ.dueDate<td))
       acts+='<button class="abtn coral" data-act="nudge" data-occ="'+esc(occ.occId)+'">💬 '+t("nudge")+'</button>';
   }
   /* optional daily photo stays available after ticking done, so the
@@ -3887,7 +3963,8 @@ function dayHtml(dateStr){
   var overdue=isToday?unfinishedAll():occs.filter(function(o){return o.overdueShown});
   var overdueIds={};overdue.forEach(function(o){overdueIds[o.occId]=1});
   var rest=occs.filter(function(o){return !o.overdueShown&&!overdueIds[o.occId]});
-  var daily=rest.filter(function(o){return o.task.cat==="daily"});
+  var daily=rest.filter(function(o){return o.task.cat==="daily"&&!isWeekendTask(o.task)});
+  var weekend=rest.filter(function(o){return isWeekendTask(o.task)});
   var weekly=rest.filter(function(o){return o.task.cat==="weekly"});
   var interval=rest.filter(function(o){return o.task.cat==="interval"});
   var shown=isToday?rest.concat(overdue):occs;
@@ -3898,6 +3975,7 @@ function dayHtml(dateStr){
   var evs=eventsOn(dateStr);
   var h=(evs.length?'<div class="banner info">🌴<span>'+t("leaveToday")+colon()+
       evs.map(function(e){return userTextHtml(e.title)}).join(lang==="id"?", ":"、")+'</span></div>':"");
+  if(isWeekend(dateStr))h+='<div class="banner info">🌴<span>'+t("weekendNote")+'</span></div>';
   h+='<div class="datenav">'+
     '<button class="navbtn" data-act="daynav" data-v="-1">‹ '+t("prevDay")+'</button>'+
     (isToday?"":'<button class="navbtn on" data-act="gotoday">'+t("backToday")+'</button>')+
@@ -3913,7 +3991,7 @@ function dayHtml(dateStr){
      (total&&done===total?'<div style="flex:1 1 100%;font-weight:900;color:var(--teal)">'+t("allDone")+'</div>':"")+
      '</section>';
 
-  if(isToday)h+=baselineSummaryHtml();
+  if(isToday&&!overdueReminderPaused())h+=baselineSummaryHtml();
   if(isToday)h+=photoReminderHtml();
   if(shown.some(function(o){return !o.done&&!o.skipped}))
     h+='<div class="checkhint">'+t(myRole()==="employer"?"empCheckHint":"checkHint")+'</div>';
@@ -3950,11 +4028,12 @@ function dayHtml(dateStr){
   var biweekly=interval.filter(function(o){return o.task.interval===14});
   var monthly=interval.filter(function(o){return o.task.interval!==14});
   var dayInner=catFold("daily",t("dailySec"),"☀️",daily)+
+    catFold("weekend",t("weekendSec"),"🌴",weekend)+
     catFold("weekly",t("weeklySec"),"🗓️",weekly)+
     catFold("biweekly",t("recBiweekly"),"🔁",biweekly)+
     catFold("monthly",t("recMonthly"),"🌙",monthly);
   if(dayInner){
-    var dayList=daily.concat(weekly,interval);
+    var dayList=daily.concat(weekend,weekly,interval);
     var dayDone=dayList.filter(function(o){return o.done}).length;
     var dayUnf=dayList.filter(function(o){return isUnfinished(o)}).length;
     h+='<section class="zone zone-today"><div class="zone-head"><div class="zone-title">'+
@@ -3998,7 +4077,15 @@ function leaveQueryHtml(){
   }
   function overlapDays(e,lo,hi){
     var s=e.date>lo?e.date:lo,en=(e.endDate||e.date)<hi?(e.endDate||e.date):hi;
-    return en>=s?diffDays(en,s)+1:0;
+    if(en<s)return 0;
+    var cal=diffDays(en,s)+1;
+    /* explicit count (half day, 1.5-day weekend) prorated over the
+       calendar span when a filter range clips the leave */
+    if(e.days!=null){
+      var span=diffDays(e.endDate||e.date,e.date)+1;
+      return Math.round(e.days*cal/span*2)/2;
+    }
+    return cal;
   }
   var all=state.events.filter(function(e){return e.type==="leave"})
     .sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
@@ -4030,7 +4117,7 @@ function leaveQueryHtml(){
       '<span class="chip">'+t("leaveNotYet").replace("{d}",totalDays-takenDays)+'</span></div>';
   if(!rows.length)h+='<div class="empty"><span class="big">🌴</span>'+t("leaveNone")+'</div>';
   else h+='<div class="list">'+rows.map(function(e){
-    var en=e.endDate||e.date,days=diffDays(en,e.date)+1;
+    var en=e.endDate||e.date,days=(e.days!=null?e.days:diffDays(en,e.date)+1);
     var st=en<td?'<span class="tag skip">✅ '+t("leavePast")+'</span>'
       :e.date<=td?'<span class="tag meal">🌴 '+t("leaveOngoing")+'</span>'
       :'<span class="tag cat">🔜 '+t("leaveUpcoming")+'</span>';
@@ -4051,7 +4138,8 @@ function leaveQueryHtml(){
    the other exports); the exported/shared list likewise carries only
    category, task, frequency and task detail. */
 function overviewGroups(){
-  return [["daily","☀️","recDaily",function(x){return x.cat==="daily"}],
+  return [["daily","☀️","recDaily",function(x){return x.cat==="daily"&&!isWeekendTask(x)}],
+   ["weekend","🌴","recWeekend",function(x){return isWeekendTask(x)}],
    ["weekly","🗓️","recWeekly",function(x){return x.cat==="weekly"}],
    ["biweekly","🔁","recBiweekly",function(x){return x.cat==="interval"&&x.interval===14}],
    ["monthly","🌙","recMonthly",function(x){return x.cat==="interval"&&x.interval!==14}]];
@@ -4364,9 +4452,9 @@ function todoHtml(){
 
   var nudges=state.nudges.slice().reverse().slice(0,10);
   if(nudges.length){
-    var unreadN=nudges.filter(function(n){return !(n.readBy||[]).includes(me)&&n.by!==me}).length;
+    var unreadN=nudges.filter(function(n){return !(n.readBy||[]).includes(me)&&n.by!==me&&nudgeReminderVisible(n)}).length;
     h+='<h2 class="sec">💬 '+t("nudgeSec")+(unreadN?' <span class="cnt">'+unreadN+'</span>':"")+'</h2><div class="list">'+nudges.map(function(n){
-      var task=TASKMAP[n.taskId],unread=!(n.readBy||[]).includes(me)&&n.by!==me;
+      var task=TASKMAP[n.taskId],unread=!(n.readBy||[]).includes(me)&&n.by!==me&&nudgeReminderVisible(n);
       var replyUnread=!!(n.reply&&n.by===me&&!(n.replyReadBy||[]).includes(me));
       var x='<div class="rowcard"'+((unread||replyUnread)?' style="border:2px solid var(--sun)"':"")+'><div class="ttl">'+
         (task?task.icon+" "+esc(taskName(task))+freqTagHtml(task):"")+' <span class="tag">'+niceDate(n.date)+'</span>'+
@@ -4411,6 +4499,8 @@ function todoHtml(){
   if(evs.length)h+='<div class="list">'+evs.map(function(e){
     return '<div class="rowcard"><div class="ttl">'+(e.type==="leave"?"🌴":"⭐")+" "+userTextHtml(e.title)+'</div>'+
       '<div class="meta">'+niceDateFull(e.date)+(e.endDate&&e.endDate!==e.date?" → "+niceDate(e.endDate):"")+
+      (e.type==="leave"?' · '+t("leaveDays").replace("{d}",
+        e.days!=null?e.days:diffDays(e.endDate||e.date,e.date)+1):"")+
       ' · '+esc(displayName(e.by))+'</div>'+
       '<div class="actions"><button class="abtn primary" data-act="pickday" data-v="'+esc(e.date)+'">'+t("viewDay")+'</button>'+
       ((myRole()==="employer"||e.by===me)?'<button class="abtn ghost" data-act="delevent" data-v="'+esc(e.id)+'">🗑️ '+t("del")+'</button>':"")+'</div></div>';
@@ -4441,6 +4531,11 @@ function guideAfterTag(task){
   return "";
 }
 function catchupHtml(bilingual,fold){
+  if(overdueReminderPaused()){
+    if(fold)return "";
+    return '<h2 class="sec">🧭 '+t("catchupTitle")+'</h2><div class="empty"><span class="big">🌴</span>'+
+      (bilingual?I18N.zh.weekendNote+"<br>"+I18N.id.weekendNote:t("weekendNote"))+'</div>';
+  }
   var plan=catchupPlan();
   if(!plan.length)return bilingual?'<div class="empty"><span class="big">👍</span>'+t("noneCatchup")+'</div>':"";
   var head=fold?'<details class="fold"><summary>🧭 '+t("catchupTitle")+" "+par(plan.length)+'</summary><div class="foldbody">'
@@ -4463,12 +4558,12 @@ function guideHtml(){
     '" data-act="guidebi">'+t("guideBiBtn")+(view.guideBi?" ✓":"")+'</button></div>';
   /* principles */
   h+='<h2 class="sec">🧭 '+(view.guideBi?"排程原則 · Prinsip jadwal":lang==="id"?"Prinsip jadwal":"排程原則")+'</h2><div class="list">';
-  h+=biRow("📌 12/15","正式啟用基準：每日與每週工作 12/14（含）以前一律算已完成（不列待辦、不用補勾），12/15 起由幫手實際勾選／上傳更新今天及往後的工作；每兩週／每月已代入之前註記的完成日期，只認有日期的完成記錄，依最後完成日＋週期計算下次到期，逾期未做的列入待辦並標註逾期天數、從今天起補做；僱主待辦只列需要審核的申請（新裝置、遞延／改日期、無照片完成），未完成清單在今日／日曆／紀錄查看，不重複列出。",
-    "Patokan mulai resmi: tugas harian dan mingguan sampai 14/12 (termasuk) semuanya dihitung selesai (tidak masuk daftar tertunda, tidak perlu dicentang menyusul), mulai 15/12 pembantu mencentang / upload sendiri pekerjaan hari ini dan seterusnya; tugas setiap 2 minggu / bulanan sudah dimasukkan dari tanggal selesai yang dicatat sebelumnya, hanya catatan bertanggal yang diakui, jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, dan yang terlambat masuk daftar tertunda dengan jumlah hari terlambatnya untuk dikerjakan menyusul mulai hari ini; halaman Tugas majikan hanya berisi permintaan yang perlu disetujui (perangkat baru, penundaan / ubah tanggal, selesai tanpa foto), sedangkan daftar belum selesai dilihat di Hari ini / Kalender / Catatan dan tidak diulang di sana.");
-  h+=biRow("✓ → ⚠","每項任務都有三個色標：✓ 綠＝上次完成日期，→ 藍＝下次應完成日期，第三個是狀態——● 黃＝今天／明天到期，⚠ 橘紅＝已逾期（越紅逾時越久，數字是逾時天數），○ 灰＝還沒到期（數字是還剩幾天）。每日與每週工作 12/14（含）以前算已完成會標 📌，上次完成顯示基準日期；每兩週／每月上次完成顯示註記日期，逾期會顯示逾期天數。",
-    "Setiap tugas punya tiga label warna: ✓ hijau = tanggal terakhir selesai, → biru = tanggal berikutnya harus selesai, label ketiga adalah status — ● kuning = jatuh tempo hari ini/besok, ⚠ oranye-merah = sudah terlambat (semakin merah semakin lama, angka = hari terlambat), ○ abu-abu = belum jatuh tempo (angka = sisa hari). Tugas harian dan mingguan sampai 14/12 (termasuk) yang dihitung selesai diberi tanda 📌 dan tanggal terakhir selesainya adalah tanggal patokan itu; tugas setiap 2 minggu / bulanan menampilkan tanggal catatan terakhir, dan jika terlambat menampilkan jumlah hari terlambatnya.");
-  h+=biRow("🏷️","每個任務名稱旁邊都有週期小備註，用顏色分：藍＝每日（小朋友晚餐是週一至週五、週末不排，標「週一至週五」）、紫＝每週・週幾（只有每週專有任務才標星期）、粉＝每兩週、黃＝每月。每兩週和每月的工作沒有固定日期，所以不標週幾。今日、待辦、日曆、紀錄和這份說明裡都一樣，看顏色和字就知道多久做一次。",
-    "Di samping nama setiap tugas ada catatan kecil frekuensinya, dibedakan dengan warna: biru = setiap hari (makan malam anak Senin–Jumat, akhir pekan tidak dijadwalkan, ditandai “Senin–Jumat”), ungu = setiap minggu · harinya (hanya tugas mingguan yang mencantumkan hari), merah muda = setiap 2 minggu, kuning = setiap bulan. Tugas setiap 2 minggu dan bulanan tidak punya tanggal tetap, jadi harinya tidak dicantumkan. Sama di halaman Hari ini, Tugas, Kalender, Catatan, dan panduan ini — lihat warna dan tulisannya untuk tahu seberapa sering tugas itu dikerjakan.");
+  h+=biRow("📌 12/15","正式啟用基準：工作日每日與每週工作 12/14（含）以前一律算已完成（不列待辦、不用補勾），12/15 起由幫手實際勾選／上傳更新今天及往後的工作；每兩週／每月已代入之前註記的完成日期，只認有日期的完成記錄，依最後完成日＋週期計算下次到期，逾期未做的列入待辦並標註逾期天數（只算工作日，週六、週日不提醒逾期，週五和週末未完成的週一才提醒補做）；僱主待辦只列需要審核的申請（新裝置、遞延／改日期、無照片完成），未完成清單在今日／日曆／紀錄查看，不重複列出。",
+    "Patokan mulai resmi: tugas harian hari kerja dan mingguan sampai 14/12 (termasuk) semuanya dihitung selesai (tidak masuk daftar tertunda, tidak perlu dicentang menyusul), mulai 15/12 pembantu mencentang / upload sendiri pekerjaan hari ini dan seterusnya; tugas setiap 2 minggu / bulanan sudah dimasukkan dari tanggal selesai yang dicatat sebelumnya, hanya catatan bertanggal yang diakui, jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, dan yang terlambat masuk daftar tertunda dengan jumlah hari terlambatnya (hanya hari kerja; Sabtu–Minggu tidak ada pengingat terlambat, tugas Jumat dan akhir pekan yang belum selesai diingatkan menyusul hari Senin); halaman Tugas majikan hanya berisi permintaan yang perlu disetujui (perangkat baru, penundaan / ubah tanggal, selesai tanpa foto), sedangkan daftar belum selesai dilihat di Hari ini / Kalender / Catatan dan tidak diulang di sana.");
+  h+=biRow("✓ → ⚠","每項任務都有三個色標：✓ 綠＝上次完成日期，→ 藍＝下次應完成日期，第三個是狀態——● 黃＝今天／明天到期，⚠ 橘紅＝已逾期（越紅逾時越久，數字是逾時天數），○ 灰＝還沒到期（數字是還剩幾天）。工作日每日與每週工作 12/14（含）以前算已完成會標 📌，上次完成顯示基準日期；每兩週／每月上次完成顯示註記日期，逾期會顯示逾期天數。",
+    "Setiap tugas punya tiga label warna: ✓ hijau = tanggal terakhir selesai, → biru = tanggal berikutnya harus selesai, label ketiga adalah status — ● kuning = jatuh tempo hari ini/besok, ⚠ oranye-merah = sudah terlambat (semakin merah semakin lama, angka = hari terlambat), ○ abu-abu = belum jatuh tempo (angka = sisa hari). Tugas harian hari kerja dan mingguan sampai 14/12 (termasuk) yang dihitung selesai diberi tanda 📌 dan tanggal terakhir selesainya adalah tanggal patokan itu; tugas setiap 2 minggu / bulanan menampilkan tanggal catatan terakhir, dan jika terlambat menampilkan jumlah hari terlambatnya.");
+  h+=biRow("🏷️","每個任務名稱旁邊都有週期小備註，用顏色分：藍＝工作日每日（全部 7 項含小朋友晚餐都只排週一至週五，標「週一至週五」；週末 1 項「整理床鋪和馬桶清洗」週六、週日各一次，標「週六、週日」）、紫＝每週・週幾（只有每週專有任務才標星期）、粉＝每兩週、黃＝每月。每兩週和每月的工作沒有固定日期，所以不標週幾。今日、待辦、日曆、紀錄和這份說明裡都一樣，看顏色和字就知道多久做一次。",
+    "Di samping nama setiap tugas ada catatan kecil frekuensinya, dibedakan dengan warna: biru = hari kerja (semua 7 tugas harian termasuk makan malam anak hanya Senin–Jumat, ditandai “Senin–Jumat”; 1 tugas akhir pekan “Rapikan tempat tidur dan bersihkan toilet” Sabtu dan Minggu masing-masing sekali, ditandai “Sabtu–Minggu”), ungu = setiap minggu · harinya (hanya tugas mingguan yang mencantumkan hari), merah muda = setiap 2 minggu, kuning = setiap bulan. Tugas setiap 2 minggu dan bulanan tidak punya tanggal tetap, jadi harinya tidak dicantumkan. Sama di halaman Hari ini, Tugas, Kalender, Catatan, dan panduan ini — lihat warna dan tulisannya untuk tahu seberapa sering tugas itu dikerjakan.");
   h+=biRow("✏️🌐","自己寫的內容（休假／特別安排、無照片說明、遞延理由、催促訊息和回覆）可用中文或印尼文寫，對方切換語言就會看到翻譯版：家事常用詞彙（休假、半天、看醫生、買菜、晚餐、魚缸、床單、除螨、廚房、浴室、陽台、鞋櫃、照片、今天、明天、上午、下午等）會自動翻譯，數字和時間保留；翻不了的字會保留原文並標示「原文」。例如「休假半天 10-15:00」切到印尼文是「Libur setengah hari 10-15:00」，日曆格裡也會翻譯。",
     "Tulisan sendiri (libur / acara khusus, alasan tanpa foto, alasan penundaan, pesan pengingat dan balasannya) boleh ditulis dalam bahasa Indonesia atau Mandarin; pihak lain akan melihat terjemahannya saat mengganti bahasa: kosakata rumah tangga umum (libur, setengah hari, periksa ke dokter, belanja bahan makanan, makan malam, akuarium, seprai, anti-tungau, dapur, kamar mandi, balkon, lemari sepatu, foto, hari ini, besok, pagi, sore, dan lain-lain) diterjemahkan otomatis, angka dan jam tetap; kata yang tidak bisa diterjemahkan tetap ditampilkan dan ditandai “Teks asli”. Contohnya tulisan libur setengah hari pukul 10-15:00 akan tampil sama jelasnya dalam bahasa Indonesia, termasuk di kotak kalender.");
   h+=biRow("☁️","雲端同步：資料表已建好；新版安全強化 SQL 請雇主在 Supabase 執行一次（在「紀錄」頁最下方），執行後重新整理確認「已同步」。要讓雲端通，請用匯出的檔案在 Chrome 開啟並填家戶同步碼（雇主和幫手同一組）；在 Muse 裡面開，外部連線被擋，雲端不會通，畫面會顯示「連不上雲端」——那不是資料表沒建好。沒填同步碼會顯示「未填同步碼」，可到「紀錄」頁最下方補填；同步碼填錯會顯示「同步碼不對」。新使用者（第四個人）或新裝置填對同步碼後，還要等管理員 Linda 在「待辦」或「紀錄」管理員安全中心核對裝置碼批准才能進入，其他雇主不能批准；只有管理員尚未認領前，既有雇主帳號的新裝置不用批准，可直接進入認領管理員（不會卡在等一個還不存在的管理員批准），新註冊帳號與幫手仍要批准。已批准裝置不用重複審核，管理員換同步碼後填新碼也不用。管理員可在「紀錄」頁看所有人最後登錄時間、撤銷已批准的裝置。",
@@ -4481,32 +4576,40 @@ function guideHtml(){
     "Selasa hanya seprai anak + anti-tungau; seprai dewasa + anti-tungau tetap hari Rabu, dua tempat tidur tidak di hari yang sama.");
   var b2info=intervalInfo(TASKMAP.b2);
   var b2last=b2info.last?b2info.last.chainDate:"",b2next=b2info.nextEff;
-  var b2od=Math.max(0,diffDays(todayStr(),b2next));
+  var b2od=overdueReminderPaused()?0:overdueWorkdays(b2next,todayStr());
   function mdZh(s){return s?(+s.slice(5,7))+"/"+(+s.slice(8,10)):"—"}
   function mdId(s){return s?(+s.slice(8,10))+"/"+(+s.slice(5,7)):"—"}
   h+=biRow("","週四三項分開勾選、不要合併：①換魚缸過濾棉，每週四一次，不用照片；②魚缸大清潔，每兩週一次、隔週四（上次完成 "+mdZh(b2last)+"，下次 "+mdZh(b2next)+" 週四"+(b2od?"，已逾期 "+b2od+" 天":"")+"），After 照片必填；③整理鞋櫃除臭、擦拭，每週四一次，After 照片必填。",
     "Tiga tugas hari Kamis dicentang terpisah, jangan digabung: ① ganti kapas filter akuarium, setiap Kamis seminggu sekali, tidak perlu foto; ② pembersihan akuarium menyeluruh, setiap 2 minggu pada hari Kamis bergantian (terakhir selesai "+mdId(b2last)+", berikutnya Kamis "+mdId(b2next)+(b2od?", sudah terlambat "+b2od+" hari":"")+"), foto After wajib; ③ rapikan lemari sepatu (hilangkan bau & lap), setiap Kamis seminggu sekali, foto After wajib.");
-  h+=biRow("","定期大掃除同日最多一項，撞日系統自動往後錯開；週六、週日只做每日 6 項，不排大掃除，小朋友晚餐週末也不排（晚餐只排週一至週五）。",
-    "Pembersihan berkala maksimal satu per hari; jika bertabrakan, sistem otomatis menggesernya. Sabtu–Minggu hanya 6 tugas harian, tanpa pembersihan besar, dan makan malam anak juga tidak dijadwalkan di akhir pekan (makan malam hanya Senin–Jumat).");
+  h+=biRow("","定期大掃除同日最多一項，撞日系統自動往後錯開；每日工作只排週一至週五工作日，週六、週日只排 1 項「整理床鋪和馬桶清洗」（各一次、獨立勾選），不排其他每日工作（晚餐也一樣），也不排大掃除。週六、週日不提醒逾期，週五和週末沒做完的週一才提醒補做。",
+    "Pembersihan berkala maksimal satu per hari; jika bertabrakan, sistem otomatis menggesernya. Tugas harian hanya Senin–Jumat (hari kerja); Sabtu–Minggu hanya 1 tugas “Rapikan tempat tidur dan bersihkan toilet” (masing-masing sekali, dicentang tersendiri), tidak ada tugas harian lain (termasuk makan malam) dan tidak ada pembersihan besar. Sabtu–Minggu tidak ada pengingat terlambat; tugas Jumat dan akhir pekan yang belum selesai diingatkan menyusul hari Senin.");
   h+=biRow("","每月 5 項錨定不同星期分散做；下次日期＝完成日＋週期，再落到錨定星期（過渡期可能晚幾天）。",
     "5 tugas bulanan tersebar di hari tetap yang berbeda; tanggal berikutnya = tanggal selesai + periode, lalu digeser ke hari tetapnya (masa peralihan bisa mundur beberapa hari).");
   h+=biRow("","逾期一天補一項，按下面建議順序，不用同日趕完。",
     "Pekerjaan terlambat disusul satu per hari sesuai urutan saran di bawah, tidak perlu dikejar selesai di hari yang sama.");
   h+=biRow("","勾選完成前會跳出確認框，請確認真的做完再按「確認完成」，避免誤觸。",
     "Sebelum mencentang selesai akan muncul kotak konfirmasi; pastikan benar-benar selesai lalu tekan “Konfirmasi selesai” agar tidak salah tekan.");
-  h+=biRow("📸 16:30","必須上傳 After（完成後）照片的工作，沒上傳不能勾選完成（不只晚餐）：①週一至週五固定「給小朋友做晚餐」（週末不排，晚餐照片必填）；②每週一至週五工作——週一清潔廚房、微波爐、冰箱與地板，週二孩子換床單＋除螨吸床墊、換大人枕頭套、清潔液拖地，週三清潔陽台與洗衣機外面，週四整理鞋櫃除臭擦拭（週四換魚缸過濾棉是分開的一項，不用照片），週五清潔小浴室與大浴室（除螨跟著大人、孩子換床單的節奏同步做）；③每兩週 4 項——成人換床單與被套＋除螨、魚缸大清潔（隔週四，與換過濾棉分開勾選）、整理兒童文具／藥品／電池電線櫃、整理小浴室化妝品與櫃子；④每月 5 項——清洗洗衣機（放洗衣球）、清潔外窗與紗窗、大寶床背面與小書櫃後牆壁除霉（大床背後牆壁一年一次）、清洗地墊、清潔廚房與浴室櫃子抽屜並檢查保質期。Before 照片可選；每日其他 6 項（晚餐以外）照片非必填，每項有一個小小的「Upload 照片（非必填）」按鈕，想傳可以傳、最多 5 張，一樣自動壓縮、保留 3 個月後自動清理（雇主 ⭐ 收藏不刪），沒傳也能勾選完成、不列入 16:30 提醒；週四換魚缸過濾棉不用上傳照片。16:30 是提醒時間、不是截止：今日頁與幫手待辦會列出當天需上傳清單（週一至週五包含晚餐照片；僱主待辦只列待審核申請，未上傳清單在今日頁看），16:30 一到，未上傳的會醒目提醒、幫手還會收到一次提醒；沒趕上 16:30 也可以遲傳／補傳（當天晚上或之後都可以，不會被擋）。但當天沒完成的工作就是未完成狀態，會列在今日頁與幫手待辦「未完成的工作」（僱主在今日／日曆／紀錄看），過了當天繼續列為未完成／逾期，直到補完成；補完成會標明補完成日期，不會假裝當天已完成。特殊情況真的沒辦法上傳 After 照片時，不能直接勾完成：幫手必須在該項工作裡寫下說明／備註，送給雇主批准；雇主批准後系統才標記完成並保留說明，未批准或被退回時必須補上傳照片，此申請不會自動批准。照片可以一次點選多張同時上傳（Before、After、晚餐每格最多 6 張），系統會自動壓縮成小檔，手機上看得清楚又省流量與同步時間。",
-    "Pekerjaan yang wajib upload foto After (sesudah), tanpa foto tidak bisa dicentang selesai (bukan hanya makan malam): ① memasak makan malam anak, tetap Senin–Jumat (akhir pekan tidak dijadwalkan, foto makan malam wajib); ② tugas Senin–Jumat — Senin dapur, microwave, kulkas & lantai; Selasa ganti seprai anak + vakum anti-tungau di kasur, ganti sarung bantal dewasa, pel dengan cairan pembersih; Rabu balkon & luar mesin cuci; Kamis rapikan lemari sepatu (hilangkan bau & lap; ganti kapas filter akuarium hari Kamis adalah tugas terpisah dan tidak perlu foto); Jumat kamar mandi kecil & besar (anti-tungau mengikuti jadwal ganti seprai anak dan dewasa); ③ 4 tugas setiap 2 minggu — seprai & sarung selimut dewasa + anti-tungau, pembersihan akuarium menyeluruh (Kamis bergantian, dicentang terpisah dari ganti kapas filter), lemari alat tulis/obat/baterai-kabel, kosmetik kamar mandi kecil & lemari; ④ 5 tugas bulanan — bersihkan mesin cuci (bola deterjen), jendela luar & kasa, sandaran tempat tidur Dabao & dinding belakang lemari buku kecil anti-jamur (dinding belakang tempat tidur besar setahun sekali), cuci keset, lemari/laci dapur & kamar mandi + periksa kedaluwarsa. Foto Before boleh saja; foto untuk 6 tugas harian lainnya (selain makan malam) tidak wajib — tiap tugas ada tombol kecil “Upload foto (tidak wajib)”, boleh upload maksimal 5 foto, sama-sama dikompres otomatis dan dibersihkan otomatis setelah 3 bulan (yang diberi ⭐ oleh majikan tidak dihapus), tanpa foto tetap bisa dicentang selesai dan tidak masuk pengingat 16:30; ganti kapas filter akuarium hari Kamis tidak perlu foto. Pukul 16:30 adalah waktu pengingat, bukan batas akhir: halaman Hari ini dan Tugas pembantu menampilkan daftar foto hari itu (Senin–Jumat termasuk foto makan malam; Tugas majikan hanya berisi permintaan yang perlu disetujui, daftar yang belum diupload dilihat di Hari ini); tepat pukul 16:30, yang belum diupload akan diingatkan dengan jelas dan pembantu menerima satu pengingat. Jika terlewat dari 16:30, tetap boleh upload terlambat / menyusul (malam itu atau sesudahnya, tidak diblokir). Tetapi pekerjaan yang tidak selesai hari itu statusnya belum selesai: ditampilkan di halaman Hari ini dan di “Pekerjaan belum selesai” pada halaman Tugas pembantu (majikan melihatnya di Hari ini / Kalender / Catatan), dan setelah hari itu lewat tetap ditandai belum selesai / terlambat sampai diselesaikan menyusul; penyelesaian menyusul akan menampilkan tanggal menyusulnya, tidak berpura-pura sudah selesai hari itu. Jika benar-benar tidak bisa upload foto After, tidak boleh langsung dicentang selesai: pembantu harus menulis alasan/catatan pada pekerjaan itu dan mengirimnya untuk persetujuan majikan; setelah disetujui, sistem baru menandai selesai dan menyimpan alasannya. Jika belum atau tidak disetujui, foto harus dilengkapi; permintaan ini tidak pernah disetujui otomatis. Foto bisa dipilih banyak sekaligus untuk diupload bersamaan (Before, After, dan makan malam masing-masing maksimal 6 foto); sistem otomatis mengompresnya jadi file kecil, tetap jelas di HP dan hemat kuota serta waktu sinkronisasi.");
+  h+=biRow("📸 16:30","必須上傳 After（完成後）照片的工作，沒上傳不能勾選完成（不只晚餐）：①週一至週五固定「給小朋友做晚餐」（週末不排，晚餐照片必填）；②每週一至週五工作——週一清潔廚房、微波爐、冰箱與地板，週二孩子換床單＋除螨吸床墊、換大人枕頭套、清潔液拖地，週三清潔陽台與洗衣機外面，週四整理鞋櫃除臭擦拭（週四換魚缸過濾棉是分開的一項，不用照片），週五清潔小浴室與大浴室、給小朋友換枕頭套（除螨跟著大人、孩子換床單的節奏同步做）；③每兩週 4 項——成人換床單與被套＋除螨、魚缸大清潔（隔週四，與換過濾棉分開勾選）、整理兒童文具／藥品／電池電線櫃、整理小浴室化妝品與櫃子；④每月 5 項——清洗洗衣機（放洗衣球）、清潔外窗與紗窗、大寶床背面與小書櫃後牆壁除霉（大床背後牆壁一年一次）、清洗地墊、清潔廚房與浴室櫃子抽屜並檢查保質期。Before 照片可選；工作日其他 6 項（晚餐以外，週一至週五）與週末 1 項「整理床鋪和馬桶清洗」照片非必填，每項有一個小小的「Upload 照片（非必填）」按鈕，想傳可以傳、最多 5 張，一樣自動壓縮、保留 3 個月後自動清理（雇主 ⭐ 收藏不刪），沒傳也能勾選完成、不列入 16:30 提醒；週四換魚缸過濾棉不用上傳照片。16:30 是提醒時間、不是截止：今日頁與幫手待辦會列出當天需上傳清單（週一至週五包含晚餐照片；週六、週日不提醒逾期照片，週五未上傳的週一再提醒；僱主待辦只列待審核申請，未上傳清單在今日頁看），16:30 一到，未上傳的會醒目提醒、幫手還會收到一次提醒；沒趕上 16:30 也可以遲傳／補傳（當天晚上或之後都可以，不會被擋）。但當天沒完成的工作就是未完成狀態，會列在今日頁與幫手待辦「未完成的工作」（僱主在今日／日曆／紀錄看），過了當天繼續列為未完成／逾期，直到補完成（週六、週日不提醒逾期，週五和週末未完成的週一才提醒）；補完成會標明補完成日期，不會假裝當天已完成。特殊情況真的沒辦法上傳 After 照片時，不能直接勾完成：幫手必須在該項工作裡寫下說明／備註，送給雇主批准；雇主批准後系統才標記完成並保留說明，未批准或被退回時必須補上傳照片，此申請不會自動批准。照片可以一次點選多張同時上傳（Before、After、晚餐每格最多 6 張），系統會自動壓縮成小檔，手機上看得清楚又省流量與同步時間。",
+    "Pekerjaan yang wajib upload foto After (sesudah), tanpa foto tidak bisa dicentang selesai (bukan hanya makan malam): ① memasak makan malam anak, tetap Senin–Jumat (akhir pekan tidak dijadwalkan, foto makan malam wajib); ② tugas Senin–Jumat — Senin dapur, microwave, kulkas & lantai; Selasa ganti seprai anak + vakum anti-tungau di kasur, ganti sarung bantal dewasa, pel dengan cairan pembersih; Rabu balkon & luar mesin cuci; Kamis rapikan lemari sepatu (hilangkan bau & lap; ganti kapas filter akuarium hari Kamis adalah tugas terpisah dan tidak perlu foto); Jumat kamar mandi kecil & besar dan ganti sarung bantal anak-anak (anti-tungau mengikuti jadwal ganti seprai anak dan dewasa); ③ 4 tugas setiap 2 minggu — seprai & sarung selimut dewasa + anti-tungau, pembersihan akuarium menyeluruh (Kamis bergantian, dicentang terpisah dari ganti kapas filter), lemari alat tulis/obat/baterai-kabel, kosmetik kamar mandi kecil & lemari; ④ 5 tugas bulanan — bersihkan mesin cuci (bola deterjen), jendela luar & kasa, sandaran tempat tidur Dabao & dinding belakang lemari buku kecil anti-jamur (dinding belakang tempat tidur besar setahun sekali), cuci keset, lemari/laci dapur & kamar mandi + periksa kedaluwarsa. Foto Before boleh saja; foto untuk 6 tugas hari kerja lainnya (selain makan malam; Senin–Jumat) dan 1 tugas akhir pekan “Rapikan tempat tidur dan bersihkan toilet” tidak wajib — tiap tugas ada tombol kecil “Upload foto (tidak wajib)”, boleh upload maksimal 5 foto, sama-sama dikompres otomatis dan dibersihkan otomatis setelah 3 bulan (yang diberi ⭐ oleh majikan tidak dihapus), tanpa foto tetap bisa dicentang selesai dan tidak masuk pengingat 16:30; ganti kapas filter akuarium hari Kamis tidak perlu foto. Pukul 16:30 adalah waktu pengingat, bukan batas akhir: halaman Hari ini dan Tugas pembantu menampilkan daftar foto hari itu (Senin–Jumat termasuk foto makan malam; Sabtu–Minggu tidak ada pengingat foto terlambat, foto Jumat yang belum diupload diingatkan lagi hari Senin; Tugas majikan hanya berisi permintaan yang perlu disetujui, daftar yang belum diupload dilihat di Hari ini); tepat pukul 16:30, yang belum diupload akan diingatkan dengan jelas dan pembantu menerima satu pengingat. Jika terlewat dari 16:30, tetap boleh upload terlambat / menyusul (malam itu atau sesudahnya, tidak diblokir). Tetapi pekerjaan yang tidak selesai hari itu statusnya belum selesai: ditampilkan di halaman Hari ini dan di “Pekerjaan belum selesai” pada halaman Tugas pembantu (majikan melihatnya di Hari ini / Kalender / Catatan), dan setelah hari itu lewat tetap ditandai belum selesai / terlambat sampai diselesaikan menyusul (Sabtu–Minggu tidak ada pengingat terlambat; tugas Jumat dan akhir pekan yang belum selesai diingatkan hari Senin); penyelesaian menyusul akan menampilkan tanggal menyusulnya, tidak berpura-pura sudah selesai hari itu. Jika benar-benar tidak bisa upload foto After, tidak boleh langsung dicentang selesai: pembantu harus menulis alasan/catatan pada pekerjaan itu dan mengirimnya untuk persetujuan majikan; setelah disetujui, sistem baru menandai selesai dan menyimpan alasannya. Jika belum atau tidak disetujui, foto harus dilengkapi; permintaan ini tidak pernah disetujui otomatis. Foto bisa dipilih banyak sekaligus untuk diupload bersamaan (Before, After, dan makan malam masing-masing maksimal 6 foto); sistem otomatis mengompresnya jadi file kecil, tetap jelas di HP dan hemat kuota serta waktu sinkronisasi.");
   h+=biRow("🔄","照片傳錯不用怕：上傳後每一張都可以刪除或修改——縮圖右上角 ✕ 刪除、右下角 🔄 換一張，點照片放大後也有「換一張／刪除這張」按鈕。換照片不會取消完成勾選（已完成的工作也可以直接換）；刪除前會跳出確認，刪除已完成工作的最後一張 After 照片會同時取消勾選。幫手和雇主都可以操作，刪除／更換會同步給所有人。",
     "Salah upload foto tidak masalah: setiap foto yang sudah terupload bisa dihapus atau diubah — ✕ di kanan atas untuk menghapus, 🔄 di kanan bawah untuk mengganti, dan setelah foto diketuk untuk diperbesar juga ada tombol Ganti foto / Hapus foto ini. Mengganti foto tidak membatalkan tanda selesai (pekerjaan yang sudah selesai pun bisa langsung diganti fotonya); sebelum menghapus akan ada konfirmasi, dan menghapus foto After terakhir dari pekerjaan yang sudah selesai akan membatalkan tanda selesai. Pembantu dan majikan sama-sama bisa melakukannya, dan penghapusan / penggantian tersinkron ke semua orang.");
   h+=biRow("📸⭐","照片保留規則：🍱 晚餐照片永久保留、永不自動清理。其他照片（Before／After）保留 3 個月，超過就自動清理刪除（工作完成紀錄不會被刪，清理在連上雲端同步後自動執行並同步給所有人）。重要照片雇主點縮圖左上角 ☆ 收藏（變 ⭐），收藏的照片不會被自動刪除，幫手也不能刪除或更換收藏照片；雇主取消收藏後，超過 3 個月才會被清理。紀錄頁有照片保留統計（晚餐／收藏／其他各幾張、累計清理幾張）。",
     "Aturan penyimpanan foto: 🍱 foto makan malam disimpan selamanya, tidak pernah dibersihkan otomatis. Foto lain (Before/After) disimpan 3 bulan, lewat itu dibersihkan otomatis (catatan selesai tidak ikut terhapus; pembersihan berjalan setelah tersinkron ke cloud dan tersinkron ke semua orang). Foto penting diberi ⭐ oleh majikan di kiri atas gambar kecil; foto tersimpan tidak dihapus otomatis dan pembantu tidak bisa menghapus/menggantinya. Setelah majikan membatalkan simpanan, foto lewat 3 bulan baru dibersihkan. Statistiknya ada di halaman Catatan.");
-  h+=biRow(view.guideBi?"🍱 週一至週五":lang==="id"?"🍱 Senin–Jumat":"🍱 週一至週五","小朋友晚餐是週一至週五的固定任務，週六、週日不排。晚餐照片必填，週一至週五會列入 16:30 提醒清單；16:30 提醒上傳，遲傳也可以（沒趕上不會被擋，之後補傳即可）。當天沒做完／沒上傳照片勾選完成，就是未完成狀態，會留在未完成清單直到補完成。",
-    "Makan malam anak adalah tugas tetap Senin–Jumat; Sabtu dan Minggu tidak dijadwalkan. Foto makan malam wajib dan Senin–Jumat masuk daftar pengingat 16:30; pengingat upload pukul 16:30, boleh upload terlambat (jika terlewat tidak diblokir, cukup upload menyusul). Jika hari itu tidak selesai / foto belum diupload untuk mencentang selesai, statusnya belum selesai dan tetap ada di daftar belum selesai sampai diselesaikan menyusul.");
+  h+=biRow(view.guideBi?"🍱 週一至週五":lang==="id"?"🍱 Senin–Jumat":"🍱 週一至週五","每日工作（含小朋友晚餐）只排週一至週五工作日；週六、週日只排 1 項「整理床鋪和馬桶清洗」，各一次、獨立勾選。晚餐照片必填，週一至週五會列入 16:30 提醒清單；16:30 提醒上傳，遲傳也可以（沒趕上不會被擋，之後補傳即可）。當天沒做完／沒上傳照片勾選完成，就是未完成狀態，會留在未完成清單直到補完成（週六、週日不提醒逾期，週五和週末未完成的週一才提醒）。",
+    "Tugas harian (termasuk makan malam anak) hanya Senin–Jumat (hari kerja); Sabtu dan Minggu hanya 1 tugas “Rapikan tempat tidur dan bersihkan toilet”, masing-masing sekali dan dicentang tersendiri. Foto makan malam wajib dan Senin–Jumat masuk daftar pengingat 16:30; pengingat upload pukul 16:30, boleh upload terlambat (jika terlewat tidak diblokir, cukup upload menyusul). Jika hari itu tidak selesai / foto belum diupload untuk mencentang selesai, statusnya belum selesai dan tetap ada di daftar belum selesai sampai diselesaikan menyusul (Sabtu–Minggu tidak ada pengingat terlambat; tugas Jumat dan akhir pekan yang belum selesai diingatkan hari Senin).");
   h+='</div>';
   /* daily */
-  h+='<h2 class="sec">☀️ '+(view.guideBi?"每日 6 項＋週一至週五晚餐 · 6 tugas harian + makan malam Senin–Jumat":lang==="id"?"6 tugas harian + makan malam Senin–Jumat":"每日 6 項＋週一至週五晚餐")+'</h2><div class="list">';
-  TASKS.filter(function(x){return x.cat==="daily"}).forEach(function(task,i){
+  h+='<h2 class="sec">☀️ '+(view.guideBi?"工作日 7 項（週一至週五，週末不排）· 7 tugas hari kerja (Senin–Jumat, akhir pekan tidak dijadwalkan)":lang==="id"?"7 tugas hari kerja (Senin–Jumat, akhir pekan tidak dijadwalkan)":"工作日 7 項（週一至週五，週末不排）")+'</h2><div class="list">';
+  TASKS.filter(function(x){return x.cat==="daily"&&!isWeekendTask(x)}).forEach(function(task,i){
     h+=biRow((i+1)+"",task.icon+" "+esc(task.zh)+guideFreqTag(task),esc(task.idn),
+      schedChipsHtml(task)+guideAfterTag(task));
+  });
+  h+='</div>';
+  /* weekend: the single Sat/Sun job, each day ticked independently */
+  h+='<h2 class="sec">🌴 '+(view.guideBi?"週末 1 項（週六、週日各一次）· Akhir pekan 1 tugas (Sabtu & Minggu masing-masing sekali)":lang==="id"?"Akhir pekan 1 tugas (Sabtu & Minggu masing-masing sekali)":"週末 1 項（週六、週日各一次）")+'</h2><div class="list">';
+  TASKS.filter(function(x){return isWeekendTask(x)}).forEach(function(task){
+    h+=biRow(view.guideBi?"週六、週日<small>Sabtu–Minggu</small>":lang==="id"?"Sabtu–Minggu":"週六、週日",
+      task.icon+" "+esc(task.zh)+guideFreqTag(task),esc(task.idn),
       schedChipsHtml(task)+guideAfterTag(task));
   });
   h+='</div>';
@@ -4777,7 +4880,11 @@ function carePanelsHtml(){
 function recHtml(){
   var rows=last3MonthsRows();
   var done=rows.filter(function(r){return r.occ.done}).length;
-  var miss=rows.filter(function(r){return !r.occ.done&&!r.occ.skipped&&r.date<todayStr()}).length;
+  /* a miss enters the stats only once a later workday has begun:
+     Friday/weekend unfinished work is not counted Sat/Sun, it is
+     counted from Monday (weekend days themselves generate no daily
+     rows at all, except the one weekend job) */
+  var miss=rows.filter(function(r){return !r.occ.done&&!r.occ.skipped&&overdueWorkdays(r.occ.dueDate||r.date,todayStr())>0}).length;
   var pct=(done+miss)?Math.round(done/(done+miss)*100):100;
   var h=stepNavHtml("topstep")+'<h2 class="sec" style="font-size:19px">📋 '+t("recTitle")+'</h2>';
   h+='<div class="statgrid"><div class="stat"><div class="n">'+pct+'%</div><div class="l">'+t("stat3m")+'</div></div>'+
@@ -4804,7 +4911,7 @@ function recHtml(){
     var hist=histDates.slice(-6);
     if(sch.last&&sch.last.presumed&&(!hist.length||hist[hist.length-1]<sch.last.date))
       hist=hist.concat([sch.last.date+"📌"]).slice(-6);
-    return '<div class="rowcard'+(sch.overdueDays>0?" row-overdue":sch.inDays===0?" row-todaydue":"")+
+    return '<div class="rowcard'+(sch.overdueDays>0&&!overdueReminderPaused()?" row-overdue":sch.inDays===0?" row-todaydue":"")+
        '"><div class="ttl">'+task.icon+" "+esc(taskName(task))+freqTagHtml(task)+deferTag+'</div>'+
        schedHtml(task)+
        (hist.length?'<div class="chips">'+hist.map(function(d){
@@ -4819,7 +4926,8 @@ function recHtml(){
      count (overdue + due today, not yet done) sits on the closed
      summary so nothing urgent hides inside a collapsed group. */
   h+='<div class="schedlegend">'+t("recExpandHint")+'</div>';
-  [["daily","☀️","recDaily",function(x){return x.cat==="daily"}],
+  [["daily","☀️","recDaily",function(x){return x.cat==="daily"&&!isWeekendTask(x)}],
+   ["weekend","🌴","recWeekend",function(x){return isWeekendTask(x)}],
    ["weekly","🗓️","recWeekly",function(x){return x.cat==="weekly"}],
    ["biweekly","🔁","recBiweekly",function(x){return x.cat==="interval"&&x.interval===14}],
    ["monthly","🌙","recMonthly",function(x){return x.cat==="interval"&&x.interval!==14}]
@@ -4827,7 +4935,7 @@ function recHtml(){
     var items=TASKS.filter(g[3]);
     if(!items.length)return;
     var unf=items.filter(function(x){var sc=taskSchedule(x);
-      return sc.overdueDays>0||sc.inDays===0}).length;
+      return (sc.overdueDays>0&&!overdueReminderPaused())||sc.inDays===0}).length;
     h+='<details class="fold catfold" data-cat="rec-'+g[0]+'"'+catOpenAttr("rec-"+g[0])+
        '><summary><span class="catname">'+g[1]+" "+t(g[2])+'</span>'+
        '<span class="cnt">'+items.length+'</span>'+
@@ -5160,11 +5268,13 @@ document.getElementById("overlay").addEventListener("click",function(e){if(e.tar
 
 function deferModal(occ){
   var isEmp=myRole()==="employer";
+  var defDate=addDays(occ.dueDate>todayStr()?occ.dueDate:todayStr(),1);
+  if(occ.task.cat==="daily")defDate=nextWorkday(defDate);
   openModal('<h3>'+(isEmp?"↪️ "+t("deferDirect"):"🙋 "+t("deferTitle"))+'</h3>'+
    '<div class="sub"><b>'+occ.task.icon+" "+esc(taskName(occ.task))+'</b>'+freqTagHtml(occ.task)+' · '+t("fromDate")+' '+niceDate(occ.dueDate)+
    (isEmp?"":"<br>"+t("deferSub"))+'</div>'+schedHtml(occ.task)+
    '<label>'+t("deferType")+'</label><select id="df-type"><option value="defer">'+t("typeDefer")+'</option><option value="skip">'+t("typeSkip")+'</option></select>'+
-   '<div id="df-datewrap"><label>'+t("newDate")+'</label><input type="date" id="df-date" aria-label="'+t("newDate")+'" min="'+todayStr()+'" value="'+addDays(occ.dueDate>todayStr()?occ.dueDate:todayStr(),1)+'"></div>'+
+   '<div id="df-datewrap"><label>'+t("newDate")+'</label><input type="date" id="df-date" aria-label="'+t("newDate")+'" min="'+todayStr()+'" value="'+defDate+'"></div>'+
    '<label>'+t("reason")+(isEmp?"":' <span class="reqbadge">'+t("requiredTag")+'</span>')+'</label><textarea id="df-reason" maxlength="1000" placeholder="'+t("reasonPh")+'"></textarea>'+writeHintHtml()+'<div class="err" id="df-err"></div>'+
    '<div class="btnrow"><button class="btn-cancel" data-act="closemodal">'+t("cancel")+'</button>'+
    '<button class="btn-ok" id="df-send">'+(isEmp?t("applyChange"):t("sendReq"))+'</button></div>');
@@ -5178,6 +5288,7 @@ function deferModal(occ){
     if(!isEmp&&!reason){formErr("df-err",t("errReasonRequired"));document.getElementById("df-reason").focus();return}
     if(type==="defer"&&!toDate){toast(t("deferErr"));document.getElementById("df-date").focus();return}
     if(type==="defer"&&toDate<todayStr()){toast(t("errDatePast"));return}
+    if(type==="defer"&&occ.task.cat==="daily"&&isWeekend(toDate)){toast(t("errWeekendDaily"));document.getElementById("df-date").focus();return}
     var req={id:uid(),occId:occ.occId,taskId:occ.task.id,type:type,
       fromDate:occ.task.cat==="interval"?occ.origDate:occ.origDate,toDate:type==="defer"?toDate:null,
       reason:reason,by:me,status:isEmp?"approved":"pending",
@@ -5206,6 +5317,7 @@ function eventModal(){
    '<label>'+t("eventTitle")+'</label><input id="ev-title" maxlength="120" placeholder="'+t("eventTitlePh")+'">'+writeHintHtml()+
    '<label>'+t("eventDate")+'</label><input type="date" id="ev-date" aria-label="'+t("eventDate")+'" value="'+view.date+'">'+
    '<label>'+t("eventEnd")+'</label><input type="date" id="ev-end" aria-label="'+t("eventEnd")+'">'+
+   '<label>'+t("eventDays")+'</label><input type="number" id="ev-days" aria-label="'+t("eventDays")+'" min="0.5" max="366" step="0.5" inputmode="decimal" placeholder="0.5 / 1 / 1.5 / 2">'+
    '<div class="btnrow"><button class="btn-cancel" data-act="closemodal">'+t("cancel")+'</button>'+
    '<button class="btn-ok" id="ev-save">'+t("save")+'</button></div>');
   document.getElementById("ev-save").addEventListener("click",function(){
@@ -5214,9 +5326,13 @@ function eventModal(){
     var end=document.getElementById("ev-end").value||null;
     if(!title||!date){toast(t("eventErr"));document.getElementById(!title?"ev-title":"ev-date").focus();return}
     if(end&&end<date)end=date;
+    var evType=document.getElementById("ev-type").value;
+    var daysIn=parseFloat(document.getElementById("ev-days").value);
+    var evDays=(evType==="leave"&&isFinite(daysIn)&&daysIn>0&&daysIn<=366)
+      ?Math.max(0.5,Math.round(daysIn*2)/2):undefined;
     audit("event_add",title+" "+date);
-    state.events.push({id:uid(),title:title,date:date,endDate:end,
-      type:document.getElementById("ev-type").value,by:me,
+    state.events.push({id:uid(),title:title,date:date,endDate:end,days:evDays,
+      type:evType,by:me,
       createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});
     closeModal();toast(t("savedLocal"));mutate();
   });
@@ -5734,7 +5850,7 @@ document.addEventListener("click",function(e){
   }
   else if(act==="defer"){if(myRole()==="employer")return;var o3=occById(occId);if(o3)deferModal(o3)}
   else if(act==="nophoto"){if(myRole()==="employer")return;var o5=occById(occId);if(o5)noPhotoModal(o5)}
-  else if(act==="nudge"){if(myRole()!=="employer")return;var o4=occById(occId);if(o4)nudgeModal(o4)}
+  else if(act==="nudge"){if(myRole()!=="employer")return;var o4=occById(occId);if(o4&&!(overdueReminderPaused()&&o4.dueDate<todayStr()))nudgeModal(o4)}
   else if(act==="addevent"){eventModal()}
   else if(act==="delevent"){
     var evDel=state.events.filter(function(x){return x.id===v})[0];
