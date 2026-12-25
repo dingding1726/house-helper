@@ -267,6 +267,17 @@ details.notefold .notebody{font-size:12.5px;font-weight:600;color:var(--muted);l
 .dots .c-daily{background:var(--sky)}.dots .c-weekly{background:var(--violet)}
 .dots .c-big{background:var(--pink)}.dots .c-done{background:var(--teal)}.dots .c-od{background:var(--red)}
 .day .lv{font-size:10px;font-weight:900;color:#8a5a00;line-height:1.2}
+.day.temphol{background:#e8e4fb}.day.temphol .dn{color:#5b21b6}
+.day .tm{font-size:10px;font-weight:900;color:#5b21b6;line-height:1.2;overflow-wrap:anywhere}
+.day.helperoff{background:#d9f2e4}.day.helperoff .dn{color:#0c6b43}
+.day .off{font-size:10px;font-weight:900;color:#0c6b43;line-height:1.2;overflow-wrap:anywhere}
+.day .half{font-size:10px;font-weight:900;color:#8a5a00;line-height:1.2;overflow-wrap:anywhere}
+.day.sel.temphol{background:#5b21b6;color:#fff}.day.sel.helperoff{background:#0c6b43;color:#fff}
+.day.sel.temphol .dn,.day.sel.temphol .tm,.day.sel.helperoff .dn,.day.sel.helperoff .off{color:#fff}
+.day.sel .half,.day.sel .lv{color:#fff}
+@media(prefers-color-scheme:dark){.day.temphol{background:#2c2347}.day.helperoff{background:#17352a}}
+.markpanel{margin:12px 0}.markpanel .actions{flex-wrap:wrap}
+.markpanel .abtn.on{background:var(--teal);color:#fff;border-color:var(--teal)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--muted);margin:10px 2px}
 .legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}
 .yeargrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:14px}
@@ -649,57 +660,146 @@ var TASKS=[
    dzh:"擦灰、重新擺放整齊，檢查物品保質期",did:"Bersihkan debu, tata ulang barang dengan rapi, periksa tanggal kedaluwarsa barang",history:["2026-10-16","2026-11-16"]}
 ];
 var TASKMAP={}; TASKS.forEach(function(t){TASKMAP[t.id]=t});
-/* Daily work d1-d7 is workday work only. Weekends and Taiwan statutory
-   holidays (including substitute holidays) are rest days: of the daily
-   work only d8 整理床鋪和馬桶清洗 is scheduled, once every day and with
-   no photo. A makeup workday is a workday even on Sat/Sun.
-   Weekly work is different (Linda, 2026-12-25): when its weekday falls
-   on a Taiwan statutory holiday it is NOT skipped — it shifts to the
-   next workday (e.g. Fri 2026-12-25 行憲紀念日 -> Mon 12/28, Fri
-   2027-01-01 -> Mon 1/4), because the things it services (pillowcases,
-   sheets, bathrooms) are still in use. The shifted occurrence is due
-   on the shifted day, so it never counts overdue over the holiday, and
-   it appears once only: not on the holiday itself, and if a long
-   holiday stretch pushes it onto the next cycle's own weekday the two
-   merge into a single occurrence done once. */
+/* ===== rest days & periodic shifting (Linda, 2026-12-25) =====
+   Daily work d1-d7 is workday work only. Rest days are unified:
+   weekends, Taiwan statutory holidays (incl. substitute holidays),
+   employer-marked 臨時假期 (temporary holidays), and employer-marked
+   Bella 休整天 (helper full day off). A makeup workday is a workday
+   even on Sat/Sun unless a mark says otherwise. Bella 休半天
+   (helper half day) is display only and never changes scheduling.
+   - On a rest day the daily work keeps only d8 整理床鋪和馬桶清洗,
+     once, no photo — except Bella 休整天, when nothing at all is
+     scheduled, not even d8, and every reminder stops.
+   - Periodic work (weekly / every-2-weeks / monthly) whose nominal
+     due date falls on a rest day is never skipped and its frequency
+     never changes: if shifting to the next workday would delay it
+     by 3 days or less it shifts there (Fri holiday -> Mon); if the
+     delay would exceed 3 days (long holiday) it instead moves EARLY
+     to the last workday before the rest stretch, and is shown as
+     executable from the workday before that too (the last 1-2
+     workdays before the stretch), labelled with the reason.
+     Overdue counts only from the shifted/early due date, never
+     over the rest stretch, and the occurrence appears once only. */
+var dayMarkCache=null;
+function clearDayMarkCache(){dayMarkCache=null}
+function dayMarks(){
+  if(dayMarkCache)return dayMarkCache;
+  var m={temp:{},off:{},half:{}};
+  if(typeof state!=="undefined"&&state&&Array.isArray(state.events)){
+    state.events.forEach(function(e){
+      var k=e.type==="tempholiday"?"temp":e.type==="helperoff"?"off":
+            e.type==="helperhalf"?"half":null;
+      if(!k||!e.date)return;
+      var end=e.endDate||e.date,d=e.date,g=0;
+      while(d<=end&&g<400){m[k][d]=e;d=addDays(d,1);g++}
+    });
+  }
+  dayMarkCache=m;return m;
+}
+function tempHolidayOn(ds){return dayMarks().temp[ds]||null}
+function helperOffOn(ds){return dayMarks().off[ds]||null}
+function helperHalfOn(ds){return dayMarks().half[ds]||null}
+function isTempHoliday(ds){return !!tempHolidayOn(ds)}
+function isHelperOff(ds){return !!helperOffOn(ds)}
+function isHelperHalf(ds){return !!helperHalfOn(ds)}
 function isWeekend(ds){var d=parseDate(ds).getDay();return d===0||d===6}
-function isRestDay(ds){return !isMakeupWorkday(ds)&&(isWeekend(ds)||!!holidayOn(ds))}
+function isRestDay(ds){
+  return isHelperOff(ds)||isTempHoliday(ds)||
+    (!isMakeupWorkday(ds)&&(isWeekend(ds)||!!holidayOn(ds)));
+}
 function isWorkday(ds){return !isRestDay(ds)}
-function nextWorkday(ds){var d=ds;while(isRestDay(d))d=addDays(d,1);return d}
+function nextWorkday(ds){var d=ds,g=0;while(isRestDay(d)&&g<400){d=addDays(d,1);g++}return d}
+function prevWorkday(ds){var d=ds,g=0;while(isRestDay(d)&&g<400){d=addDays(d,-1);g++}return d}
 function isKeepDailyTask(task){return !!(task&&(task.keepDaily||task.id==="d8"))}
-/* Weekly nominal date (its fixed weekday) -> effective due date:
-   the nominal day itself, or the next workday when the nominal day
-   is a Taiwan statutory holiday. */
+/* Nominal due date -> effective due date under the unified rule. */
+function shiftNominal(nominal){
+  if(!isRestDay(nominal))
+    return {date:nominal,shiftedFrom:null,early:false,afterDate:nominal};
+  var after=nextWorkday(nominal);
+  if(diffDays(after,nominal)>3){
+    return {date:prevWorkday(addDays(nominal,-1)),shiftedFrom:nominal,
+      early:true,afterDate:after};
+  }
+  return {date:after,shiftedFrom:nominal,early:false,afterDate:after};
+}
+/* First day an early-shifted job is shown as executable: the workday
+   before its early due date (last 1-2 workdays before the stretch). */
+function earlyWindowStart(due){return prevWorkday(addDays(due,-1))}
+/* Weekly nominal date (its fixed weekday) -> effective info. An early
+   shift must not land on (or before) the previous cycle's effective
+   date — that would merge two cycles and stretch the gap — so it
+   steps one workday earlier instead (e.g. Fri pillowcases in the
+   2026 Lunar New Year stretch: nominal Fri 2/20 moves early to
+   Thu 2/12, not onto Fri 2/13 which is the previous cycle). */
+function weeklyEffectiveInfo(task,nominal,depth){
+  var s=shiftNominal(nominal);
+  if(s.early&&(depth||0)<6){
+    var prev=weeklyEffectiveInfo(task,addDays(nominal,-7),(depth||0)+1),g=0;
+    while(s.date<=prev.date&&g<14){s.date=prevWorkday(addDays(s.date,-1));g++}
+  }
+  return s;
+}
 function weeklyEffectiveDate(task,nominal){
-  return holidayOn(nominal)?nextWorkday(addDays(nominal,1)):nominal;
+  return weeklyEffectiveInfo(task,nominal).date;
 }
 /* Nominal dates whose effective date is ds (usually one; two when a
-   holiday shift merges into the next cycle's own weekday). */
+   shift merges into another cycle's effective date). Early shifts
+   mean the nominal can be after ds, so search both ways. */
 function weeklyNominalDates(task,ds){
   if(!task||task.cat!=="weekly"||!isWorkday(ds))return [];
   var out=[];
-  for(var back=21;back>=0;back--){
-    var nom=addDays(ds,-back);
+  for(var off=-28;off<=28;off++){
+    var nom=addDays(ds,off);
     if(parseDate(nom).getDay()!==task.weekday)continue;
     if(task.start&&nom<task.start)continue;
     if(weeklyEffectiveDate(task,nom)===ds)out.push(nom);
   }
   return out;
 }
-/* The holiday nominal date this effective date was shifted from, or
-   null when ds is simply the task's normal weekday. */
+/* Nominal dates shown on ds: due that day, plus early-shifted jobs
+   whose executable window opens that day. */
+function weeklyShownNominals(task,ds){
+  if(!task||task.cat!=="weekly"||!isWorkday(ds))return [];
+  var out=[];
+  for(var off=-28;off<=35;off++){
+    var nom=addDays(ds,off);
+    if(parseDate(nom).getDay()!==task.weekday)continue;
+    if(task.start&&nom<task.start)continue;
+    var info=weeklyEffectiveInfo(task,nom);
+    if(info.date===ds||(info.early&&earlyWindowStart(info.date)===ds))
+      out.push(nom);
+  }
+  return out;
+}
+function weeklyEffectiveForShown(task,ds){
+  var noms=weeklyShownNominals(task,ds),best=ds;
+  noms.forEach(function(nom){
+    var eff=weeklyEffectiveDate(task,nom);
+    if(eff>best)best=eff;
+  });
+  return best;
+}
+/* Shift info for the occurrence effective on ds, or null when ds is
+   simply the task's normal weekday. */
+function weeklyShiftInfo(task,ds){
+  var noms=weeklyNominalDates(task,ds),found=null;
+  noms.forEach(function(nom){
+    if(nom===ds)return;
+    var info=weeklyEffectiveInfo(task,nom);
+    if(!found)found={from:nom,early:info.early,afterDate:info.afterDate,
+      merged:noms.length>1};
+  });
+  return found;
+}
 function weeklyShiftedFrom(task,ds){
-  var noms=weeklyNominalDates(task,ds);
-  for(var i=0;i<noms.length;i++)if(noms[i]<ds)return noms[i];
-  return null;
+  var info=weeklyShiftInfo(task,ds);return info?info.from:null;
 }
 function weeklyShiftMerged(task,ds){
-  var noms=weeklyNominalDates(task,ds);
-  return noms.length>1;
+  return weeklyNominalDates(task,ds).length>1;
 }
-/* A shifted occurrence whose holiday nominal date already carries a
-   resolved record (done on the holiday itself, skipped, or deleted
-   by the employer) must not reappear on the shifted day. A merged
+/* A shifted occurrence whose nominal date already carries a resolved
+   record (done on the nominal day itself, skipped, or deleted by
+   the employer) must not reappear on the shifted day. A merged
    occurrence still runs, because it is also that week's own cycle. */
 function weeklyNominalResolved(task,ds){
   if(!task||task.cat!=="weekly")return false;
@@ -710,30 +810,37 @@ function weeklyNominalResolved(task,ds){
     return !!(rec&&((rec.doneDate&&!rec.skipped)||rec.skipped||rec.employerDeleted));
   });
 }
-/* Rest-day overdue-reminder pause: on Sat/Sun and Taiwan statutory
-   holidays no overdue reminders are produced at all (overdue zone,
-   unfinished counts, nudges, 16:30 photo reminder, todo overdue
-   block, records counts). Work left unfinished before the rest day
-   and the daily keep task are reminded on the next workday instead.
-   Overdue days count workdays only, so they never grow over a
-   weekend/holiday: Fri due -> Mon is 1, Sat/Sun/holiday due -> next
-   workday is 1. Makeup workdays do not pause reminders. */
+/* Rest-day overdue-reminder pause: on any rest day (weekend,
+   statutory / temporary holiday, Bella full day off) no overdue
+   reminders are produced at all (overdue zone, unfinished counts,
+   nudges, 16:30 photo reminder, todo overdue block, records
+   counts). Work left unfinished before the rest day is reminded on
+   the next workday instead; the daily keep task still shows on
+   rest days except Bella's full day off, when everything stops.
+   Overdue days count workdays only, so they never grow over a rest
+   stretch. Makeup workdays do not pause reminders. */
 function overdueReminderPaused(){return isRestDay(todayStr())}
 function overdueWorkdays(due,td){var n=0,d=due;while(d<td){d=addDays(d,1);if(isWorkday(d))n++}return n}
 function overdueDaysFor(task,due,td){
-  return isKeepDailyTask(task)?Math.max(0,diffDays(td,due)):overdueWorkdays(due,td);
+  if(isKeepDailyTask(task)){
+    /* calendar days, but Bella's full days off never count */
+    var n=0,d=due;
+    while(d<td){d=addDays(d,1);if(!isHelperOff(d))n++}
+    return n;
+  }
+  return overdueWorkdays(due,td);
 }
 function nudgeReminderVisible(n){
+  if(isHelperOff(todayStr()))return false;
   return !overdueReminderPaused()||!(n&&n.date&&n.date<todayStr())||
     !!(n&&TASKMAP[n.taskId]&&isKeepDailyTask(TASKMAP[n.taskId]));
 }
 function taskScheduledOn(task,ds){
-  /* weekly: ds is an effective date (normal weekday, or the next
-     workday after a statutory-holiday weekday); the task's start
-     date is judged on the nominal date inside weeklyNominalDates */
-  if(task.cat==="weekly")return weeklyNominalDates(task,ds).length>0;
+  /* weekly: ds is an effective date or an early executable window
+     day; the task's start date is judged on the nominal date */
+  if(task.cat==="weekly")return weeklyShownNominals(task,ds).length>0;
   if(task.start&&ds<task.start)return false;
-  if(isKeepDailyTask(task))return true;
+  if(isKeepDailyTask(task))return !isHelperOff(ds);
   if(task.cat==="daily")return isWorkday(ds);
   return false;
 }
@@ -781,21 +888,32 @@ function freqTagHtml(task){
 function freqTagBiHtml(task){
   return task?' <span class="freq f-'+freqKey(task)+'">'+freqLabel(task,"zh")+" · "+freqLabel(task,"id")+'</span>':"";
 }
-/* Holiday-shift label for a weekly occurrence: original holiday date
-   and name -> shifted workday (plus the merge note when a long holiday
-   pushed it onto the next cycle's own weekday). */
-function weeklyShiftText(occ){
-  if(!occ||!occ.shiftedFrom)return "";
-  return t("weeklyShiftTag")
-    .replace("{from}",niceDate(occ.shiftedFrom))
-    .replace("{name}",holidayShortName(occ.shiftedFrom))
-    .replace("{to}",niceDate(occ.occId.split("@")[1]||occ.dueDate))+
-    (occ.shiftMerged?par(t("weeklyShiftMerged")):"");
+/* Shift label for a periodic occurrence (weekly / biweekly /
+   monthly): nominal date + reason (weekend / statutory holiday name
+   / temporary holiday / Bella full day off) -> effective date, with
+   the long-holiday early wording when it moved before the stretch. */
+function restReasonText(ds){
+  if(isHelperOff(ds))return t("helperOffShort");
+  if(isTempHoliday(ds))return t("tempHolidayShort");
+  if(holidayOn(ds))return holidayShortName(ds);
+  return t("weekendShort");
 }
-function weeklyShiftTagHtml(occ){
-  var txt=weeklyShiftText(occ);
+function shiftText(occ){
+  if(!occ||!occ.shiftedFrom)return "";
+  var to=niceDate(occ.dueDate);
+  var txt=(occ.shiftEarly?t("shiftEarlyTag"):t("shiftTag"))
+    .replace("{from}",niceDate(occ.shiftedFrom))
+    .replace("{reason}",restReasonText(occ.shiftedFrom))
+    .replace("{to}",to)
+    .replace("{after}",occ.shiftAfter?niceDate(occ.shiftAfter):to);
+  return txt+(occ.shiftMerged?par(t("weeklyShiftMerged")):"");
+}
+function shiftTagHtml(occ){
+  var txt=shiftText(occ);
   return txt?'<span class="tag holiday">'+esc(txt)+'</span>':"";
 }
+function weeklyShiftText(occ){return shiftText(occ)}
+function weeklyShiftTagHtml(occ){return shiftTagHtml(occ)}
 /* ===== i18n ===== */
 var I18N={
 zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",username:"用戶名",password:"密碼",
@@ -830,7 +948,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  leaveQuery:"休假結果查詢",leaveAll:"全部",leaveYear:"本年",leaveMonth:"本月",leaveUpcoming:"即將休假",leavePast:"已休完",leaveOngoing:"正在休假",
  leaveSummary:"共 {n} 次 · 共 {d} 天",leaveTaken:"已休 {d} 天",leaveNotYet:"還沒休 {d} 天",leaveDays:"{d} 天",
  leaveNone:"這個範圍沒有休假紀錄",leaveQueryHint:"點一筆跳到那一天；只算「休假」，特別安排不算。",goExecute:"去執行 ›",viewDay:"查看那天 ›",
- noneUnfinished:"沒有未完成的工作，太棒了 🎉",weekendNote:"週末只排 1 項「整理床鋪和馬桶清洗」（每天 1 項、不用照片、獨立勾選）；其他每日工作只排工作日，每週工作若碰到台灣法定假日會順延到下一個工作日。週末不提醒逾期，下一個工作日才提醒補做。",errRestDay:"這項只能改到工作日，週末與台灣法定假日不能選，請改選工作日（補班日可以選）。",noneUpcoming:"未來 7 天沒有定期大掃除",
+ noneUnfinished:"沒有未完成的工作，太棒了 🎉",weekendNote:"週末只排 1 項「整理床鋪和馬桶清洗」（每天 1 項、不用照片、獨立勾選；Bella 休整天則連這一項也跳開）；其他每日工作只排工作日。週期性工作（每週／每兩週／每月）碰到週末、法定假日、臨時假期或 Bella 休整天，順延 3 天以內到下一個工作日，超過 3 天改提前到假前的最後工作日做，差幾天沒關係、頻率不變。週末不提醒逾期，下一個工作日才提醒補做。",errRestDay:"這項只能改到工作日，週末、法定假日、臨時假期與 Bella 休整天不能選，請改選工作日（補班日可以選；Bella 休半天可以選）。",noneUpcoming:"未來 7 天沒有定期大掃除",
  approve:"批准",reject:"不批准",autoApproved:"2 天未回覆，自動批准",approved:"已批准",rejected:"未批准",pending:"等待確認",
  reqDefer:"申請遞延到",reqSkip:"申請本次跳過",reason:"理由",fromDate:"原定",toDate:"改到",
  cancelReq:"取消申請",gotIt:"知道了",replyPh:"回覆（可不填）",sendReply:"回覆",
@@ -1018,7 +1136,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  reqNoPhoto:"申請無照片完成",approveNoPhoto:"✅ 批准並標記完成",rejectNoPhoto:"✕ 不批准，請補照片",
  photoExempt:"✅ 無照片・已批准",photoPending:"🙋 說明審核中",approvedByLabel:"批准人",decidedByLabel:"處理人",
  baselineTitle:"📌 正式啟用基準（12/14 以前已完成 · 12/15 起正式記錄）",
- baselineDaily:"每日工作只排工作日；週末與台灣法定假日比照週末規則，每日工作只排每天 1 項「整理床鋪和馬桶清洗」（不用照片），其他每日工作不排；每週工作碰到台灣法定假日不跳過，自動順延到下一個工作日做（例如週五換枕頭套碰到假日，順延到週一），順延期間不算逾期、提醒暫停，補班日照工作日排。12/14（含）以前一律算已完成（不列入待辦、不用補勾）；12/15 起由幫手實際勾選／上傳更新，沒勾就列未完成。",
+ baselineDaily:"每日工作只排工作日；週末與台灣法定假日比照週末規則，每日工作只排每天 1 項「整理床鋪和馬桶清洗」（不用照片），其他每日工作不排；週期性工作（每週／每兩週／每月）碰到週末、法定假日、臨時假期或 Bella 休整天不跳過：順延 3 天以內到下一個工作日（例如週五換枕頭套碰到假日，順延到週一），超過 3 天長假改提前到假前的最後工作日做，頻率不變；Bella 休整天連整理床鋪和馬桶清洗也跳開、提醒全停，Bella 休半天只標註不調整。順延期間不算逾期、提醒暫停，補班日照工作日排。12/14（含）以前一律算已完成（不列入待辦、不用補勾）；12/15 起由幫手實際勾選／上傳更新，沒勾就列未完成。",
  baselineOther:"每兩週／每月工作：已把之前註記的完成日期全部代入，只認有日期的完成記錄；依最後完成日＋週期計算下次到期，過期未做的列入待辦並標註逾期天數，幫手從今天起補做更新。",
  baselineTodo:"目前逾期未完成共 {n} 項：每週未完成 {w} 項、每兩週／每月逾期 {i} 項、12/15 起工作日每日未勾 {d} 項。逾期補做在下方「歷史遺留・逾期未完成」分類裡，今天的工作在「今天要做的工作」分類裡勾選／上傳更新。",
  presumedTag:"已標記完成（至 12/14）",presumedLine:"✅ 12/14（含）以前工作日每日／每週工作，已標記完成",
@@ -1041,7 +1159,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  exported:"清單已匯出 ⬇️",prevPage:"上一頁",nextPage:"下一頁",
  empTodoManageTitle:"🧹 今天待辦管理（雇主刪除）",empTodoManageNote:"臨時假日或今天不需要做時，雇主可以逐項刪除，或一鍵清除目前待辦（含逾期）。刪的是當天／該次，不刪整個任務，之後照常排；「整理床鋪和馬桶清洗」每天 1 項、不用照片，永遠保留、不能刪。刪除會同步給幫手，她那邊不用做、也不算逾期。",
  holidayCleanupTitle:"🎌 {date} {name}・假日清理",holidayAutoNote:"今天是台灣法定假日，已自動比照週末規則：每日工作只保留「整理床鋪和馬桶清洗」1 項（不用照片），其他當天每日工作不排；今天的每週工作不跳過，自動順延到下一個工作日做。不算逾期、提醒暫停，不用再逐項刪。若還有之前的逾期待辦想一併清掉，可在下面一鍵刪除（含逾期，保留該 1 項）。",
- holidayNote:"台灣法定假日：比照週末，每日工作只排「整理床鋪和馬桶清洗」1 項（不用照片），其他每日工作不排；今天的每週工作不跳過，自動順延到下一個工作日 {next} 做。不算逾期、提醒暫停。",
+ holidayNote:"台灣法定假日：比照週末，每日工作只排「整理床鋪和馬桶清洗」1 項（不用照片），其他每日工作不排；今天的週期性工作不跳過，順延到下一個工作日 {next} 做，長假（順延超過 3 天）改提前到假前的最後工作日做。不算逾期、提醒暫停。",
  makeupNote:"補班日：照工作日排工作，提醒照常。",makeupTag:"補班日",
  bulkDeleteToday:"🗑 一鍵刪除今天待辦（{n} 項，保留整理床鋪和馬桶清洗）",bulkDeleteOverdue:"🗑 一鍵刪除目前逾期待辦（{n} 項，保留整理床鋪和馬桶清洗）",
  bulkDeleteNone:"目前沒有可刪除的待辦，今天只保留「整理床鋪和馬桶清洗」。",deleteListSec:"逐項刪除",
@@ -1051,9 +1169,26 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  deletedTodaySec:"今天已刪除的待辦（雇主可還原）",restoreOcc:"↩️ 還原這一次",restoreOccToast:"↩️ 已還原這一次待辦",
  keepDailyTag:"🔒 每天保留・不用照片",keepDailyDone:"今天已完成",keepDailyPending:"今天還沒完成（不用照片，直接勾選）",
  viewTodayKeep:"查看今天（只剩保留項）",dueTodayTag:"今天",overdueTagShort:"逾期",
- holidayGuideTitle:"🎌 台灣法定假日（2026–2027）",holidayGuideNote:"內建台灣法定休假日表（2026–2027 年，含補假；跨年含 2027/12/31 補假與 2028/1/1），不是即時同步。假日比照週末：每日工作只排「整理床鋪和馬桶清洗」1 項、不用照片，其他每日工作不排；每週工作碰到法定假日不跳過，自動順延到下一個工作日做（例如 2026/12/25 週五行憲紀念日的換枕頭套順延到 12/28 週一、2027/1/1 週五順延到 1/4 週一；長假順延撞到下週同一項時合併只做一次、不重複），順延期間不算逾期、提醒暫停；定期工作到期日落在假日同樣順延到下一個工作日。2026、2027 年台灣只補假、不補班，沒有補行上班日；若之後有補班日，程式會照工作日排。臨時假日不在表內時，雇主可在「待辦」逐項或一鍵刪除當天這一次。",
+ holidayGuideTitle:"🎌 台灣法定假日（2026–2027）",holidayGuideNote:"內建台灣法定休假日表（2026–2027 年，含補假；跨年含 2027/12/31 補假與 2028/1/1），不是即時同步。假日比照週末：每日工作只排「整理床鋪和馬桶清洗」1 項、不用照片，其他每日工作不排；每週工作碰到法定假日不跳過，自動順延到下一個工作日做（例如 2026/12/25 週五行憲紀念日的換枕頭套順延到 12/28 週一、2027/1/1 週五順延到 1/4 週一；長假順延撞到下週同一項時合併只做一次、不重複），順延期間不算逾期、提醒暫停。週期性工作（每週／每兩週／每月）到期日碰到週末、法定假日、雇主在日曆標記的臨時假期或 Bella 休整天，規則統一：順延 3 天以內到下一個工作日（差幾天沒關係、大概每兩週／每月的意思），順延超過 3 天的長假改提前到假前的最後工作日做（前一個工作日起就顯示可執行，卡片和日曆標示原因），頻率不變、不因順延重新計算、不重複出現，自順延／提前日未做才算逾期。雇主在日曆點選日期可標記／取消臨時假期、Bella 休整天（所有工作跳開，包括整理床鋪和馬桶清洗，提醒全停）與 Bella 休半天（只標註、不調整排程），標記同步給幫手，幫手只能看不能改。2026、2027 年台灣只補假、不補班，沒有補行上班日；若之後有補班日，程式會照工作日排。",
  holidayYear:"{y} 年台灣法定假日",substituteTag:"補假",noMakeupNote:"2026–2027 年無補班日（只補假、不補班）",
  weeklyShiftTag:"🎌 {from} {name}假日順延 → {to}",weeklyShiftMerged:"與本週合併，只做一次",weeklyShiftLegend:"每週工作假日順延",weeklyShiftNote:"原定 {from}（{name}）是台灣法定假日，這項每週工作順延到下一個工作日 {to} 做，不跳過、不算逾期。",
+ shiftTag:"🎌 {from} {reason}順延 → {to}",shiftEarlyTag:"🎌 {from} {reason}長假提前 → {to}（順延到 {after} 太久）",
+ weekendShort:"週末",tempHolidayShort:"臨時假期",helperOffShort:"Bella 休整天",helperHalfShort:"Bella 休半天",
+ shiftLegend:"順延／長假提前",earlyWindowTag:"可提前做",destackTag:"↪️ {from} 撞日錯開 → {to}",
+ markTitle:"📌 這天標記（雇主設定，同步給幫手）",markHint:"點選日期後在這裡設定：臨時假期比照法定假日（每日只保留整理床鋪和馬桶清洗 1 項）；Bella 休整天所有工作都跳開、提醒全停；Bella 休半天只作標註、不調整排程。週期性工作（每週／每兩週／每月）碰到週末、法定假日、臨時假期或 Bella 休整天，順延 3 天以內到下一個工作日，超過 3 天改提前到假前的最後工作日（前一個工作日起就可做），頻率不變、不重複。",
+ markTemp:"🎌 臨時假期",markOff:"🌴 Bella 休整天（全部跳開）",markHalf:"🌗 Bella 休半天（不調整）",
+ markOn:"已標記・點按取消",markOffBtn:"點按標記",
+ markTempToast:"🎌 已標記臨時假期，排程自動調整",markTempCancelToast:"已取消臨時假期標記",
+ markOffToast:"🌴 已標記 Bella 休整天，當天所有工作跳開",markOffCancelToast:"已取消 Bella 休整天標記",
+ markHalfToast:"🌗 已標記 Bella 休半天（只標註，排程照常）",markHalfCancelToast:"已取消 Bella 休半天標記",
+ markHelperNote:"這天的標記由雇主設定，幫手只能看、不能改。",
+ tempHolidayNote:"臨時假期：比照法定假日，每日工作只排「整理床鋪和馬桶清洗」1 項（不用照片），其他每日工作不排；週期性工作順延到下一個工作日，長假（順延超過 3 天）改提前到假前的最後工作日做。不算逾期、提醒暫停。",
+ tempCleanupTitle:"🎌 {date} 臨時假期・假日清理",tempAutoNote:"今天是雇主標記的臨時假期，已自動比照法定假日：每日工作只保留「整理床鋪和馬桶清洗」1 項（不用照片），其他當天每日工作不排；週期性工作順延到下一個工作日，長假改提前做。不算逾期、提醒暫停，不用再逐項刪。若還有之前的逾期待辦想一併清掉，可在下面一鍵刪除（含逾期，保留該 1 項）。",
+ helperOffNote:"🌴 Bella 休整天：今天所有工作都跳開，包括「整理床鋪和馬桶清洗」也不排；不算逾期、提醒全停。週期性工作順延到下一個工作日，長假（順延超過 3 天）改提前到假前的最後工作日做。",
+ helperOffTitle:"🌴 {date} Bella 休整天",helperOffNone:"今天 Bella 休整天，沒有任何工作，也不用刪除待辦。",
+ helperHalfNote:"🌗 Bella 休半天：只作標註，當天工作照常排、不用調整。",
+ legendTemp:"臨時假期",legendOff:"Bella 休整天",legendHalf:"Bella 休半天（不調整）",
+ eventTempTitle:"臨時假期",eventOffTitle:"Bella 休整天",eventHalfTitle:"Bella 休半天",
  weekdays:["週日","週一","週二","週三","週四","週五","週六"],
  dowShort:["日","一","二","三","四","五","六"],
  months:["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"]},
@@ -1089,7 +1224,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  leaveQuery:"Cek hasil libur",leaveAll:"Semua",leaveYear:"Tahun ini",leaveMonth:"Bulan ini",leaveUpcoming:"Libur berikutnya",leavePast:"Sudah libur",leaveOngoing:"Sedang libur",
  leaveSummary:"Total {n} kali · {d} hari",leaveTaken:"Sudah diambil {d} hari",leaveNotYet:"Belum diambil {d} hari",leaveDays:"{d} hari",
  leaveNone:"Tidak ada catatan libur di rentang ini",leaveQueryHint:"Ketuk satu baris untuk lompat ke tanggalnya; hanya “Libur” yang dihitung, acara khusus tidak.",goExecute:"Kerjakan ›",viewDay:"Lihat tanggalnya ›",
- noneUnfinished:"Tidak ada pekerjaan tertunda, hebat 🎉",weekendNote:"Akhir pekan hanya 1 tugas: “Rapikan tempat tidur dan bersihkan toilet” (satu setiap hari, tanpa foto, dicentang tersendiri); tugas harian lain hanya hari kerja, dan tugas mingguan yang jatuh pada hari libur resmi Taiwan digeser ke hari kerja berikutnya. Akhir pekan tidak ada pengingat terlambat; diingatkan menyusul hari kerja berikutnya.",errRestDay:"Tugas ini hanya bisa dipindah ke hari kerja; akhir pekan dan hari libur resmi Taiwan tidak bisa dipilih, silakan pilih hari kerja (hari kerja pengganti boleh).",noneUpcoming:"Tidak ada pembersihan berkala dalam 7 hari",
+ noneUnfinished:"Tidak ada pekerjaan tertunda, hebat 🎉",weekendNote:"Akhir pekan hanya 1 tugas: “Rapikan tempat tidur dan bersihkan toilet” (satu setiap hari, tanpa foto, dicentang tersendiri; jika Bella libur sehari penuh tugas ini juga dilewati); tugas harian lain hanya hari kerja. Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh pada akhir pekan, hari libur resmi, libur sementara, atau Bella libur sehari penuh: digeser ke hari kerja berikutnya bila 3 hari atau kurang, dimajukan ke hari kerja terakhir sebelum libur bila lebih dari 3 hari; beda beberapa hari tidak apa-apa, frekuensi tidak berubah. Akhir pekan tidak ada pengingat terlambat; diingatkan menyusul hari kerja berikutnya.",errRestDay:"Tugas ini hanya bisa dipindah ke hari kerja; akhir pekan, hari libur resmi, libur sementara, dan Bella libur sehari penuh tidak bisa dipilih, silakan pilih hari kerja (hari kerja pengganti boleh; Bella libur setengah hari boleh).",noneUpcoming:"Tidak ada pembersihan berkala dalam 7 hari",
  approve:"Setujui",reject:"Tidak setuju",autoApproved:"2 hari tanpa jawaban, otomatis disetujui",approved:"Disetujui",rejected:"Tidak disetujui",pending:"Menunggu",
  reqDefer:"Minta tunda ke",reqSkip:"Minta lewati kali ini",reason:"Alasan",fromDate:"Semula",toDate:"Diubah ke",
  cancelReq:"Batalkan permintaan",gotIt:"Mengerti",replyPh:"Balasan (boleh kosong)",sendReply:"Balas",
@@ -1277,7 +1412,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  reqNoPhoto:"Minta selesai tanpa foto",approveNoPhoto:"✅ Setujui & tandai selesai",rejectNoPhoto:"✕ Tidak setuju, upload foto",
  photoExempt:"✅ Disetujui",photoPending:"🙋 Alasan ditinjau",approvedByLabel:"Disetujui oleh",decidedByLabel:"Diputuskan oleh",
  baselineTitle:"📌 Patokan mulai resmi (sampai 14/12 selesai · mulai 15/12 dicatat resmi)",
- baselineDaily:"Tugas harian hanya hari kerja; akhir pekan dan hari libur resmi Taiwan seperti akhir pekan: tugas harian hanya 1 tugas setiap hari “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto), tugas harian lain tidak dijadwalkan; tugas mingguan yang jatuh pada hari libur resmi Taiwan tidak dilewati, otomatis digeser ke hari kerja berikutnya (mis. ganti sarung bantal hari Jumat yang libur digeser ke Senin), selama digeser tidak dihitung terlambat dan pengingat berhenti; hari kerja pengganti seperti hari kerja. Sampai 14/12 semuanya dihitung selesai; mulai 15/12 pembantu mencentang / upload sendiri.",
+ baselineDaily:"Tugas harian hanya hari kerja; akhir pekan dan hari libur resmi Taiwan seperti akhir pekan: tugas harian hanya 1 tugas setiap hari “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto), tugas harian lain tidak dijadwalkan; pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh pada akhir pekan, hari libur resmi, libur sementara, atau Bella libur sehari penuh tidak dilewati: digeser ke hari kerja berikutnya bila 3 hari atau kurang (mis. ganti sarung bantal hari Jumat yang libur digeser ke Senin), dimajukan ke hari kerja terakhir sebelum libur bila liburnya panjang lebih dari 3 hari, frekuensi tidak berubah; Bella libur sehari penuh juga melewati rapikan tempat tidur & toilet dan semua pengingat berhenti, Bella libur setengah hari hanya tanda dan jadwal tetap. Selama digeser tidak dihitung terlambat dan pengingat berhenti; hari kerja pengganti seperti hari kerja. Sampai 14/12 semuanya dihitung selesai; mulai 15/12 pembantu mencentang / upload sendiri.",
  baselineOther:"Tugas setiap 2 minggu / bulanan: semua tanggal selesai yang dicatat sebelumnya sudah dimasukkan; hanya catatan selesai bertanggal yang diakui. Jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode; yang sudah lewat dan belum dikerjakan masuk daftar tertunda dengan jumlah hari terlambatnya, dan pembantu mengerjakannya menyusul mulai hari ini.",
  baselineTodo:"Tugas terlambat belum selesai saat ini ada {n}: mingguan belum selesai {w}, setiap 2 minggu / bulanan terlambat {i}, harian hari kerja mulai 15/12 belum dicentang {d}. Pekerjaan terlambat dikerjakan menyusul di kelompok “Pekerjaan lama yang terlambat” di bawah, dan pekerjaan hari ini dicentang / diupload di kelompok “Pekerjaan hari ini”.",
  presumedTag:"Ditandai selesai (sampai 14/12)",presumedLine:"✅ Tugas harian hari kerja/mingguan sampai 14/12 (termasuk) sudah ditandai selesai",
@@ -1300,7 +1435,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  exported:"Daftar sudah diekspor ⬇️",prevPage:"Halaman sebelumnya",nextPage:"Halaman berikutnya",
  empTodoManageTitle:"🧹 Kelola tugas hari ini (majikan menghapus)",empTodoManageNote:"Saat libur mendadak atau hari ini tidak perlu dikerjakan, majikan bisa menghapus satu per satu atau membersihkan semua tugas saat ini sekaligus (termasuk yang terlambat). Yang dihapus hanya hari/kali itu, bukan seluruh tugas; jadwal berikutnya tetap. “Rapikan tempat tidur dan bersihkan toilet” satu setiap hari, tanpa foto, selalu tetap dan tidak bisa dihapus. Penghapusan tersinkron ke pembantu: dia tidak perlu mengerjakan dan tidak dihitung terlambat.",
  holidayCleanupTitle:"🎌 {date} {name}・Pembersihan hari libur",holidayAutoNote:"Hari ini hari libur resmi Taiwan dan sudah otomatis seperti akhir pekan: tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas (tanpa foto), tugas harian lain hari ini tidak dijadwalkan; tugas mingguan hari ini tidak dilewati, otomatis digeser ke hari kerja berikutnya. Tidak dihitung terlambat, pengingat berhenti, tidak perlu dihapus satu per satu. Jika masih ada tugas terlambat sebelumnya yang ingin dibersihkan, hapus sekaligus di bawah (termasuk terlambat, tugas tetap dipertahankan).",
- holidayNote:"Hari libur resmi Taiwan: seperti akhir pekan, tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas (tanpa foto), tugas harian lain tidak dijadwalkan; tugas mingguan hari ini tidak dilewati, otomatis digeser ke hari kerja berikutnya {next}. Tidak dihitung terlambat, pengingat berhenti.",
+ holidayNote:"Hari libur resmi Taiwan: seperti akhir pekan, tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas (tanpa foto), tugas harian lain tidak dijadwalkan; pekerjaan berkala hari ini tidak dilewati, digeser ke hari kerja berikutnya {next}, atau dimajukan ke hari kerja terakhir sebelum libur bila liburnya panjang (geser lebih dari 3 hari). Tidak dihitung terlambat, pengingat berhenti.",
  makeupNote:"Hari kerja pengganti: dijadwalkan seperti hari kerja, pengingat seperti biasa.",makeupTag:"Hari kerja pengganti",
  bulkDeleteToday:"🗑 Hapus semua tugas hari ini ({n}, pertahankan rapikan tempat tidur & toilet)",bulkDeleteOverdue:"🗑 Hapus semua tugas terlambat saat ini ({n}, pertahankan rapikan tempat tidur & toilet)",
  bulkDeleteNone:"Saat ini tidak ada tugas yang bisa dihapus; hari ini hanya “Rapikan tempat tidur dan bersihkan toilet”.",deleteListSec:"Hapus satu per satu",
@@ -1310,9 +1445,26 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  deletedTodaySec:"Tugas yang dihapus hari ini (majikan bisa memulihkan)",restoreOcc:"↩️ Pulihkan kali ini",restoreOccToast:"↩️ Tugas kali ini sudah dipulihkan",
  keepDailyTag:"🔒 Tetap setiap hari・tanpa foto",keepDailyDone:"Hari ini sudah selesai",keepDailyPending:"Hari ini belum selesai (tanpa foto, langsung centang)",
  viewTodayKeep:"Lihat hari ini (hanya tugas tetap)",dueTodayTag:"Hari ini",overdueTagShort:"Terlambat",
- holidayGuideTitle:"🎌 Hari libur resmi Taiwan (2026–2027)",holidayGuideNote:"Tabel hari libur resmi Taiwan bawaan (2026–2027, termasuk libur pengganti; lintas tahun termasuk pengganti 31/12/2027 dan 1/1/2028), bukan sinkronisasi langsung. Hari libur seperti akhir pekan: tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas tanpa foto, tugas harian lain tidak dijadwalkan; tugas mingguan yang jatuh pada hari libur resmi tidak dilewati, otomatis digeser ke hari kerja berikutnya (mis. ganti sarung bantal Jumat 25/12/2026 Hari Konstitusi digeser ke Senin 28/12, Jumat 1/1/2027 digeser ke Senin 4/1; jika libur panjang membuat geseran bertabrakan dengan tugas yang sama minggu berikutnya, digabung dan dikerjakan sekali, tidak dobel), selama digeser tidak dihitung terlambat dan pengingat berhenti; tugas berkala yang jatuh tempo pada hari libur juga digeser ke hari kerja berikutnya. Tahun 2026 dan 2027 Taiwan hanya libur pengganti, tanpa hari kerja pengganti; jika nanti ada hari kerja pengganti, program menjadwalkannya seperti hari kerja. Untuk libur mendadak di luar tabel, majikan bisa menghapus tugas hari itu satu per satu atau sekaligus di halaman Tugas.",
+ holidayGuideTitle:"🎌 Hari libur resmi Taiwan (2026–2027)",holidayGuideNote:"Tabel hari libur resmi Taiwan bawaan (2026–2027, termasuk libur pengganti; lintas tahun termasuk pengganti 31/12/2027 dan 1/1/2028), bukan sinkronisasi langsung. Hari libur seperti akhir pekan: tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas tanpa foto, tugas harian lain tidak dijadwalkan; tugas mingguan yang jatuh pada hari libur resmi tidak dilewati, otomatis digeser ke hari kerja berikutnya (mis. ganti sarung bantal Jumat 25/12/2026 Hari Konstitusi digeser ke Senin 28/12, Jumat 1/1/2027 digeser ke Senin 4/1; jika libur panjang membuat geseran bertabrakan dengan tugas yang sama minggu berikutnya, digabung dan dikerjakan sekali, tidak dobel), selama digeser tidak dihitung terlambat dan pengingat berhenti. Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh tempo pada akhir pekan, hari libur resmi, libur sementara yang ditandai majikan di kalender, atau Bella libur sehari penuh memakai aturan yang sama: digeser ke hari kerja berikutnya bila gesernya 3 hari atau kurang (beda beberapa hari tidak apa-apa, maksudnya kira-kira setiap 2 minggu / setiap bulan); bila liburnya panjang dan gesernya lebih dari 3 hari, dimajukan ke hari kerja terakhir sebelum libur (ditampilkan boleh dikerjakan mulai hari kerja sebelumnya, kartu dan kalender menandai alasannya); frekuensi tidak berubah, tidak dihitung ulang karena geseran, tidak dobel, dan baru dihitung terlambat jika belum dikerjakan sejak tanggal geser/maju itu. Majikan memilih tanggal di kalender untuk menandai/membatalkan libur sementara, Bella libur sehari penuh (semua pekerjaan dilewati termasuk rapikan tempat tidur & toilet, semua pengingat berhenti), dan Bella libur setengah hari (hanya tanda, jadwal tidak berubah); tanda tersinkron ke pembantu dan pembantu hanya bisa melihat. Tahun 2026 dan 2027 Taiwan hanya libur pengganti, tanpa hari kerja pengganti; jika nanti ada hari kerja pengganti, program menjadwalkannya seperti hari kerja.",
  holidayYear:"Hari libur resmi Taiwan {y}",substituteTag:"Libur pengganti",noMakeupNote:"2026–2027 tidak ada hari kerja pengganti (hanya libur pengganti)",
  weeklyShiftTag:"🎌 Digeser dari {from} ({name}) → {to}",weeklyShiftMerged:"digabung dengan minggu ini, dikerjakan sekali",weeklyShiftLegend:"Tugas mingguan digeser dari hari libur",weeklyShiftNote:"Semula {from} ({name}) adalah hari libur resmi Taiwan, jadi tugas mingguan ini digeser ke hari kerja berikutnya {to}; tidak dilewati dan tidak dihitung terlambat.",
+ shiftTag:"🎌 Digeser dari {from} ({reason}) → {to}",shiftEarlyTag:"🎌 Dimajukan dari {from} ({reason}, libur panjang) → {to} (digeser ke {after} terlalu lama)",
+ weekendShort:"akhir pekan",tempHolidayShort:"libur sementara",helperOffShort:"Bella libur sehari penuh",helperHalfShort:"Bella libur setengah hari",
+ shiftLegend:"Digeser / dimajukan (libur panjang)",earlyWindowTag:"Boleh dikerjakan lebih awal",destackTag:"↪️ Digeser dari {from} karena bertabrakan → {to}",
+ markTitle:"📌 Tanda hari ini (diatur majikan, tersinkron ke pembantu)",markHint:"Pilih tanggal lalu atur di sini: libur sementara seperti hari libur resmi (tugas harian hanya rapikan tempat tidur & toilet 1 tugas); Bella libur sehari penuh semua pekerjaan dilewati dan pengingat berhenti; Bella libur setengah hari hanya tanda, jadwal tidak berubah. Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh pada akhir pekan, hari libur resmi, libur sementara, atau Bella libur sehari penuh: digeser ke hari kerja berikutnya bila gesernya 3 hari atau kurang; bila lebih dari 3 hari dimajukan ke hari kerja terakhir sebelum libur (boleh dikerjakan mulai hari kerja sebelumnya), frekuensi tidak berubah dan tidak dobel.",
+ markTemp:"🎌 Libur sementara",markOff:"🌴 Bella libur sehari penuh (semua dilewati)",markHalf:"🌗 Bella libur setengah hari (jadwal tetap)",
+ markOn:"Sudah ditandai · ketuk untuk batal",markOffBtn:"Ketuk untuk menandai",
+ markTempToast:"🎌 Libur sementara ditandai, jadwal menyesuaikan otomatis",markTempCancelToast:"Tanda libur sementara dibatalkan",
+ markOffToast:"🌴 Bella libur sehari penuh ditandai, semua pekerjaan hari itu dilewati",markOffCancelToast:"Tanda Bella libur sehari penuh dibatalkan",
+ markHalfToast:"🌗 Bella libur setengah hari ditandai (hanya tanda, jadwal tetap)",markHalfCancelToast:"Tanda Bella libur setengah hari dibatalkan",
+ markHelperNote:"Tanda hari ini diatur majikan; pembantu hanya bisa melihat, tidak bisa mengubah.",
+ tempHolidayNote:"Libur sementara: seperti hari libur resmi, tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas (tanpa foto), tugas harian lain tidak dijadwalkan; pekerjaan berkala digeser ke hari kerja berikutnya, atau dimajukan ke hari kerja terakhir sebelum libur bila liburnya panjang (geser lebih dari 3 hari). Tidak dihitung terlambat, pengingat berhenti.",
+ tempCleanupTitle:"🎌 {date} Libur sementara・Pembersihan hari libur",tempAutoNote:"Hari ini libur sementara yang ditandai majikan dan sudah otomatis seperti hari libur resmi: tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas (tanpa foto), tugas harian lain tidak dijadwalkan; pekerjaan berkala digeser ke hari kerja berikutnya atau dimajukan bila liburnya panjang. Tidak dihitung terlambat, pengingat berhenti. Jika masih ada tugas terlambat sebelumnya yang ingin dibersihkan, hapus sekaligus di bawah (termasuk terlambat, tugas tetap dipertahankan).",
+ helperOffNote:"🌴 Bella libur sehari penuh: hari ini semua pekerjaan dilewati, termasuk “Rapikan tempat tidur dan bersihkan toilet” juga tidak dijadwalkan; tidak dihitung terlambat dan semua pengingat berhenti. Pekerjaan berkala digeser ke hari kerja berikutnya, atau dimajukan ke hari kerja terakhir sebelum libur bila liburnya panjang (geser lebih dari 3 hari).",
+ helperOffTitle:"🌴 {date} Bella libur sehari penuh",helperOffNone:"Hari ini Bella libur sehari penuh, tidak ada pekerjaan apa pun dan tidak perlu menghapus tugas.",
+ helperHalfNote:"🌗 Bella libur setengah hari: hanya tanda, pekerjaan hari itu tetap dijadwalkan seperti biasa.",
+ legendTemp:"Libur sementara",legendOff:"Bella libur sehari penuh",legendHalf:"Bella libur setengah hari (jadwal tetap)",
+ eventTempTitle:"Libur sementara",eventOffTitle:"Bella libur sehari penuh",eventHalfTitle:"Bella libur setengah hari",
  weekdays:["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],
  dowShort:["Min","Sen","Sel","Rab","Kam","Jum","Sab"],
  months:["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"]}
@@ -1945,7 +2097,7 @@ function sanitizeState(st){
       ?Math.max(0.5,Math.round(e.days*2)/2):undefined;
     return {id:e.id,title:cleanText(e.title,120),date:e.date,
       endDate:isDateStr(e.endDate)?e.endDate:null,days:evDays,
-      type:e.type==="leave"?"leave":"special",by:cleanText(e.by,30),
+      type:["leave","tempholiday","helperoff","helperhalf"].indexOf(e.type)>=0?e.type:"special",by:cleanText(e.by,30),
       createdAt:isIsoStr(e.createdAt)?e.createdAt:out.startedAt,
       updatedAt:isIsoStr(e.updatedAt)?e.updatedAt:""};
   });
@@ -2271,7 +2423,7 @@ var AUDIT_LABEL={
  occ_delete:["雇主刪除當天待辦","Majikan menghapus tugas kali itu"],occ_bulk_delete:["雇主一鍵刪除待辦","Majikan menghapus tugas sekaligus"],occ_restore:["雇主還原待辦","Majikan memulihkan tugas"],
  photo_add:["上傳照片","Foto diupload"],photo_del:["刪除照片","Foto dihapus"],photo_replace:["更換照片","Foto diganti"],
  req_approve:["批准申請","Permintaan disetujui"],req_reject:["不批准申請","Permintaan tidak disetujui"],
- event_add:["新增休假／安排","Libur/acara ditambah"],event_del:["刪除休假／安排","Libur/acara dihapus"],
+ event_add:["新增休假／安排","Libur/acara ditambah"],event_del:["刪除休假／安排","Libur/acara dihapus"],mark_add:["標記假期／休假日","Tandai libur"],mark_del:["取消假期／休假標記","Batalkan tanda libur"],
  backup_export:["匯出備份","Cadangan diekspor"],
  pass_change:["更換密碼","Kata sandi diganti"],
  user_disable:["停用帳號","Akun dinonaktifkan"],
@@ -3012,16 +3164,31 @@ function baseIntervalInfo(task){
   var actuals=[];
   Object.keys(state.records).forEach(function(k){
     var rec=state.records[k];
-    if(rec.taskId===task.id&&(rec.doneDate||rec.skipped))actuals.push({occId:k,rec:rec,chainDate:rec.doneDate||rec.dueDate});
+    if(rec.taskId!==task.id||!(rec.doneDate||rec.skipped))return;
+    /* Completed exactly on its shifted/early due date: the cycle
+       chains from the nominal due date, so the shift never pushes
+       the next cycle later (frequency unchanged, no drift). */
+    var chain=rec.doneDate||rec.dueDate;
+    if(rec.doneDate&&rec.dueDate&&isRestDay(rec.dueDate)&&
+       rec.doneDate===shiftNominal(rec.dueDate).date)chain=rec.dueDate;
+    actuals.push({occId:k,rec:rec,chainDate:chain});
   });
   actuals.sort(function(a,b){return a.chainDate<b.chainDate?-1:1});
   var last=actuals.length?actuals[actuals.length-1]:null;
   var rawNext=last?addDays(last.chainDate,task.interval):(task.baseDue||todayStr());
-  var nextOrig=rawNext<todayStr()?rawNext:nextWorkday(snapAnchor(rawNext,task.anchor));
+  /* Nominal due date: anchor-snapped for future dues; an already-past
+     nominal keeps its true date. The effective due date then follows
+     the unified rest-day rule (shift <=3 days to the next workday,
+     longer rest stretch moves early before it) — including nominal
+     dates already past, so a weekend/holiday due date never counts
+     overdue from the rest day itself. occId stays keyed to the
+     nominal date so records/requests/deletions never orphan. */
+  var nextOrig=rawNext<todayStr()?rawNext:snapAnchor(rawNext,task.anchor);
+  var shift=shiftNominal(nextOrig);
   var occId=task.id+"@"+nextOrig;
   var def=approvedDeferFor(occId);
   return{actuals:actuals,last:last,rawNext:rawNext,nextOrig:nextOrig,nextOccId:occId,
-    defer:def,candidate:def?def.toDate:nextOrig};
+    nextShift:shift,defer:def,candidate:def?def.toDate:shift.date};
 }
 function resolvedIntervalDues(untilStr){
   var cands=[],td=todayStr();
@@ -3029,13 +3196,22 @@ function resolvedIntervalDues(untilStr){
     if(task.cat!=="interval")return;
     var base=baseIntervalInfo(task);
     var cand=base.candidate,orig=base.nextOrig,isNext=true,guard=0;
+    var shift=base.nextShift;
     while(guard<80){
       cands.push({task:task,occId:isNext?base.nextOccId:task.id+"@"+orig,candidate:cand,
-        origDate:orig,isNextDue:isNext,deferred:!!(isNext&&base.defer),overdueCand:cand<td});
+        origDate:orig,isNextDue:isNext,deferred:!!(isNext&&base.defer),overdueCand:cand<td,
+        shiftedFrom:(isNext&&base.defer)?null:shift.shiftedFrom,
+        shiftEarly:!!(!(isNext&&base.defer)&&shift.early),
+        shiftAfter:shift.afterDate});
       if(cand>untilStr)break;
       if(isNext&&cand<td)break; /* overdue: next cycle starts when actually done */
-      orig=nextWorkday(snapAnchor(addDays(cand,task.interval),task.anchor));
-      cand=orig;isNext=false;guard++;
+      /* Next nominal from this nominal (+ interval), never from the
+         shifted/early date, so shifting cannot drift the frequency.
+         An approved deferral is the one exception: it re-bases. */
+      var cycleBase=(isNext&&base.defer)?cand:orig;
+      orig=snapAnchor(addDays(cycleBase,task.interval),task.anchor);
+      shift=shiftNominal(orig);
+      cand=shift.date;isNext=false;guard++;
     }
   });
   cands.sort(function(a,b){
@@ -3045,9 +3221,15 @@ function resolvedIntervalDues(untilStr){
   var occupied={};
   cands.forEach(function(c){
     var due=c.candidate;
-    if(!c.overdueCand&&!c.deferred){
+    /* De-stack same-day big jobs by pushing forward — except
+       early-shifted jobs: pushing them forward would land in the
+       long rest stretch they were moved early to avoid, so they may
+       share the last workday before it (executable window spreads
+       them over the last 1-2 workdays). */
+    if(!c.overdueCand&&!c.deferred&&!c.shiftEarly){
       var g=0;
       while(g<31&&(occupied[due]||isRestDay(due)||parseDate(due).getDay()===2)){due=addDays(due,1);g++}
+      if(due!==c.candidate)c.destackedFrom=c.candidate;
     }
     c.dueDate=due;occupied[due]=c.task.id;
   });
@@ -3057,6 +3239,10 @@ function intervalInfo(task){
   var base=baseIntervalInfo(task);
   var mine=resolvedIntervalDues(base.candidate).filter(function(c){return c.task.id===task.id&&c.isNextDue})[0];
   base.nextEff=mine?mine.dueDate:base.candidate;
+  base.nextShiftedFrom=mine?mine.shiftedFrom:null;
+  base.nextShiftEarly=!!(mine&&mine.shiftEarly);
+  base.nextShiftAfter=mine?mine.shiftAfter:null;
+  base.nextDestackedFrom=mine?(mine.destackedFrom||null):null;
   return base;
 }
 function catchupPlan(){
@@ -3104,9 +3290,11 @@ function presumedThrough(task,ds){
   return (task.cat==="daily"||task.cat==="weekly")&&ds<=PRESUMED_THROUGH&&taskScheduledOn(task,ds);
 }
 function latestWeeklyDate(task){
+  /* most recent shown date (effective or early window), mapped back
+     to its effective due date */
   var d=addDays(todayStr(),-1),g=0;
-  while(g<35&&!taskScheduledOn(task,d)){d=addDays(d,-1);g++}
-  return d;
+  while(g<42&&!taskScheduledOn(task,d)){d=addDays(d,-1);g++}
+  return weeklyEffectiveForShown(task,d);
 }
 function hasLaterCompletion(task,dueEff){
   return Object.keys(state.records).some(function(k){
@@ -3124,9 +3312,15 @@ function makeOcc(task,occId,dueEff,origDate,extra){
   var superseded=!realDone&&!presumed&&!(rec&&rec.skipped)&&task.cat==="weekly"&&dueEff<todayStr()&&
     (dueEff<latestWeeklyDate(task)||hasLaterCompletion(task,dueEff));
   var occDatePart=occId.split("@")[1]||dueEff;
+  var wShift=task.cat==="weekly"?weeklyShiftInfo(task,occDatePart):null;
+  var iShift=null;
+  if(task.cat==="interval"&&origDate&&origDate!==dueEff&&isRestDay(origDate)&&!def)
+    iShift=shiftNominal(origDate);
   var occ={task:task,occId:occId,dueDate:dueEff,origDate:origDate||dueEff,record:rec,
-    shiftedFrom:task.cat==="weekly"?weeklyShiftedFrom(task,occDatePart):null,
-    shiftMerged:task.cat==="weekly"&&weeklyShiftMerged(task,occDatePart),
+    shiftedFrom:wShift?wShift.from:(iShift?iShift.shiftedFrom:null),
+    shiftEarly:!!(wShift?wShift.early:(iShift&&iShift.early)),
+    shiftAfter:wShift?wShift.afterDate:(iShift?iShift.afterDate:null),
+    shiftMerged:!!(wShift&&wShift.merged),
     done:realDone||presumed,realDone:realDone,presumedDone:presumed,superseded:superseded,
     skipped:!!(rec&&rec.skipped),deleted:!!(rec&&rec.employerDeleted),
     deferred:!!def,deferReq:def,pendingReq:pending,
@@ -3134,6 +3328,10 @@ function makeOcc(task,occId,dueEff,origDate,extra){
     latestNoPhoto:latestNoPhotoFor(occId),
     overdue:dueEff<todayStr()&&!realDone&&!presumed&&!superseded&&!(rec&&rec.skipped)&&!(rec&&rec.employerDeleted)};
   if(extra)Object.assign(occ,extra);
+  /* early-shifted jobs are executable from the workday before their
+     early due date (last 1-2 workdays before the rest stretch) */
+  occ.earlyExecutable=!!(occ.shiftEarly&&!occ.done&&
+    todayStr()>=earlyWindowStart(occ.dueDate)&&todayStr()<=occ.dueDate);
   return occ;
 }
 /* unfinished fixed jobs judged by the baseline rule:
@@ -3144,7 +3342,7 @@ function unfinishedWeekly(){
   TASKS.forEach(function(task){
     if(task.cat!=="weekly")return;
     var ds=latestWeeklyDate(task);
-    if(task.start&&ds<task.start)return;
+    if(!weeklyNominalDates(task,ds).length)return;
     var occ=occById(task.id+"@"+ds);
     if(occ&&occ.dueDate<todayStr()&&!occ.done&&!occ.skipped&&!occ.deleted&&!occ.superseded&&!weeklyNominalResolved(task,ds))out.push(occ);
   });
@@ -3163,10 +3361,11 @@ function unfinishedDailyAfterBaseline(){
   return out.sort(function(a,b){return a.dueDate<b.dueDate?-1:1});
 }
 function unfinishedAll(){
-  /* Rest days (weekend / Taiwan statutory holiday): other overdue
-     work pauses and resumes on the next workday, but the daily keep
-     task is due every day, so its unfinished past occurrences still
-     show. Makeup workdays are normal workdays. */
+  /* Rest days: other overdue work pauses and resumes on the next
+     workday, but the daily keep task is due every day, so its
+     unfinished past occurrences still show — except Bella's full
+     day off, when everything stops. Makeup workdays are normal. */
+  if(isHelperOff(todayStr()))return [];
   if(overdueReminderPaused())
     return unfinishedDailyAfterBaseline().filter(function(o){
       return isKeepDailyTask(o.task)});
@@ -3197,30 +3396,44 @@ function baselineSummaryHtml(){
 }
 /* occurrences whose effective date == dateStr (plus, for today, overdue interval tasks) */
 function occsForDate(dateStr,includeOverdue){
-  var out=[],dow=parseDate(dateStr).getDay();
+  var out=[];
   var resolved=resolvedIntervalDues(dateStr);
   TASKS.forEach(function(task){
     var fixedRec=state.records[task.id+"@"+dateStr];
-    var fixedDoneOnHoliday=!!(holidayOn(dateStr)&&fixedRec&&fixedRec.doneDate&&!fixedRec.skipped);
-    if(taskScheduledOn(task,dateStr)||fixedDoneOnHoliday){
-      var occId=task.id+"@"+dateStr;
-      var def=approvedDeferFor(occId);
-      if(def&&def.toDate!==dateStr){
-        /* moved away from this date */
-      }else if(weeklyNominalResolved(task,dateStr)&&!fixedRec){
-        /* weekly job already done/skipped/deleted on its holiday
-           nominal date: the shifted occurrence must not reappear */
-      }else{
-        out.push(makeOcc(task,occId,dateStr,dateStr));
+    var fixedDoneOnRest=!!(isRestDay(dateStr)&&fixedRec&&fixedRec.doneDate&&!fixedRec.skipped);
+    if(taskScheduledOn(task,dateStr)||fixedDoneOnRest){
+      /* weekly occId is keyed to the effective date even when shown
+         on its early executable window day, so it never duplicates;
+         one shown day can carry two cycles (this week's own job
+         plus next cycle's early window), each with its own occId */
+      var effDates=[dateStr];
+      if(task.cat==="weekly"&&taskScheduledOn(task,dateStr)){
+        effDates=[];
+        weeklyShownNominals(task,dateStr).forEach(function(nom){
+          var eff=weeklyEffectiveDate(task,nom);
+          if(effDates.indexOf(eff)<0)effDates.push(eff);
+        });
       }
+      effDates.forEach(function(effDate){
+        var occId=task.id+"@"+effDate;
+        var def=approvedDeferFor(occId);
+        if(def&&def.toDate!==effDate){
+          /* moved away from this date */
+        }else if(weeklyNominalResolved(task,effDate)&&!state.records[occId]){
+          /* weekly job already done/skipped/deleted on its nominal
+             date: the shifted occurrence must not reappear */
+        }else if(!out.some(function(o){return o.occId===occId})){
+          out.push(makeOcc(task,occId,effDate,effDate,{shownDate:dateStr}));
+        }
+      });
     }
     /* fixed tasks deferred INTO this date from another date */
     if(task.cat!=="interval"){
       state.requests.forEach(function(r){
         if(r.taskId===task.id&&r.type==="defer"&&(r.status==="approved"||r.status==="auto")&&r.toDate===dateStr&&r.fromDate!==dateStr){
-          /* a deferral of the holiday nominal date into its own shifted
-             day is the same occurrence as the shifted card above */
-          var sameShifted=task.cat==="weekly"&&holidayOn(r.fromDate)&&
+          /* a deferral of the nominal date into its own shifted day
+             is the same occurrence as the shifted card above */
+          var sameShifted=task.cat==="weekly"&&r.fromDate&&isRestDay(r.fromDate)&&
             weeklyEffectiveDate(task,r.fromDate)===dateStr;
           if(!sameShifted&&!out.some(function(o){return o.occId===r.occId}))
             out.push(makeOcc(task,r.occId,dateStr,r.fromDate));
@@ -3229,28 +3442,41 @@ function occsForDate(dateStr,includeOverdue){
     }
     if(task.cat==="interval"){
       var info=intervalInfo(task);
-      /* completed / skipped on this date */
+      /* completed / skipped on this date (actual completion day) */
       info.actuals.forEach(function(a){
-        if(a.chainDate===dateStr&&!a.rec.seeded||(a.rec.seeded&&a.chainDate===dateStr)){
-          if(!out.some(function(o){return o.occId===a.occId}))
-            out.push(makeOcc(task,a.occId,a.rec.dueDate||dateStr,a.rec.dueDate||dateStr,{shownDate:dateStr}));
-        }
+        var shown=(a.rec.doneDate&&!a.rec.skipped)?a.rec.doneDate:a.chainDate;
+        if(shown===dateStr&&!out.some(function(o){return o.occId===a.occId}))
+          out.push(makeOcc(task,a.occId,a.rec.dueDate||dateStr,a.rec.dueDate||dateStr,{shownDate:dateStr}));
       });
-      /* next due + projections, anchor-snapped and de-stacked */
+      /* next due + projections, shifted/early and de-stacked; an
+         early-shifted job also shows on its executable window day */
       resolved.forEach(function(c){
-        if(c.task.id!==task.id||c.dueDate!==dateStr)return;
+        if(c.task.id!==task.id)return;
+        if(c.dueDate!==dateStr&&
+           !(c.shiftEarly&&earlyWindowStart(c.dueDate)===dateStr))return;
         if(!out.some(function(o){return o.occId===c.occId}))
-          out.push(makeOcc(task,c.occId,c.dueDate,c.origDate,{isNextDue:c.isNextDue}));
+          out.push(makeOcc(task,c.occId,c.dueDate,c.origDate,
+            {isNextDue:c.isNextDue,shownDate:dateStr,
+             shiftedFrom:c.shiftedFrom,shiftEarly:c.shiftEarly,
+             shiftAfter:c.shiftAfter,destackedFrom:c.destackedFrom||null}));
       });
       /* overdue next-due shown on today */
       if(includeOverdue&&dateStr===todayStr()&&info.nextEff<dateStr){
         if(!out.some(function(o){return o.occId===info.nextOccId}))
-          out.push(makeOcc(task,info.nextOccId,info.nextEff,info.nextOrig,{isNextDue:true,overdueShown:true}));
+          out.push(makeOcc(task,info.nextOccId,info.nextEff,info.nextOrig,
+            {isNextDue:true,overdueShown:true,shiftedFrom:info.nextShiftedFrom,
+             shiftEarly:info.nextShiftEarly,shiftAfter:info.nextShiftAfter,
+             destackedFrom:info.nextDestackedFrom}));
       }
     }
   });
   out=out.filter(function(o){
-    return !o.deleted&&!(isRestDay(dateStr)&&!isKeepDailyTask(o.task)&&!o.done&&!o.presumedDone);
+    if(o.deleted)return false;
+    /* Bella full day off: nothing scheduled at all (done history
+       still shows); other rest days keep only the daily keep task */
+    if(isHelperOff(dateStr)&&!o.done&&!o.presumedDone)return false;
+    if(isRestDay(dateStr)&&!isKeepDailyTask(o.task)&&!o.done&&!o.presumedDone)return false;
+    return true;
   });
   var order={daily:0,weekly:1,interval:2};
   out.sort(function(a,b){
@@ -3265,7 +3491,7 @@ function upcomingInterval(days){
     if(task.cat!=="interval")return;
     var info=intervalInfo(task);
     if(info.nextEff>=td&&info.nextEff<=limit){
-      var upOcc=makeOcc(task,info.nextOccId,info.nextEff,info.nextOrig,{isNextDue:true});
+      var upOcc=makeOcc(task,info.nextOccId,info.nextEff,info.nextOrig,{isNextDue:true,shiftedFrom:info.nextShiftedFrom,shiftEarly:info.nextShiftEarly,shiftAfter:info.nextShiftAfter,destackedFrom:info.nextDestackedFrom});
       if(!upOcc.deleted)out.push(upOcc);
     }
   });
@@ -3278,7 +3504,7 @@ function overdueInterval(){
     if(task.cat!=="interval")return;
     var info=intervalInfo(task);
     if(info.nextEff<td){
-      var odOcc=makeOcc(task,info.nextOccId,info.nextEff,info.nextOrig,{isNextDue:true});
+      var odOcc=makeOcc(task,info.nextOccId,info.nextEff,info.nextOrig,{isNextDue:true,shiftedFrom:info.nextShiftedFrom,shiftEarly:info.nextShiftEarly,shiftAfter:info.nextShiftAfter,destackedFrom:info.nextDestackedFrom});
       if(!odOcc.deleted)out.push(odOcc);
     }
   });
@@ -3322,7 +3548,7 @@ function lastCompletion(task){
 function occResolved(task,ds){
   if(weeklyNominalResolved(task,ds))return true;
   if(task.cat!=="weekly"&&task.start&&ds<task.start)return true;
-  if(!isKeepDailyTask(task)&&(task.cat==="daily"||task.cat==="weekly")&&!taskScheduledOn(task,ds))return true;
+  if((task.cat==="daily"||task.cat==="weekly")&&!taskScheduledOn(task,ds))return true;
   var rec=state.records[task.id+"@"+ds];
   if(rec&&((rec.doneDate&&!rec.skipped)||rec.skipped||rec.employerDeleted))return true;
   if(presumedThrough(task,ds)){
@@ -3348,7 +3574,7 @@ function nextDueDate(task){
        holiday, never skipped to the following week). Nominal dates a
        little before today are included because their shifted day may
        still be ahead (Fri holiday -> Mon). */
-    for(var back=14;back>=-42;back--){
+    for(var back=21;back>=-56;back--){
       var nom=addDays(td,-back);
       if(parseDate(nom).getDay()!==task.weekday)continue;
       if(task.start&&nom<task.start)continue;
@@ -3377,7 +3603,7 @@ function taskSchedule(task){
 }
 function schedStatusText(next,task){
   var td=todayStr(),od=overdueDaysFor(task,next,td),inD=diffDays(next,td);
-  if(next<td&&overdueReminderPaused()&&!isKeepDailyTask(task))return t("mondayMakeup");
+  if(next<td&&overdueReminderPaused()&&(!isKeepDailyTask(task)||isHelperOff(td)))return t("mondayMakeup");
   if(od>0)return t("overdueDays").replace("{n}",od);
   if(inD===0)return t("dueToday");
   if(inD===1)return t("dueTomorrow");
@@ -3387,7 +3613,7 @@ function schedStatusText(next,task){
    future occurrences in the guide's next-14-days list */
 function schedChipsHtml(task,overrideNext){
   var sch=taskSchedule(task),next=overrideNext||sch.next,td=todayStr();
-  var paused=overdueReminderPaused()&&next<td&&!isKeepDailyTask(task);
+  var paused=overdueReminderPaused()&&next<td&&(!isKeepDailyTask(task)||isHelperOff(td));
   var shownNext=paused?nextWorkday(td):next;
   var od=paused?0:overdueDaysFor(task,next,td),inD=diffDays(shownNext,td);
   var lastChip;
@@ -3485,7 +3711,7 @@ function render(){
   renewSession(); /* remembered login: keep the 30-day window sliding */
   document.documentElement.lang=lang==="id"?"id":"zh-Hant";
   if(state&&myUser()&&autoApproveCheck()){cacheSave();schedulePush()}
-  clearSchedCache();
+  clearSchedCache();clearDayMarkCache();
   var app=document.getElementById("app");
   if(!state){app.innerHTML='<div class="auth"><div class="hero"><div class="face">🏠</div><h1>'+(lang==="id"?"Pembantu Rumah":"家事小幫手")+'</h1><p>'+(lang==="id"?"Memuat…":"載入中…")+'</p></div></div>';return}
   reconcileSession();
@@ -4002,7 +4228,7 @@ function checkPhotoReminder(allowRerender){
 /* ===== task card ===== */
 function photoSlotHtml(occ,slot,label){
   var list=photoList(occ.record,slot);
-  var future=occ.dueDate>todayStr()&&!occ.done;
+  var future=occ.dueDate>todayStr()&&!occ.done&&!occ.earlyExecutable;
   var isMeal=slot==="meal",isEmp=myRole()==="employer";
   var thumbs=list.map(function(src,i){
     var kept=!isMeal&&isPhotoKept(occ.record,src);
@@ -4064,7 +4290,7 @@ function taskCardHtml(occ,opts){
   opts=opts||{};
   var isEmp=myRole()==="employer"; /* employer: view the helper's completion + nudge only */
   var task=occ.task,rec=occ.record,td=todayStr();
-  var future=occ.dueDate>td&&!occ.done;
+  var future=occ.dueDate>td&&!occ.done&&!occ.earlyExecutable;
   var likes=rec&&rec.likes?rec.likes:[];
   var liked=likes.includes(me);
   var hasAfter=hasRequiredPhoto(occ);
@@ -4075,7 +4301,13 @@ function taskCardHtml(occ,opts){
   if(isKeepDailyTask(task))tags+='<span class="tag keep">'+t("keepDailyTag")+'</span>';
   if(opts.showDate&&occ.dueDate!==taskSchedule(task).next)
     tags+='<span class="tag">📅 '+niceDate(occ.dueDate)+'</span>';
-  tags+=weeklyShiftTagHtml(occ);
+  tags+=shiftTagHtml(occ);
+  if(occ.destackedFrom&&occ.destackedFrom!==occ.dueDate)
+    tags+='<span class="tag holiday">'+esc(t("destackTag")
+      .replace("{from}",niceDate(occ.destackedFrom))
+      .replace("{to}",niceDate(occ.dueDate)))+'</span>';
+  if(occ.earlyExecutable&&occ.dueDate>td)
+    tags+='<span class="tag keep">⏩ '+t("earlyWindowTag")+'</span>';
   if(occ.deferred&&occ.deferReq)tags+='<span class="tag defer">↪️ '+t("deferredTag")+' '+niceDate(occ.deferReq.fromDate)+' → '+niceDate(occ.deferReq.toDate)+
     (occ.deferReq.status==="auto"?" "+par(t("autoApproved")):"")+'</span>';
   if(occ.pendingReq)tags+='<span class="tag defer">🙋 '+t("pending")+colon()+(occ.pendingReq.type==="skip"?t("reqSkip"):t("reqDefer")+" "+niceDate(occ.pendingReq.toDate))+'</span>';
@@ -4145,7 +4377,7 @@ function taskCardHtml(occ,opts){
       acts+='<button class="abtn optupload" data-act="addphoto" data-occ="'+esc(occ.occId)+'" data-slot="photo">📷 '+t("addPhotoOpt")+'</button>';
     if(myRole()==="helper"&&!isKeepDailyTask(task)&&!occ.pendingReq&&(task.cat!=="interval"||occ.isNextDue||occ.overdue))
       acts+='<button class="abtn sun" data-act="defer" data-occ="'+esc(occ.occId)+'">🙋 '+t("defer")+'</button>';
-    if(isEmp&&!(overdueReminderPaused()&&occ.dueDate<td&&!isKeepDailyTask(task)))
+    if(isEmp&&!isHelperOff(td)&&!(overdueReminderPaused()&&occ.dueDate<td&&!isKeepDailyTask(task)))
       acts+='<button class="abtn coral" data-act="nudge" data-occ="'+esc(occ.occId)+'">💬 '+t("nudge")+'</button>';
     if(canEmployerDeleteOcc(occ))
       acts+='<button class="abtn danger" data-act="deleteocc" data-occ="'+esc(occ.occId)+'">'+t("deleteOcc")+'</button>';
@@ -4190,7 +4422,7 @@ function occById(occId){
   if(!task)return null;
   if(task.cat==="interval"){
     var info=intervalInfo(task);
-    if(occId===info.nextOccId)return makeOcc(task,occId,info.nextEff,info.nextOrig,{isNextDue:true});
+    if(occId===info.nextOccId)return makeOcc(task,occId,info.nextEff,info.nextOrig,{isNextDue:true,shiftedFrom:info.nextShiftedFrom,shiftEarly:info.nextShiftEarly,shiftAfter:info.nextShiftAfter,destackedFrom:info.nextDestackedFrom});
     var rec=state.records[occId];
     var due=rec?(rec.dueDate||occId.split("@")[1]):occId.split("@")[1];
     return makeOcc(task,occId,due,due,{});
@@ -4214,6 +4446,7 @@ function canEmployerDeleteOcc(occ){
     !occ.presumedDone&&!(occ.record&&occ.record.seeded));
 }
 function employerTodoOccs(){
+  if(isHelperOff(todayStr()))return [];
   var map={},out=[],td=todayStr();
   function add(o){
     if(o&&canEmployerDeleteOcc(o)&&o.dueDate<=td&&!map[o.occId]){
@@ -4294,14 +4527,18 @@ function restoreOccurrence(occId){
 }
 function employerTodoManageHtml(){
   if(myRole()!=="employer")return "";
-  var td=todayStr(),hol=holidayOn(td),occs=employerTodoOccs();
+  var td=todayStr(),hol=holidayOn(td),temp=isTempHoliday(td),off=isHelperOff(td);
+  var occs=off?[]:employerTodoOccs();
   var keepOcc=occsForDate(td,false).filter(function(o){
     return isKeepDailyTask(o.task)})[0]||null;
-  var title=hol?t("holidayCleanupTitle")
+  var title=off?t("helperOffTitle").replace("{date}",niceDate(td))
+    :temp?t("tempCleanupTitle").replace("{date}",niceDate(td))
+    :hol?t("holidayCleanupTitle")
       .replace("{date}",niceDate(td)).replace("{name}",holidayName(td))
     :t("empTodoManageTitle");
-  var note=hol?t("holidayAutoNote"):t("empTodoManageNote");
-  var bulkLabel=hol?t("bulkDeleteOverdue"):t("bulkDeleteToday");
+  var note=off?t("helperOffNote"):temp?t("tempAutoNote")
+    :hol?t("holidayAutoNote"):t("empTodoManageNote");
+  var bulkLabel=(hol||temp)?t("bulkDeleteOverdue"):t("bulkDeleteToday");
   var h='<section class="zone zone-today"><div class="zone-head">'+
     '<div class="zone-title">'+esc(title)+
     ' <span class="cnt">'+occs.length+'</span></div>'+
@@ -4339,7 +4576,7 @@ function employerTodoManageHtml(){
         :occList);
   }else{
     h+='<div class="empty" style="margin-top:12px"><span class="big">🎌</span>'+
-      esc(t("bulkDeleteNone"))+'</div>';
+      esc(off?t("helperOffNone"):t("bulkDeleteNone"))+'</div>';
   }
   var deleted=employerDeletedToday();
   if(deleted.length){
@@ -4359,6 +4596,64 @@ function employerTodoManageHtml(){
 }
 
 /* ===== day view ===== */
+/* Employer day marks on the calendar: 臨時假期 (temporary holiday,
+   like a statutory holiday), Bella 休整天 (full day off, everything
+   skipped), Bella 休半天 (half day, display only). Stored as events
+   so they sync through the cloud like leave records; cancelling
+   tombstones the event so a stale phone cannot resurrect it. The
+   helper only sees the result. */
+function markEventOn(type,ds){
+  return (state.events||[]).filter(function(e){
+    return e.type===type&&ds>=e.date&&ds<=(e.endDate||e.date)})[0]||null;
+}
+function toggleDayMark(type,ds){
+  if(myRole()!=="employer")return;
+  var titles={tempholiday:"臨時假期",helperoff:"Bella 休整天",helperhalf:"Bella 休半天"};
+  var existing=markEventOn(type,ds);
+  if(existing){
+    audit("mark_del",titles[type]+" "+ds);
+    tombstone("events",existing.id);
+    state.events=state.events.filter(function(x){return x.id!==existing.id});
+    toast(t(type==="tempholiday"?"markTempCancelToast":
+      type==="helperoff"?"markOffCancelToast":"markHalfCancelToast"));
+  }else{
+    /* full day and half day are mutually exclusive for one date */
+    var other=type==="helperoff"?"helperhalf":type==="helperhalf"?"helperoff":null;
+    if(other){
+      var oe=markEventOn(other,ds);
+      if(oe){tombstone("events",oe.id);
+        state.events=state.events.filter(function(x){return x.id!==oe.id});}
+    }
+    var now=new Date().toISOString();
+    state.events.push({id:uid(),title:titles[type],date:ds,endDate:null,
+      type:type,by:me,createdAt:now,updatedAt:now});
+    audit("mark_add",titles[type]+" "+ds);
+    toast(t(type==="tempholiday"?"markTempToast":
+      type==="helperoff"?"markOffToast":"markHalfToast"));
+  }
+  clearDayMarkCache();mutate();
+}
+function dayMarkHtml(dateStr){
+  var isEmp=myRole()==="employer";
+  var marks=[["tempholiday",t("markTemp"),isTempHoliday(dateStr)],
+             ["helperoff",t("markOff"),isHelperOff(dateStr)],
+             ["helperhalf",t("markHalf"),isHelperHalf(dateStr)]];
+  if(!isEmp&&!marks.some(function(m){return m[2]}))return "";
+  var h='<section class="rowcard markpanel"><div class="ttl">'+t("markTitle")+
+    ' · '+niceDate(dateStr)+'</div><div class="meta">'+
+    (isEmp?t("markHint"):t("markHelperNote"))+'</div>';
+  if(isEmp){
+    h+='<div class="actions">'+marks.map(function(m){
+      return '<button class="abtn'+(m[2]?" on":"")+'" data-act="daymark" data-v="'+m[0]+
+        '" data-date="'+dateStr+'" aria-pressed="'+(m[2]?"true":"false")+'">'+
+        m[1]+(m[2]?" ✓":"")+'<br><small>'+t(m[2]?"markOn":"markOffBtn")+'</small></button>';
+    }).join("")+'</div>';
+  }else{
+    h+='<div class="tags">'+marks.filter(function(m){return m[2]}).map(function(m){
+      return '<span class="tag holiday">'+m[1]+'</span>'}).join("")+'</div>';
+  }
+  return h+'</section>';
+}
 function dayHtml(dateStr){
   var td=todayStr(),isToday=dateStr===td;
   var occs=occsForDate(dateStr,isToday);
@@ -4374,11 +4669,23 @@ function dayHtml(dateStr){
   var done=shown.filter(function(o){return o.done}).length;
   var pct=total?Math.round(done/total*100):100;
 
-  var evs=eventsOn(dateStr);
+  var evs=eventsOn(dateStr).filter(function(e){
+    return e.type==="leave"||e.type==="special"});
   var h=(evs.length?'<div class="banner info">🌴<span>'+t("leaveToday")+colon()+
       evs.map(function(e){return userTextHtml(e.title)}).join(lang==="id"?", ":"、")+'</span></div>':"");
+  if(isHelperHalf(dateStr)&&!isHelperOff(dateStr))
+    h+='<div class="banner info">🌗<span>'+t("helperHalfNote")+'</span></div>';
   var hol=holidayOn(dateStr);
-  if(hol){
+  if(isHelperOff(dateStr)){
+    h+='<div class="banner info">🌴<span><b>'+niceDate(dateStr)+" "+t("helperOffShort")+'</b><br>'+
+      t("helperOffNote")+'</span></div>';
+  }
+  else if(isTempHoliday(dateStr)){
+    h+='<div class="banner info">🎌<span><b>'+niceDate(dateStr)+" "+t("tempHolidayShort")+'</b><br>'+
+      t("tempHolidayNote")+'</span>'+
+    (myRole()==="employer"&&isToday?'<button data-act="tab" data-v="todo">'+t("tabTodo")+'</button>':"")+'</div>';
+  }
+  else if(hol){
     var shiftJobs=TASKS.filter(function(task){
       return task.cat==="weekly"&&parseDate(dateStr).getDay()===task.weekday&&
         (!task.start||dateStr>=task.start)});
@@ -4390,6 +4697,7 @@ function dayHtml(dateStr){
   }
   else if(isMakeupWorkday(dateStr))h+='<div class="banner info">💼<span><b>'+niceDate(dateStr)+" "+t("makeupTag")+'</b><br>'+t("makeupNote")+'</span></div>';
   else if(isWeekend(dateStr))h+='<div class="banner info">🌴<span>'+t("weekendNote")+'</span></div>';
+  if(view.tab==="today")h+=dayMarkHtml(dateStr);
   h+='<div class="datenav">'+
     '<button class="navbtn" data-act="daynav" data-v="-1">‹ '+t("prevDay")+'</button>'+
     (isToday?"":'<button class="navbtn on" data-act="gotoday">'+t("backToday")+'</button>')+
@@ -4457,8 +4765,9 @@ function dayHtml(dateStr){
       (dateStr<=td?'<div class="zone-note">'+t("todayCatNote")+'</div>':"")+
       '</div>'+dayInner+'</section>';
   }
-  if(!occs.length&&!overdue.length)h+='<div class="empty" style="margin-top:16px"><span class="big">🌈</span>'+t("noneUnfinished")+'</div>';
-  if(isToday){
+  if(!occs.length&&!overdue.length)h+='<div class="empty" style="margin-top:16px"><span class="big">'+
+    (isHelperOff(dateStr)?'🌴</span>'+t("helperOffNone"):'🌈</span>'+t("noneUnfinished"))+'</div>';
+  if(isToday&&!isHelperOff(td)){
     h+=schedLegendHtml();
     var up=upcomingInterval(3).filter(function(o){return o.dueDate>td});
     if(up.length){
@@ -4645,14 +4954,25 @@ function calHtml(){
     if(occs.some(function(o){return o.task.cat==="interval"&&!o.done}))dots+='<i class="c-big"></i>';
     if(occs.some(function(o){return o.done}))dots+='<i class="c-done"></i>';
     if(occs.some(function(o){return o.overdue}))dots+='<i class="c-od"></i>';
-    var ev=c.other?[]:eventsOn(ds);
+    var ev=c.other?[]:eventsOn(ds).filter(function(e){
+      return e.type==="leave"||e.type==="special"});
     var holCell=c.other?null:holidayOn(ds),makeupCell=!c.other&&isMakeupWorkday(ds);
+    var tempCell=!c.other&&isTempHoliday(ds),offCell=!c.other&&isHelperOff(ds);
+    var halfCell=!c.other&&isHelperHalf(ds)&&!offCell;
     var shiftCell=!c.other&&occs.some(function(o){return o.shiftedFrom});
-    h+='<button class="day'+(c.other?" other":"")+(ds===td?" today":"")+(ds===view.date&&!c.other?" sel":"")+(ev.length?" leave":"")+(holCell?" holiday":"")+(makeupCell?" makeup":"")+'" data-act="pickday" data-v="'+ds+'"'+
-       (holCell?' aria-label="'+esc(niceDate(ds)+" "+holidayName(ds))+'"':"")+'>'+
+    var aria=[niceDate(ds)];
+    if(holCell)aria.push(holidayName(ds));
+    if(tempCell)aria.push(t("tempHolidayShort"));
+    if(offCell)aria.push(t("helperOffShort"));
+    if(halfCell)aria.push(t("helperHalfShort"));
+    h+='<button class="day'+(c.other?" other":"")+(ds===td?" today":"")+(ds===view.date&&!c.other?" sel":"")+(ev.length?" leave":"")+(holCell?" holiday":"")+(tempCell?" temphol":"")+(offCell?" helperoff":"")+(makeupCell?" makeup":"")+'" data-act="pickday" data-v="'+ds+'"'+
+       ' aria-label="'+esc(aria.join(" · "))+'">'+
        '<span class="dn">'+c.d+'</span>'+
        (holCell?'<div class="hol">🎌 '+esc(holidayShortName(ds))+'</div>':"")+
-       (shiftCell?'<div class="shift">🎌→ '+esc(t("weeklyShiftLegend"))+'</div>':"")+
+       (tempCell?'<div class="tm">🎌 '+esc(t("tempHolidayShort"))+'</div>':"")+
+       (offCell?'<div class="off">🌴 '+esc(t("helperOffShort"))+'</div>':"")+
+       (halfCell?'<div class="half">🌗 '+esc(t("helperHalfShort"))+'</div>':"")+
+       (shiftCell?'<div class="shift">🎌→ '+esc(t("shiftLegend"))+'</div>':"")+
        (makeupCell?'<div class="mk">💼 '+t("makeupTag")+'</div>':"")+
        (ev.length?'<div class="lv">🌴 '+userTextHtml(ev[0].title,true)+'</div>':"")+
        '<span class="dots">'+dots+'</span></button>';
@@ -4664,7 +4984,11 @@ function calHtml(){
      '<span><i style="background:var(--teal)"></i>'+t("legendDone")+'</span>'+
      '<span><i style="background:var(--red)"></i>'+t("legendOd")+'</span>'+
      '<span>🎌 '+t("legendHoliday")+'</span>'+
-     '<span>🎌→ '+t("weeklyShiftLegend")+'</span></div>';
+     '<span>🎌 '+t("legendTemp")+'</span>'+
+     '<span>🌴 '+t("legendOff")+'</span>'+
+     '<span>🌗 '+t("legendHalf")+'</span>'+
+     '<span>🎌→ '+t("shiftLegend")+'</span></div>';
+  h+=dayMarkHtml(view.date);
   h+=taskOverviewCalHtml();
   h+=leaveQueryHtml();
   h+=dayHtml(view.date);
@@ -4922,13 +5246,16 @@ function todoHtml(){
   h+='<h2 class="sec">🌴 '+t("eventsSec")+'</h2>';
   h+='<div class="actions" style="margin:0 0 10px"><button class="abtn primary" data-act="addevent">'+t("addEvent")+'</button></div>';
   if(evs.length)h+='<div class="list">'+evs.map(function(e){
-    return '<div class="rowcard"><div class="ttl">'+(e.type==="leave"?"🌴":"⭐")+" "+userTextHtml(e.title)+'</div>'+
+    var markTitle=e.type==="tempholiday"?"🎌 "+t("eventTempTitle")
+      :e.type==="helperoff"?"🌴 "+t("eventOffTitle")
+      :e.type==="helperhalf"?"🌗 "+t("eventHalfTitle"):null;
+    return '<div class="rowcard"><div class="ttl">'+(markTitle||((e.type==="leave"?"🌴":"⭐")+" "+userTextHtml(e.title)))+'</div>'+
       '<div class="meta">'+niceDateFull(e.date)+(e.endDate&&e.endDate!==e.date?" → "+niceDate(e.endDate):"")+
       (e.type==="leave"?' · '+t("leaveDays").replace("{d}",
         e.days!=null?e.days:diffDays(e.endDate||e.date,e.date)+1):"")+
       ' · '+esc(displayName(e.by))+'</div>'+
       '<div class="actions"><button class="abtn primary" data-act="pickday" data-v="'+esc(e.date)+'">'+t("viewDay")+'</button>'+
-      ((myRole()==="employer"||e.by===me)?'<button class="abtn ghost" data-act="delevent" data-v="'+esc(e.id)+'">🗑️ '+t("del")+'</button>':"")+'</div></div>';
+      ((myRole()==="employer"||(!markTitle&&e.by===me))?'<button class="abtn ghost" data-act="delevent" data-v="'+esc(e.id)+'">🗑️ '+t("del")+'</button>':"")+'</div></div>';
   }).join("")+'</div>';
   return h;
 }
@@ -5030,8 +5357,8 @@ function guideHtml(){
   function mdId(s){return s?(+s.slice(8,10))+"/"+(+s.slice(5,7)):"—"}
   h+=biRow("","週四三項分開勾選、不要合併：①換魚缸過濾棉，每週四一次，不用照片；②魚缸大清潔，每兩週一次、隔週四（上次完成 "+mdZh(b2last)+"，下次 "+mdZh(b2next)+" 週四"+(b2od?"，已逾期 "+b2od+" 天":"")+"），After 照片必填；③整理鞋櫃除臭、擦拭，每週四一次，After 照片必填。",
     "Tiga tugas hari Kamis dicentang terpisah, jangan digabung: ① ganti kapas filter akuarium, setiap Kamis seminggu sekali, tidak perlu foto; ② pembersihan akuarium menyeluruh, setiap 2 minggu pada hari Kamis bergantian (terakhir selesai "+mdId(b2last)+", berikutnya Kamis "+mdId(b2next)+(b2od?", sudah terlambat "+b2od+" hari":"")+"), foto After wajib; ③ rapikan lemari sepatu (hilangkan bau & lap), setiap Kamis seminggu sekali, foto After wajib.");
-  h+=biRow("","定期大掃除同日最多一項，撞日系統自動往後錯開；到期日落在週末或台灣法定假日會順延到下一個工作日。每日工作只排工作日；週末與台灣法定假日每日工作只排每天 1 項「整理床鋪和馬桶清洗」（不用照片、獨立勾選），不排其他每日工作（晚餐也一樣）。每週工作碰到台灣法定假日不跳過，自動順延到下一個工作日做（例如 2026/12/25 週五行憲紀念日、2027/1/1 週五的週五工作，分別順延到 12/28 週一、1/4 週一；卡片和日曆會標示順延原因；長假順延撞到下週同一項時合併只做一次、不重複），順延期間不算逾期。週末與法定假日不提醒逾期，下一個工作日才提醒補做；補班日照工作日排。",
-    "Pembersihan berkala maksimal satu per hari; jika bertabrakan, sistem otomatis menggesernya. Jika jatuh tempo pada akhir pekan atau hari libur resmi Taiwan, digeser ke hari kerja berikutnya. Tugas harian hanya hari kerja; akhir pekan dan hari libur resmi Taiwan tugas harian hanya 1 tugas setiap hari “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto, dicentang tersendiri), tidak ada tugas harian lain (termasuk makan malam). Tugas mingguan yang jatuh pada hari libur resmi Taiwan tidak dilewati, otomatis digeser ke hari kerja berikutnya (mis. tugas hari Jumat pada Jumat 25/12/2026 Hari Konstitusi dan Jumat 1/1/2027 digeser ke Senin 28/12 dan Senin 4/1; kartu dan kalender menandai alasan gesernya; jika libur panjang membuat geseran bertabrakan dengan tugas yang sama minggu berikutnya, digabung dan dikerjakan sekali, tidak dobel), dan selama digeser tidak dihitung terlambat. Akhir pekan dan hari libur resmi tidak ada pengingat terlambat; diingatkan menyusul hari kerja berikutnya. Hari kerja pengganti dijadwalkan seperti hari kerja.");
+  h+=biRow("","定期大掃除同日最多一項，撞日系統自動往後錯開（長假提前的工作可與其他提前工作同日，提前窗口兩天內做完即可）。週期性工作（每週／每兩週／每月）到期日碰到週末、台灣法定假日、雇主標記的臨時假期或 Bella 休整天，規則統一、頻率不變：順延 3 天以內到下一個工作日（例如 2026/12/25 週五行憲紀念日、2027/1/1 週五的週五工作，分別順延到 12/28 週一、1/4 週一），順延超過 3 天的長假改提前到假前的最後工作日做，前一個工作日起就顯示可執行（最後 1–2 個工作日可完成）；卡片和日曆標示順延／提前原因，不重複出現，自順延／提前日未做才算逾期。每日工作只排工作日；週末、法定假日與臨時假期每日工作只排每天 1 項「整理床鋪和馬桶清洗」（不用照片、獨立勾選），不排其他每日工作（晚餐也一樣）；Bella 休整天所有工作都跳開、連這一項也不排、提醒全停；Bella 休半天／幾小時只作標註，當天工作照常排、不用調整。雇主在日曆點選日期設定／取消這三種標記，同步給幫手，幫手只能看。休息日不提醒逾期，下一個工作日才提醒補做；補班日照工作日排。",
+    "Pembersihan berkala maksimal satu per hari; jika bertabrakan, sistem otomatis menggesernya (pekerjaan yang dimajukan karena libur panjang boleh sehari dengan pekerjaan maju lain, selesaikan dalam jendela dua hari itu). Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh tempo pada akhir pekan, hari libur resmi Taiwan, libur sementara yang ditandai majikan, atau Bella libur sehari penuh memakai aturan yang sama dan frekuensinya tidak berubah: digeser ke hari kerja berikutnya bila 3 hari atau kurang (mis. tugas hari Jumat pada Jumat 25/12/2026 Hari Konstitusi dan Jumat 1/1/2027 digeser ke Senin 28/12 dan Senin 4/1); bila liburnya panjang dan gesernya lebih dari 3 hari, dimajukan ke hari kerja terakhir sebelum libur dan ditampilkan boleh dikerjakan mulai hari kerja sebelumnya (boleh selesai pada 1–2 hari kerja terakhir sebelum libur); kartu dan kalender menandai alasan geser/majunya, tidak dobel, dan baru terlambat jika belum dikerjakan sejak tanggal itu. Tugas harian hanya hari kerja; akhir pekan, hari libur resmi, dan libur sementara tugas harian hanya 1 tugas setiap hari “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto, dicentang tersendiri), tidak ada tugas harian lain (termasuk makan malam); Bella libur sehari penuh semua pekerjaan dilewati termasuk tugas itu dan semua pengingat berhenti; Bella libur setengah hari / beberapa jam hanya tanda, pekerjaan hari itu tetap seperti biasa. Majikan memilih tanggal di kalender untuk mengatur/membatalkan ketiga tanda ini, tersinkron ke pembantu dan pembantu hanya bisa melihat. Hari istirahat tidak ada pengingat terlambat; diingatkan menyusul hari kerja berikutnya. Hari kerja pengganti dijadwalkan seperti hari kerja.");
   h+=biRow("","每月 5 項錨定不同星期分散做；下次日期＝完成日＋週期，再落到錨定星期（過渡期可能晚幾天）。",
     "5 tugas bulanan tersebar di hari tetap yang berbeda; tanggal berikutnya = tanggal selesai + periode, lalu digeser ke hari tetapnya (masa peralihan bisa mundur beberapa hari).");
   h+=biRow("","逾期一天補一項，按下面建議順序，不用同日趕完。",
@@ -5056,7 +5383,7 @@ function guideHtml(){
   });
   h+='</div>';
   /* daily keep task: one every day, no photo, cannot be deleted */
-  h+='<h2 class="sec">🛏️ '+(view.guideBi?"每日保留 1 項（每天、不用照片）· Tetap setiap hari 1 tugas (tanpa foto)":lang==="id"?"Tetap setiap hari 1 tugas (tanpa foto)":"每日保留 1 項（每天、不用照片）")+'</h2><div class="list">';
+  h+='<h2 class="sec">🛏️ '+(view.guideBi?"每日保留 1 項（每天、不用照片；Bella 休整天跳開）· Tetap setiap hari 1 tugas (tanpa foto; dilewati saat Bella libur sehari penuh)":lang==="id"?"Tetap setiap hari 1 tugas (tanpa foto)":"每日保留 1 項（每天、不用照片）")+'</h2><div class="list">';
   TASKS.filter(function(x){return isKeepDailyTask(x)}).forEach(function(task){
     h+=biRow(view.guideBi?"每天<small>Setiap hari</small>":lang==="id"?"Setiap hari":"每天",
       task.icon+" "+esc(task.zh)+guideFreqTag(task),esc(task.idn),
@@ -5064,7 +5391,7 @@ function guideHtml(){
   });
   h+='</div>';
   /* weekly Mon-Fri */
-  h+='<h2 class="sec">🗓️ '+(view.guideBi?"每週工作（碰到法定假日順延下一個工作日）· Tugas mingguan (libur resmi digeser ke hari kerja berikutnya)":lang==="id"?"Tugas mingguan (libur resmi digeser ke hari kerja berikutnya)":"每週工作（碰到法定假日順延下一個工作日）")+'</h2><div class="list">';
+  h+='<h2 class="sec">🗓️ '+(view.guideBi?"每週工作（碰到休息日順延／長假提前）· Tugas mingguan (hari istirahat digeser / libur panjang dimajukan)":lang==="id"?"Tugas mingguan (hari istirahat digeser / libur panjang dimajukan)":"每週工作（碰到休息日順延／長假提前）")+'</h2><div class="list">';
   var anchorNote={1:"＋每月櫃子抽屜（m5）",2:"孩子床單＋除螨日，不排其他大掃除",3:"＋大人床單／文具櫃／洗衣機／外窗輪替（一天一項）",
     4:"＋魚缸大清潔／化妝品櫃／除霉輪替（一天一項）",5:"＋每月清洗地墊"};
   var anchorNoteId={1:"+ lemari/laci bulanan",2:"Hari seprai anak + anti-tungau, tanpa pembersihan besar lain",
@@ -5361,7 +5688,7 @@ function recHtml(){
     var hist=histDates.slice(-6);
     if(sch.last&&sch.last.presumed&&(!hist.length||hist[hist.length-1]<sch.last.date))
       hist=hist.concat([sch.last.date+"📌"]).slice(-6);
-    return '<div class="rowcard'+(sch.overdueDays>0&&(!overdueReminderPaused()||isKeepDailyTask(task))?" row-overdue":sch.inDays===0?" row-todaydue":"")+
+    return '<div class="rowcard'+(sch.overdueDays>0&&!isHelperOff(todayStr())&&(!overdueReminderPaused()||isKeepDailyTask(task))?" row-overdue":sch.inDays===0?" row-todaydue":"")+
        '"><div class="ttl">'+task.icon+" "+esc(taskName(task))+freqTagHtml(task)+deferTag+'</div>'+
        schedHtml(task)+
        (hist.length?'<div class="chips">'+hist.map(function(d){
@@ -5385,7 +5712,7 @@ function recHtml(){
     var items=TASKS.filter(g[3]);
     if(!items.length)return;
     var unf=items.filter(function(x){var sc=taskSchedule(x);
-      return (sc.overdueDays>0&&(!overdueReminderPaused()||isKeepDailyTask(x)))||sc.inDays===0}).length;
+      return (sc.overdueDays>0&&!isHelperOff(todayStr())&&(!overdueReminderPaused()||isKeepDailyTask(x)))||sc.inDays===0}).length;
     h+='<details class="fold catfold" data-cat="rec-'+g[0]+'"'+catOpenAttr("rec-"+g[0])+
        '><summary><span class="catname">'+g[1]+" "+t(g[2])+'</span>'+
        '<span class="cnt">'+items.length+'</span>'+
@@ -6300,7 +6627,7 @@ document.addEventListener("click",function(e){
   }
   else if(act==="defer"){if(myRole()==="employer")return;var o3=occById(occId);if(o3)deferModal(o3)}
   else if(act==="nophoto"){if(myRole()==="employer")return;var o5=occById(occId);if(o5)noPhotoModal(o5)}
-  else if(act==="nudge"){if(myRole()!=="employer")return;var o4=occById(occId);if(o4&&!(overdueReminderPaused()&&o4.dueDate<todayStr()&&!isKeepDailyTask(o4.task)))nudgeModal(o4)}
+  else if(act==="nudge"){if(myRole()!=="employer")return;var o4=occById(occId);if(o4&&!isHelperOff(todayStr())&&!(overdueReminderPaused()&&o4.dueDate<todayStr()&&!isKeepDailyTask(o4.task)))nudgeModal(o4)}
   else if(act==="deleteocc"){
     if(myRole()!=="employer")return;
     var oDel=occById(occId);
@@ -6337,10 +6664,12 @@ document.addEventListener("click",function(e){
   else if(act==="restoreocc"){
     if(restoreOccurrence(occId)){toast(t("restoreOccToast"));mutate()}
   }
+  else if(act==="daymark"){toggleDayMark(v,el.getAttribute("data-date")||view.date)}
   else if(act==="addevent"){eventModal()}
   else if(act==="delevent"){
     var evDel=state.events.filter(function(x){return x.id===v})[0];
-    if(!evDel||(myRole()!=="employer"&&evDel.by!==me))return;
+    if(!evDel||(myRole()!=="employer"&&
+      (evDel.by!==me||["tempholiday","helperoff","helperhalf"].indexOf(evDel.type)>=0)))return;
     confirmModal(t("confirmDelEvent"),function(){
       audit("event_del",evDel.title+" "+evDel.date);
       tombstone("events",v);
