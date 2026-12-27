@@ -718,6 +718,25 @@ function isWeekend(ds){var d=parseDate(ds).getDay();return d===0||d===6}
    first in isRestDay below. Every other statutory holiday and
    weekend is unchanged. */
 function isCny2027LabelOnly(ds){return ds>="2027-02-04"&&ds<="2027-02-10"}
+/* Bella's pre-marked full days off (Linda, 2026-12-27): five days
+   2027-01-30, 01-31, 02-04, 02-05, 02-06 are 外勞放假全天.
+   seedHelperOffDays (below) plants them as ordinary helperoff
+   events with fixed ids, so they behave exactly like an
+   employer-marked Bella 休整天: nothing at all is scheduled that
+   day (not even d8 整理床鋪和馬桶清洗, no daily / periodic work,
+   no dinner photo), no reminders, never overdue, and periodic
+   work shifts / moves early under the unified rest-day rule.
+   02-04..02-06 fall inside the Lunar New Year work-as-usual
+   stretch, but the full day off overrides it (isHelperOff is
+   checked first in isRestDay); work-as-usual resumes 02-07.
+   Fixed ids + seeding after every cloud merge mean a stale copy
+   can never wash the marks away; if the employer deliberately
+   cancels one in the calendar, its tombstone keeps it cancelled. */
+var HELPER_OFF_SEED_DATES=["2027-01-30","2027-01-31",
+  "2027-02-04","2027-02-05","2027-02-06"];
+function isSeededHelperOffDay(ds){
+  return HELPER_OFF_SEED_DATES.indexOf(ds)>=0&&isHelperOff(ds);
+}
 /* Family-away period (Linda, 2026-12-27): 2027-01-28 to 2027-02-10
    the whole family incl. the children is out of Taiwan; Bella works
    alone at home. In this window only:
@@ -955,6 +974,7 @@ function freqTagBiHtml(task){
    / temporary holiday / Bella full day off) -> effective date, with
    the long-holiday early wording when it moved before the stretch. */
 function restReasonText(ds){
+  if(isSeededHelperOffDay(ds))return t("helperOffSeedShort");
   if(isHelperOff(ds))return t("helperOffShort");
   if(isTempHoliday(ds))return t("tempHolidayShort");
   if(holidayOn(ds)&&!isCny2027LabelOnly(ds))return holidayShortName(ds);
@@ -1235,9 +1255,9 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  empTodoManageTitle:"🧹 今天待辦管理（雇主刪除）",empTodoManageNote:"臨時假日或今天不需要做時，雇主可以逐項刪除，或一鍵清除目前待辦（含逾期）。刪的是當天／該次，不刪整個任務，之後照常排；「整理床鋪和馬桶清洗」每天 1 項、不用照片，永遠保留、不能刪。刪除會同步給幫手，她那邊不用做、也不算逾期。",
  holidayCleanupTitle:"🎌 {date} {name}・假日清理",holidayAutoNote:"今天是台灣法定假日，已自動比照週末規則：每日工作只保留「整理床鋪和馬桶清洗」1 項（不用照片），其他當天每日工作不排；今天的每週工作不跳過，自動順延到下一個工作日做。不算逾期、提醒暫停，不用再逐項刪。若還有之前的逾期待辦想一併清掉，可在下面一鍵刪除（含逾期，保留該 1 項）。",
  holidayNote:"台灣法定假日：比照週末，每日工作只排「整理床鋪和馬桶清洗」1 項（不用照片），其他每日工作不排；今天的週期性工作不跳過，順延到下一個工作日 {next} 做，長假（順延超過 3 天）改提前到假前的最後工作日做。不算逾期、提醒暫停。",
- cnyWorkNote:"過年假期標註保留，但春節 2/4–2/10 全部 7 天工作照平日安排（包括週六、週日）：每日／每週／定期工作照常排，不順延、不提前，提醒照常（雇主另標臨時假期或 Bella 休整天時除外；1/28–2/10 全家離台期間的晚餐與床鋪例外見 ✈️ 全家離台標示）。",
+ cnyWorkNote:"過年假期標註保留，春節 2/4–2/10 工作照平日安排（包括週六、週日）：每日／每週／定期工作照常排，不順延、不提前，提醒照常。例外：2/4、2/5、2/6 是外勞放假全天（Bella 休整天），這 3 天不排任何工作，定期工作順延到下一個工作日；2/7 起恢復照平日排。1/28–2/10 全家離台期間的晚餐與床鋪例外見 ✈️ 全家離台標示。",
   awayShort:"全家離台",awayLegend:"全家離台期間",
-  awayNote:"✈️ 全家離台期間（1/28–2/10，Bella 一人留台工作）：小朋友晚餐不排、不提醒 16:30、不算逾期，2/11 起恢復；床鋪沒人睡，不用按原規則頻繁整理——大人床鋪清理 2/7 前完成一次、小孩床鋪清理 2/10 前完成一次即可（期間任一工作日可提前做，截止日前不算逾期、不催促）；每日「整理床鋪和馬桶清洗」床鋪不用整理、只需馬桶清洗；其他工作照常（春節 2/4–2/10 照平日排）。",
+  awayNote:"✈️ 全家離台期間（1/28–2/10，Bella 一人留台工作）：小朋友晚餐不排、不提醒 16:30、不算逾期，2/11 起恢復；床鋪沒人睡，不用按原規則頻繁整理——大人床鋪清理 2/7 前完成一次、小孩床鋪清理 2/10 前完成一次即可（期間任一工作日可提前做，截止日前不算逾期、不催促）；每日「整理床鋪和馬桶清洗」床鋪不用整理、只需馬桶清洗；其他工作照常（春節 2/4–2/10 照平日排）。另外 1/30、1/31、2/4、2/5、2/6 共 5 天是外勞放假全天，當天不排任何工作（包括整理床鋪和馬桶清洗），不提醒、不算逾期，定期工作順延到下一個工作日。",
   awayDeadlineTag:"✈️ 全家離台期間・{date} 前完成一次即可",
   awayKeepTag:"✈️ 全家離台期間・床鋪不用整理，只需馬桶清洗",
   awayKeepDetail:"全家離台期間（1/28–2/10）：床鋪沒人睡、不用整理，今天只需馬桶清洗；不用照片，直接勾選。",
@@ -1250,7 +1270,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  deletedTodaySec:"今天已刪除的待辦（雇主可還原）",restoreOcc:"↩️ 還原這一次",restoreOccToast:"↩️ 已還原這一次待辦",
  keepDailyTag:"🔒 每天保留・不用照片",keepDailyDone:"今天已完成",keepDailyPending:"今天還沒完成（不用照片，直接勾選）",
  viewTodayKeep:"查看今天（只剩保留項）",dueTodayTag:"今天",overdueTagShort:"逾期",
- holidayGuideTitle:"🎌 台灣法定假日（2026–2027）",holidayGuideNote:"內建台灣法定休假日表（2026–2027 年，含補假；跨年含 2027/12/31 補假與 2028/1/1），不是即時同步。假日比照週末：每日工作只排「整理床鋪和馬桶清洗」1 項、不用照片，其他每日工作不排；每週工作碰到法定假日不跳過，自動順延到下一個工作日做（例如 2026/12/25 週五行憲紀念日的換枕頭套順延到 12/28 週一、2027/1/1 週五順延到 1/4 週一；長假順延撞到下週同一項時合併只做一次、不重複），順延期間不算逾期、提醒暫停。週期性工作（每週／每兩週／每月）到期日碰到週末、法定假日、雇主在日曆標記的臨時假期或 Bella 休整天，規則統一：順延 3 天以內到下一個工作日（差幾天沒關係、大概每兩週／每月的意思），順延超過 3 天的長假改提前到假前的最後工作日做（前一個工作日起就顯示可執行，卡片和日曆標示原因），頻率不變、不因順延重新計算、不重複出現，自順延／提前日未做才算逾期。雇主在日曆點選日期可標記／取消臨時假期、Bella 休整天（所有工作跳開，包括整理床鋪和馬桶清洗，提醒全停）與 Bella 休半天（只標註、不調整排程），標記同步給幫手，幫手只能看不能改。2026、2027 年台灣只補假、不補班，沒有補行上班日；若之後有補班日，程式會照工作日排。例外：2027 年春節 2/4–2/10 日曆保留過年假期標註，但全部 7 天工作照平日安排——包括 2/6 週六、2/7 週日也照一般工作日排每日／每週／定期全部工作，不按週末／假日規則，不順延、不提前。雇主另標臨時假期或 Bella 休整天仍可覆蓋。",
+ holidayGuideTitle:"🎌 台灣法定假日（2026–2027）",holidayGuideNote:"內建台灣法定休假日表（2026–2027 年，含補假；跨年含 2027/12/31 補假與 2028/1/1），不是即時同步。假日比照週末：每日工作只排「整理床鋪和馬桶清洗」1 項、不用照片，其他每日工作不排；每週工作碰到法定假日不跳過，自動順延到下一個工作日做（例如 2026/12/25 週五行憲紀念日的換枕頭套順延到 12/28 週一、2027/1/1 週五順延到 1/4 週一；長假順延撞到下週同一項時合併只做一次、不重複），順延期間不算逾期、提醒暫停。週期性工作（每週／每兩週／每月）到期日碰到週末、法定假日、雇主在日曆標記的臨時假期或 Bella 休整天，規則統一：順延 3 天以內到下一個工作日（差幾天沒關係、大概每兩週／每月的意思），順延超過 3 天的長假改提前到假前的最後工作日做（前一個工作日起就顯示可執行，卡片和日曆標示原因），頻率不變、不因順延重新計算、不重複出現，自順延／提前日未做才算逾期。雇主在日曆點選日期可標記／取消臨時假期、Bella 休整天（所有工作跳開，包括整理床鋪和馬桶清洗，提醒全停）與 Bella 休半天（只標註、不調整排程），標記同步給幫手，幫手只能看不能改。2026、2027 年台灣只補假、不補班，沒有補行上班日；若之後有補班日，程式會照工作日排。例外：2027 年春節 2/4–2/10 日曆保留過年假期標註，但全部 7 天工作照平日安排——包括 2/6 週六、2/7 週日也照一般工作日排每日／每週／定期全部工作，不按週末／假日規則，不順延、不提前。雇主另標臨時假期或 Bella 休整天仍可覆蓋。已預先標註外勞放假全天共 5 天：2027/1/30、1/31、2/4、2/5、2/6，等同 Bella 休整天——當天不排任何工作（包括整理床鋪和馬桶清洗、每日工作、定期工作與晚餐拍照），不提醒、不算逾期，定期工作依休整天規則順延／提前；其中 2/4–2/6 雖在春節照平日排期間，仍以放假為準，2/7 起恢復春節照平日排。",
  holidayYear:"{y} 年台灣法定假日",substituteTag:"補假",noMakeupNote:"2026–2027 年無補班日（只補假、不補班）",
  weeklyShiftTag:"🎌 {from} {name}假日順延 → {to}",weeklyShiftMerged:"與本週合併，只做一次",weeklyShiftLegend:"每週工作假日順延",weeklyShiftNote:"原定 {from}（{name}）是台灣法定假日，這項每週工作順延到下一個工作日 {to} 做，不跳過、不算逾期。",
  shiftTag:"🎌 {from} {reason}順延 → {to}",shiftEarlyTag:"🎌 {from} {reason}長假提前 → {to}（順延到 {after} 太久）",
@@ -1266,9 +1286,11 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  tempHolidayNote:"臨時假期：比照法定假日，每日工作只排「整理床鋪和馬桶清洗」1 項（不用照片），其他每日工作不排；週期性工作順延到下一個工作日，長假（順延超過 3 天）改提前到假前的最後工作日做。不算逾期、提醒暫停。",
  tempCleanupTitle:"🎌 {date} 臨時假期・假日清理",tempAutoNote:"今天是雇主標記的臨時假期，已自動比照法定假日：每日工作只保留「整理床鋪和馬桶清洗」1 項（不用照片），其他當天每日工作不排；週期性工作順延到下一個工作日，長假改提前做。不算逾期、提醒暫停，不用再逐項刪。若還有之前的逾期待辦想一併清掉，可在下面一鍵刪除（含逾期，保留該 1 項）。",
  helperOffNote:"🌴 Bella 休整天：今天所有工作都跳開，包括「整理床鋪和馬桶清洗」也不排；不算逾期、提醒全停。週期性工作順延到下一個工作日，長假（順延超過 3 天）改提前到假前的最後工作日做。",
+ helperOffSeedShort:"外勞放假全天",
+ helperOffSeedNote:"🌴 外勞放假全天（Bella 休整天）：今天不排任何工作，包括「整理床鋪和馬桶清洗」、每日工作、定期工作與晚餐拍照都不排；不提醒、不算逾期。週期性工作順延到下一個工作日，長假（順延超過 3 天）改提前到假前的最後工作日做。已預先標註共 5 天：2027/1/30、1/31、2/4、2/5、2/6；2/4–2/6 雖在春節照平日排期間，仍以放假為準，2/7 起恢復照平日排。",
  helperOffTitle:"🌴 {date} Bella 休整天",helperOffNone:"今天 Bella 休整天，沒有任何工作，也不用刪除待辦。",
  helperHalfNote:"🌗 Bella 休半天：只作標註，當天工作照常排、不用調整。",
- legendTemp:"臨時假期",legendOff:"Bella 休整天",legendHalf:"Bella 休半天（不調整）",
+ legendTemp:"臨時假期",legendOff:"Bella 休整天／外勞放假全天",legendHalf:"Bella 休半天（不調整）",
  eventTempTitle:"臨時假期",eventOffTitle:"Bella 休整天",eventHalfTitle:"Bella 休半天",
  weekdays:["週日","週一","週二","週三","週四","週五","週六"],
  dowShort:["日","一","二","三","四","五","六"],
@@ -1517,9 +1539,9 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  empTodoManageTitle:"🧹 Kelola tugas hari ini (majikan menghapus)",empTodoManageNote:"Saat libur mendadak atau hari ini tidak perlu dikerjakan, majikan bisa menghapus satu per satu atau membersihkan semua tugas saat ini sekaligus (termasuk yang terlambat). Yang dihapus hanya hari/kali itu, bukan seluruh tugas; jadwal berikutnya tetap. “Rapikan tempat tidur dan bersihkan toilet” satu setiap hari, tanpa foto, selalu tetap dan tidak bisa dihapus. Penghapusan tersinkron ke pembantu: dia tidak perlu mengerjakan dan tidak dihitung terlambat.",
  holidayCleanupTitle:"🎌 {date} {name}・Pembersihan hari libur",holidayAutoNote:"Hari ini hari libur resmi Taiwan dan sudah otomatis seperti akhir pekan: tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas (tanpa foto), tugas harian lain hari ini tidak dijadwalkan; tugas mingguan hari ini tidak dilewati, otomatis digeser ke hari kerja berikutnya. Tidak dihitung terlambat, pengingat berhenti, tidak perlu dihapus satu per satu. Jika masih ada tugas terlambat sebelumnya yang ingin dibersihkan, hapus sekaligus di bawah (termasuk terlambat, tugas tetap dipertahankan).",
  holidayNote:"Hari libur resmi Taiwan: seperti akhir pekan, tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas (tanpa foto), tugas harian lain tidak dijadwalkan; pekerjaan berkala hari ini tidak dilewati, digeser ke hari kerja berikutnya {next}, atau dimajukan ke hari kerja terakhir sebelum libur bila liburnya panjang (geser lebih dari 3 hari). Tidak dihitung terlambat, pengingat berhenti.",
- cnyWorkNote:"Label libur Imlek tetap ditampilkan, tetapi selama Imlek 4–10/2 ketujuh hari dijadwalkan seperti hari kerja biasa (termasuk Sabtu dan Minggu): tugas harian / mingguan / berkala tetap seperti biasa, tidak digeser dan tidak dimajukan, pengingat seperti biasa (kecuali majikan menandai libur sementara atau Bella libur sehari penuh; pengecualian makan malam dan tempat tidur selama keluarga di luar negeri 28/1–10/2 lihat tanda ✈️ Keluarga di luar negeri).",
+ cnyWorkNote:"Label libur Imlek tetap ditampilkan, dan selama Imlek 4–10/2 pekerjaan dijadwalkan seperti hari kerja biasa (termasuk Sabtu dan Minggu): tugas harian / mingguan / berkala tetap seperti biasa, tidak digeser dan tidak dimajukan, pengingat seperti biasa. Pengecualian: 4/2, 5/2, 6/2 adalah hari libur sehari penuh pekerja (Bella libur sehari penuh), ketiga hari itu tidak ada pekerjaan apa pun dan pekerjaan berkala digeser ke hari kerja berikutnya; mulai 7/2 kembali seperti hari kerja biasa. Pengecualian makan malam dan tempat tidur selama keluarga di luar negeri 28/1–10/2 lihat tanda ✈️ Keluarga di luar negeri.",
   awayShort:"Keluarga di luar negeri",awayLegend:"Keluarga di luar negeri",
-  awayNote:"✈️ Keluarga di luar negeri (28/1–10/2, Bella bekerja sendiri di Taiwan): makan malam anak tidak dijadwalkan, tidak ada pengingat 16:30, tidak dihitung terlambat, mulai lagi 11/2; tempat tidur tidak dipakai, tidak perlu dirapikan sesering biasanya — pembersihan tempat tidur dewasa cukup sekali sebelum 7/2 dan tempat tidur anak cukup sekali sebelum 10/2 (boleh dikerjakan lebih awal pada hari kerja mana pun dalam periode ini; sebelum batas waktu tidak dihitung terlambat dan tidak diingatkan); tugas harian “rapikan tempat tidur dan bersihkan toilet” — tempat tidur tidak perlu dirapikan, cukup bersihkan toilet; pekerjaan lain tetap seperti biasa (Imlek 4–10/2 seperti hari kerja).",
+  awayNote:"✈️ Keluarga di luar negeri (28/1–10/2, Bella bekerja sendiri di Taiwan): makan malam anak tidak dijadwalkan, tidak ada pengingat 16:30, tidak dihitung terlambat, mulai lagi 11/2; tempat tidur tidak dipakai, tidak perlu dirapikan sesering biasanya — pembersihan tempat tidur dewasa cukup sekali sebelum 7/2 dan tempat tidur anak cukup sekali sebelum 10/2 (boleh dikerjakan lebih awal pada hari kerja mana pun dalam periode ini; sebelum batas waktu tidak dihitung terlambat dan tidak diingatkan); tugas harian “rapikan tempat tidur dan bersihkan toilet” — tempat tidur tidak perlu dirapikan, cukup bersihkan toilet; pekerjaan lain tetap seperti biasa (Imlek 4–10/2 seperti hari kerja). Selain itu 30/1, 31/1, 4/2, 5/2, 6/2 (total 5 hari) adalah hari libur sehari penuh pekerja: hari itu tidak ada pekerjaan apa pun (termasuk rapikan tempat tidur & bersihkan toilet), tidak ada pengingat, tidak dihitung terlambat, dan pekerjaan berkala digeser ke hari kerja berikutnya.",
   awayDeadlineTag:"✈️ Keluarga di luar negeri · cukup sekali sebelum {date}",
   awayKeepTag:"✈️ Keluarga di luar negeri · tempat tidur tidak perlu dirapikan, cukup bersihkan toilet",
   awayKeepDetail:"Selama keluarga di luar negeri (28/1–10/2): tempat tidur tidak dipakai dan tidak perlu dirapikan; hari ini cukup bersihkan toilet. Tanpa foto, langsung centang.",
@@ -1532,7 +1554,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  deletedTodaySec:"Tugas yang dihapus hari ini (majikan bisa memulihkan)",restoreOcc:"↩️ Pulihkan kali ini",restoreOccToast:"↩️ Tugas kali ini sudah dipulihkan",
  keepDailyTag:"🔒 Tetap setiap hari・tanpa foto",keepDailyDone:"Hari ini sudah selesai",keepDailyPending:"Hari ini belum selesai (tanpa foto, langsung centang)",
  viewTodayKeep:"Lihat hari ini (hanya tugas tetap)",dueTodayTag:"Hari ini",overdueTagShort:"Terlambat",
- holidayGuideTitle:"🎌 Hari libur resmi Taiwan (2026–2027)",holidayGuideNote:"Tabel hari libur resmi Taiwan bawaan (2026–2027, termasuk libur pengganti; lintas tahun termasuk pengganti 31/12/2027 dan 1/1/2028), bukan sinkronisasi langsung. Hari libur seperti akhir pekan: tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas tanpa foto, tugas harian lain tidak dijadwalkan; tugas mingguan yang jatuh pada hari libur resmi tidak dilewati, otomatis digeser ke hari kerja berikutnya (mis. ganti sarung bantal Jumat 25/12/2026 Hari Konstitusi digeser ke Senin 28/12, Jumat 1/1/2027 digeser ke Senin 4/1; jika libur panjang membuat geseran bertabrakan dengan tugas yang sama minggu berikutnya, digabung dan dikerjakan sekali, tidak dobel), selama digeser tidak dihitung terlambat dan pengingat berhenti. Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh tempo pada akhir pekan, hari libur resmi, libur sementara yang ditandai majikan di kalender, atau Bella libur sehari penuh memakai aturan yang sama: digeser ke hari kerja berikutnya bila gesernya 3 hari atau kurang (beda beberapa hari tidak apa-apa, maksudnya kira-kira setiap 2 minggu / setiap bulan); bila liburnya panjang dan gesernya lebih dari 3 hari, dimajukan ke hari kerja terakhir sebelum libur (ditampilkan boleh dikerjakan mulai hari kerja sebelumnya, kartu dan kalender menandai alasannya); frekuensi tidak berubah, tidak dihitung ulang karena geseran, tidak dobel, dan baru dihitung terlambat jika belum dikerjakan sejak tanggal geser/maju itu. Majikan memilih tanggal di kalender untuk menandai/membatalkan libur sementara, Bella libur sehari penuh (semua pekerjaan dilewati termasuk rapikan tempat tidur & toilet, semua pengingat berhenti), dan Bella libur setengah hari (hanya tanda, jadwal tidak berubah); tanda tersinkron ke pembantu dan pembantu hanya bisa melihat. Tahun 2026 dan 2027 Taiwan hanya libur pengganti, tanpa hari kerja pengganti; jika nanti ada hari kerja pengganti, program menjadwalkannya seperti hari kerja. Pengecualian: Imlek 2027 tanggal 4–10/2 label libur tetap ditampilkan di kalender, tetapi ketujuh hari dijadwalkan seperti hari biasa — termasuk Sabtu 6/2 dan Minggu 7/2 juga seperti hari kerja biasa (semua tugas harian / mingguan / berkala, tidak mengikuti aturan akhir pekan/libur, tidak digeser dan tidak dimajukan). Tanda libur sementara atau Bella libur sehari penuh dari majikan tetap bisa menimpa aturan ini.",
+ holidayGuideTitle:"🎌 Hari libur resmi Taiwan (2026–2027)",holidayGuideNote:"Tabel hari libur resmi Taiwan bawaan (2026–2027, termasuk libur pengganti; lintas tahun termasuk pengganti 31/12/2027 dan 1/1/2028), bukan sinkronisasi langsung. Hari libur seperti akhir pekan: tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas tanpa foto, tugas harian lain tidak dijadwalkan; tugas mingguan yang jatuh pada hari libur resmi tidak dilewati, otomatis digeser ke hari kerja berikutnya (mis. ganti sarung bantal Jumat 25/12/2026 Hari Konstitusi digeser ke Senin 28/12, Jumat 1/1/2027 digeser ke Senin 4/1; jika libur panjang membuat geseran bertabrakan dengan tugas yang sama minggu berikutnya, digabung dan dikerjakan sekali, tidak dobel), selama digeser tidak dihitung terlambat dan pengingat berhenti. Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh tempo pada akhir pekan, hari libur resmi, libur sementara yang ditandai majikan di kalender, atau Bella libur sehari penuh memakai aturan yang sama: digeser ke hari kerja berikutnya bila gesernya 3 hari atau kurang (beda beberapa hari tidak apa-apa, maksudnya kira-kira setiap 2 minggu / setiap bulan); bila liburnya panjang dan gesernya lebih dari 3 hari, dimajukan ke hari kerja terakhir sebelum libur (ditampilkan boleh dikerjakan mulai hari kerja sebelumnya, kartu dan kalender menandai alasannya); frekuensi tidak berubah, tidak dihitung ulang karena geseran, tidak dobel, dan baru dihitung terlambat jika belum dikerjakan sejak tanggal geser/maju itu. Majikan memilih tanggal di kalender untuk menandai/membatalkan libur sementara, Bella libur sehari penuh (semua pekerjaan dilewati termasuk rapikan tempat tidur & toilet, semua pengingat berhenti), dan Bella libur setengah hari (hanya tanda, jadwal tidak berubah); tanda tersinkron ke pembantu dan pembantu hanya bisa melihat. Tahun 2026 dan 2027 Taiwan hanya libur pengganti, tanpa hari kerja pengganti; jika nanti ada hari kerja pengganti, program menjadwalkannya seperti hari kerja. Pengecualian: Imlek 2027 tanggal 4–10/2 label libur tetap ditampilkan di kalender, tetapi ketujuh hari dijadwalkan seperti hari biasa — termasuk Sabtu 6/2 dan Minggu 7/2 juga seperti hari kerja biasa (semua tugas harian / mingguan / berkala, tidak mengikuti aturan akhir pekan/libur, tidak digeser dan tidak dimajukan). Tanda libur sementara atau Bella libur sehari penuh dari majikan tetap bisa menimpa aturan ini. Hari libur sehari penuh pekerja sudah ditandai di muka, total 5 hari: 30/1, 31/1, 4/2, 5/2, 6/2/2027, sama seperti Bella libur sehari penuh — hari itu tidak ada pekerjaan apa pun (termasuk rapikan tempat tidur & bersihkan toilet, tugas harian, pekerjaan berkala, dan foto makan malam), tidak ada pengingat, tidak dihitung terlambat, dan pekerjaan berkala digeser/dimajukan menurut aturan libur sehari penuh; 4–6/2 tetap libur walaupun berada dalam masa Imlek seperti hari kerja, dan mulai 7/2 kembali seperti hari kerja biasa.",
  holidayYear:"Hari libur resmi Taiwan {y}",substituteTag:"Libur pengganti",noMakeupNote:"2026–2027 tidak ada hari kerja pengganti (hanya libur pengganti)",
  weeklyShiftTag:"🎌 Digeser dari {from} ({name}) → {to}",weeklyShiftMerged:"digabung dengan minggu ini, dikerjakan sekali",weeklyShiftLegend:"Tugas mingguan digeser dari hari libur",weeklyShiftNote:"Semula {from} ({name}) adalah hari libur resmi Taiwan, jadi tugas mingguan ini digeser ke hari kerja berikutnya {to}; tidak dilewati dan tidak dihitung terlambat.",
  shiftTag:"🎌 Digeser dari {from} ({reason}) → {to}",shiftEarlyTag:"🎌 Dimajukan dari {from} ({reason}, libur panjang) → {to} (digeser ke {after} terlalu lama)",
@@ -1548,9 +1570,11 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  tempHolidayNote:"Libur sementara: seperti hari libur resmi, tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas (tanpa foto), tugas harian lain tidak dijadwalkan; pekerjaan berkala digeser ke hari kerja berikutnya, atau dimajukan ke hari kerja terakhir sebelum libur bila liburnya panjang (geser lebih dari 3 hari). Tidak dihitung terlambat, pengingat berhenti.",
  tempCleanupTitle:"🎌 {date} Libur sementara・Pembersihan hari libur",tempAutoNote:"Hari ini libur sementara yang ditandai majikan dan sudah otomatis seperti hari libur resmi: tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas (tanpa foto), tugas harian lain tidak dijadwalkan; pekerjaan berkala digeser ke hari kerja berikutnya atau dimajukan bila liburnya panjang. Tidak dihitung terlambat, pengingat berhenti. Jika masih ada tugas terlambat sebelumnya yang ingin dibersihkan, hapus sekaligus di bawah (termasuk terlambat, tugas tetap dipertahankan).",
  helperOffNote:"🌴 Bella libur sehari penuh: hari ini semua pekerjaan dilewati, termasuk “Rapikan tempat tidur dan bersihkan toilet” juga tidak dijadwalkan; tidak dihitung terlambat dan semua pengingat berhenti. Pekerjaan berkala digeser ke hari kerja berikutnya, atau dimajukan ke hari kerja terakhir sebelum libur bila liburnya panjang (geser lebih dari 3 hari).",
+ helperOffSeedShort:"Pekerja libur sehari penuh",
+ helperOffSeedNote:"🌴 Pekerja libur sehari penuh (Bella libur sehari penuh): hari ini tidak ada pekerjaan apa pun, termasuk “Rapikan tempat tidur dan bersihkan toilet”, tugas harian, pekerjaan berkala, dan foto makan malam; tidak ada pengingat dan tidak dihitung terlambat. Pekerjaan berkala digeser ke hari kerja berikutnya, atau dimajukan ke hari kerja terakhir sebelum libur bila liburnya panjang (geser lebih dari 3 hari). Sudah ditandai di muka total 5 hari: 30/1, 31/1, 4/2, 5/2, 6/2/2027; 4–6/2 tetap libur walaupun masa Imlek seperti hari kerja, mulai 7/2 kembali seperti hari kerja biasa.",
  helperOffTitle:"🌴 {date} Bella libur sehari penuh",helperOffNone:"Hari ini Bella libur sehari penuh, tidak ada pekerjaan apa pun dan tidak perlu menghapus tugas.",
  helperHalfNote:"🌗 Bella libur setengah hari: hanya tanda, pekerjaan hari itu tetap dijadwalkan seperti biasa.",
- legendTemp:"Libur sementara",legendOff:"Bella libur sehari penuh",legendHalf:"Bella libur setengah hari (jadwal tetap)",
+ legendTemp:"Libur sementara",legendOff:"Bella / pekerja libur sehari penuh",legendHalf:"Bella libur setengah hari (jadwal tetap)",
  eventTempTitle:"Libur sementara",eventOffTitle:"Bella libur sehari penuh",eventHalfTitle:"Bella libur setengah hari",
  weekdays:["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],
  dowShort:["Min","Sen","Sel","Rab","Kam","Jum","Sab"],
@@ -1994,6 +2018,32 @@ function seedHistory(st){
     });
   });
   if(seedLeaveRecords(st))added=true;
+  if(seedHelperOffDays(st))added=true;
+  return added;
+}
+/* Bella's five pre-marked full days off (see HELPER_OFF_SEED_DATES):
+   planted as helperoff events with fixed ids, one per day so the
+   employer can still cancel a single day in the calendar (the
+   tombstone then keeps it cancelled and seeding never resurrects
+   it). A day the employer already marked by hand is left as is —
+   no duplicate mark to confuse cancelling. */
+function seedHelperOffDays(st){
+  if(!Array.isArray(st.events))st.events=[];
+  var gone=(st.deleted&&st.deleted.events)||[];
+  var added=false;
+  HELPER_OFF_SEED_DATES.forEach(function(ds){
+    var id="helperoff-"+ds;
+    if(gone.indexOf(id)>=0)return;
+    var covered=st.events.some(function(e){
+      return e.type==="helperoff"&&ds>=e.date&&ds<=(e.endDate||e.date)});
+    if(covered)return;
+    st.events.push({id:id,title:"外勞放假全天",date:ds,endDate:null,
+      type:"helperoff",by:"history",
+      createdAt:"2026-12-27T12:00:00.000Z",
+      updatedAt:"2026-12-27T12:00:00.000Z"});
+    added=true;
+  });
+  if(added)clearDayMarkCache();
   return added;
 }
 function defaultState(){
@@ -4803,8 +4853,19 @@ function dayHtml(dateStr){
     h+='<div class="banner info">✈️<span>'+awayNoteBiHtml()+'</span></div>';
   var hol=holidayOn(dateStr);
   if(isHelperOff(dateStr)){
-    h+='<div class="banner info">🌴<span><b>'+niceDate(dateStr)+" "+t("helperOffShort")+'</b><br>'+
-      t("helperOffNote")+'</span></div>';
+    if(isSeededHelperOffDay(dateStr)){
+      /* pre-marked 外勞放假全天: bilingual title + note, and the
+         statutory-holiday label (2/4-2/6) stays visible too */
+      h+='<div class="banner info">🌴<span><b>'+niceDate(dateStr)+" "+
+        esc(I18N.zh.helperOffSeedShort)+" · "+
+        esc(I18N.id.helperOffSeedShort)+'</b>'+
+        (hol?'<br>🎌 '+esc(holidayName(dateStr)):"")+'<br>'+
+        esc(I18N.zh.helperOffSeedNote)+'<br>'+
+        esc(I18N.id.helperOffSeedNote)+'</span></div>';
+    }else{
+      h+='<div class="banner info">🌴<span><b>'+niceDate(dateStr)+" "+t("helperOffShort")+'</b><br>'+
+        t("helperOffNote")+'</span></div>';
+    }
   }
   else if(isTempHoliday(dateStr)){
     h+='<div class="banner info">🎌<span><b>'+niceDate(dateStr)+" "+t("tempHolidayShort")+'</b><br>'+
@@ -5098,7 +5159,9 @@ function calHtml(){
     var aria=[niceDate(ds)];
     if(holCell)aria.push(holidayName(ds));
     if(tempCell)aria.push(t("tempHolidayShort"));
-    if(offCell)aria.push(t("helperOffShort"));
+    if(offCell)aria.push(isSeededHelperOffDay(ds)
+      ?I18N.zh.helperOffSeedShort+" · "+I18N.id.helperOffSeedShort
+      :t("helperOffShort"));
     if(halfCell)aria.push(t("helperHalfShort"));
     if(awayCell)aria.push(I18N.zh.awayShort+" · "+I18N.id.awayShort);
     h+='<button class="day'+(c.other?" other":"")+(ds===td?" today":"")+(ds===view.date&&!c.other?" sel":"")+(ev.length?" leave":"")+(awayCell?" awaycell":"")+(holCell?" holiday":"")+(tempCell?" temphol":"")+(offCell?" helperoff":"")+(makeupCell?" makeup":"")+'" data-act="pickday" data-v="'+ds+'"'+
@@ -5106,7 +5169,9 @@ function calHtml(){
        '<span class="dn">'+c.d+'</span>'+
        (holCell?'<div class="hol">🎌 '+esc(holidayShortName(ds))+'</div>':"")+
        (tempCell?'<div class="tm">🎌 '+esc(t("tempHolidayShort"))+'</div>':"")+
-       (offCell?'<div class="off">🌴 '+esc(t("helperOffShort"))+'</div>':"")+
+       (offCell?'<div class="off">🌴 '+esc(isSeededHelperOffDay(ds)
+         ?I18N.zh.helperOffSeedShort+" · "+I18N.id.helperOffSeedShort
+         :t("helperOffShort"))+'</div>':"")+
        (halfCell?'<div class="half">🌗 '+esc(t("helperHalfShort"))+'</div>':"")+
        (awayCell?'<div class="away">✈️ '+esc(I18N.zh.awayShort)+" · "+esc(I18N.id.awayShort)+'</div>':"")+
        (shiftCell?'<div class="shift">🎌→ '+esc(t("shiftLegend"))+'</div>':"")+
@@ -5385,7 +5450,9 @@ function todoHtml(){
   h+='<div class="actions" style="margin:0 0 10px"><button class="abtn primary" data-act="addevent">'+t("addEvent")+'</button></div>';
   if(evs.length)h+='<div class="list">'+evs.map(function(e){
     var markTitle=e.type==="tempholiday"?"🎌 "+t("eventTempTitle")
-      :e.type==="helperoff"?"🌴 "+t("eventOffTitle")
+      :e.type==="helperoff"?"🌴 "+(isSeededHelperOffDay(e.date)
+        ?esc(I18N.zh.helperOffSeedShort)+" · "+esc(I18N.id.helperOffSeedShort)
+        :t("eventOffTitle"))
       :e.type==="helperhalf"?"🌗 "+t("eventHalfTitle"):null;
     return '<div class="rowcard"><div class="ttl">'+(markTitle||((e.type==="leave"?"🌴":"⭐")+" "+userTextHtml(e.title)))+'</div>'+
       '<div class="meta">'+niceDateFull(e.date)+(e.endDate&&e.endDate!==e.date?" → "+niceDate(e.endDate):"")+
