@@ -641,7 +641,7 @@ var TASKS=[
  {id:"d5",cat:"daily",weekdays:[1,2,3,4,5],icon:"🪟",zh:"擦門框與窗台灰塵",idn:"Lap debu di kusen pintu dan ambang jendela"},
  {id:"d6",cat:"daily",weekdays:[1,2,3,4,5],icon:"🗄️",zh:"整理各櫃子擺放",idn:"Rapikan isi lemari-lemari",dzh:"放藥的、放電池的、放清潔用品的櫃子",did:"Lemari obat, baterai, dan perlengkapan kebersihan"},
  {id:"d7",cat:"daily",weekdays:[1,2,3,4,5],icon:"🍳",photo:"meal",afterReq:true,zh:"給小朋友做晚餐",idn:"Masak makan malam untuk anak-anak",dzh:"工作日固定，週末與台灣法定假日不排（補班日照工作日排）；晚餐照片必填，列入 16:30 提醒清單。16:30 是提醒時間、不是截止，沒趕上也可以遲傳／補傳；當天沒完成就是未完成狀態。",did:"Tetap pada hari kerja; akhir pekan dan hari libur resmi Taiwan tidak dijadwalkan (hari kerja pengganti dijadwalkan seperti hari kerja). Foto makan malam wajib dan masuk daftar pengingat 16:30. Pukul 16:30 adalah waktu pengingat, bukan batas akhir — boleh upload terlambat / menyusul. Jika tidak selesai hari itu, statusnya belum selesai."},
- {id:"d8",cat:"daily",weekdays:[0,1,2,3,4,5,6],start:"2026-12-25",keepDaily:true,noPhoto:true,icon:"🛏️",zh:"整理床鋪和馬桶清洗",idn:"Rapikan tempat tidur dan bersihkan toilet",dzh:"每天 1 項，工作日、週末、台灣法定假日都保留，獨立勾選；不用上傳照片，幫手直接點完成。雇主刪除當天其他待辦時，這一項不能刪。",did:"Satu tugas setiap hari, tetap ada pada hari kerja, akhir pekan, dan hari libur resmi Taiwan; dicentang tersendiri. Tidak perlu upload foto, langsung centang selesai. Saat majikan menghapus tugas lain hari itu, tugas ini tidak bisa dihapus."},
+ {id:"d8",cat:"daily",weekdays:[0,6],start:"2026-12-25",keepDaily:true,restOnly:true,noPhoto:true,icon:"🛏️",zh:"整理床鋪和馬桶清洗",idn:"Rapikan tempat tidur dan bersihkan toilet",dzh:"只在週末、台灣法定假日與臨時假期列出 1 項，獨立勾選；平日工作已包含整理床鋪與馬桶清洗，不重複列。不用上傳照片，幫手直接點完成。雇主刪除當天其他待辦時，這一項不能刪；Bella 休整天不排。",did:"Hanya 1 tugas pada akhir pekan, hari libur resmi Taiwan, dan libur sementara, dicentang tersendiri; pekerjaan hari kerja sudah termasuk rapikan tempat tidur dan bersihkan toilet, jadi tidak diulang pada hari kerja. Tidak perlu upload foto, langsung centang selesai. Saat majikan menghapus tugas lain hari itu, tugas ini tidak bisa dihapus; Bella libur sehari penuh tidak dijadwalkan."},
  {id:"w1",cat:"weekly",photo:"beforeafter",afterReq:true,weekday:1,icon:"🍽️",zh:"清潔廚房、微波爐、冰箱與地板",idn:"Bersihkan dapur, microwave, kulkas, dan lantai"},
  {id:"w2",cat:"weekly",photo:"beforeafter",afterReq:true,weekday:2,icon:"🛌",zh:"孩子換床單＋除螨：去掉舊床單 → 用除螨機在孩子床墊上吸螨蟲 → 換上乾淨床單；換大人枕頭套，清潔液拖地",idn:"Ganti seprai anak + anti-tungau: lepas seprai lama → vakum tungau di kasur anak dengan mesin anti-tungau → pasang seprai bersih; ganti sarung bantal dewasa, pel lantai dengan cairan pembersih",
    dzh:"除螨跟換床單同步做，不要隔著床單吸：先去掉舊床單，用除螨機（吸塵器配件，先用濕抹布擦刷頭）直接在孩子床墊上吸螨蟲，再換上乾淨床單；換枕頭套時一併吸所有枕頭。大人床墊等每兩週換成人床單時再同步除螨。",did:"Anti-tungau dikerjakan bersamaan dengan ganti seprai, jangan vakum di atas seprai: lepas seprai lama, vakum tungau langsung di kasur anak dengan mesin anti-tungau (aksesori vakum; lap kepala sikat dengan kain basah dulu), lalu pasang seprai bersih; saat ganti sarung bantal, vakum juga semua bantal. Kasur dewasa di-vakum anti-tungau saat ganti seprai dewasa setiap 2 minggu."},
@@ -673,7 +673,14 @@ var TASKMAP={}; TASKS.forEach(function(t){TASKMAP[t.id]=t});
    (helper half day) is display only and never changes scheduling.
    - On a rest day the daily work keeps only d8 整理床鋪和馬桶清洗,
      once, no photo — except Bella 休整天, when nothing at all is
-     scheduled, not even d8, and every reminder stops.
+     scheduled, not even d8, and every reminder stops. On an ordinary
+     workday d8 is NOT listed at all (Linda, 2026-12-28): weekday
+     daily work already covers bed-making and toilet cleaning, so
+     repeating it only duplicates. It does not count in the day's
+     total / unfinished, is not reminded and is never overdue on a
+     workday. The 2027 Lunar New Year work-as-usual stretch counts
+     as workdays, so d8 is not listed there either (2/4-2/6 Bella
+     full days off still schedule nothing).
    - Periodic work (weekly / every-2-weeks / monthly) whose nominal
      due date falls on a rest day is never skipped and its frequency
      never changes: if shifting to the next workday would delay it
@@ -723,7 +730,7 @@ function isCny2027LabelOnly(ds){return ds>="2027-02-04"&&ds<="2027-02-10"}
    seedHelperOffDays (below) plants them as ordinary helperoff
    events with fixed ids, so they behave exactly like an
    employer-marked Bella 休整天: nothing at all is scheduled that
-   day (not even d8 整理床鋪和馬桶清洗, no daily / periodic work,
+   day (not even the weekend/holiday keep task d8, no daily / periodic work,
    no dinner photo), no reminders, never overdue, and periodic
    work shifts / moves early under the unified rest-day rule.
    02-04..02-06 fall inside the Lunar New Year work-as-usual
@@ -750,8 +757,10 @@ function isSeededHelperOffDay(ds){
      2027-02-10. Each is a single occurrence shown on workdays in
      the window as executable early, due on its deadline, never
      overdue / nudged before the deadline, and never duplicated.
-   - d8 daily keep task stays, but only the toilet part: the card
-     says beds need no making, toilet cleaning only.
+   - d8 weekend/holiday keep task, when it is listed in this window
+     (a weekend / holiday / temporary-holiday rest day), is toilet
+     only: the card says beds need no making. Workdays in the window
+     do not list it at all, same as ordinary workdays.
    Everything else is unchanged, including the 2027-02-04..02-10
    Lunar New Year work-as-usual exception above; employer-marked
    temporary holidays / Bella full days off still override. */
@@ -777,6 +786,22 @@ function isWorkday(ds){return !isRestDay(ds)}
 function nextWorkday(ds){var d=ds,g=0;while(isRestDay(d)&&g<400){d=addDays(d,1);g++}return d}
 function prevWorkday(ds){var d=ds,g=0;while(isRestDay(d)&&g<400){d=addDays(d,-1);g++}return d}
 function isKeepDailyTask(task){return !!(task&&(task.keepDaily||task.id==="d8"))}
+/* d8 is listed only on a non-workday rest day: weekend, statutory
+   holiday or employer-marked temporary holiday. Never on an ordinary
+   workday (incl. makeup workdays and the 2027 Lunar New Year
+   work-as-usual stretch, which isRestDay already treats as workdays),
+   and never on Bella's full day off. */
+function isKeepScheduledDay(ds){return isRestDay(ds)&&!isHelperOff(ds)}
+/* A missed d8 occurrence expires once a workday begins: weekday daily
+   work already covers beds/toilet, so it must not carry into a workday
+   as overdue / unfinished / a reminder. Within the same rest stretch
+   (Sat missed, still Sun/holiday) it stays actionable. */
+function keepOccExpired(due,td){
+  if(!due||due>=td)return false;
+  for(var d=addDays(due,1);d<=td;d=addDays(d,1))
+    if(isWorkday(d))return true;
+  return false;
+}
 /* Nominal due date -> effective due date under the unified rule. */
 function shiftNominal(nominal){
   if(!isRestDay(nominal))
@@ -896,10 +921,13 @@ function weeklyNominalResolved(task,ds){
    reminders are produced at all (overdue zone, unfinished counts,
    nudges, 16:30 photo reminder, todo overdue block, records
    counts). Work left unfinished before the rest day is reminded on
-   the next workday instead; the daily keep task still shows on
+   the next workday instead; the rest-day keep task shows on
    rest days except Bella's full day off, when everything stops.
    Overdue days count workdays only, so they never grow over a rest
-   stretch. Makeup workdays do not pause reminders. */
+   stretch. Makeup workdays do not pause reminders. The weekend/
+   holiday keep task d8 is the one rest-day job: a missed occurrence
+   stays visible only within the same rest stretch and expires when
+   a workday begins (keepOccExpired), so it never nags on a workday. */
 function overdueReminderPaused(){return isRestDay(todayStr())}
 function overdueWorkdays(due,td){var n=0,d=due;while(d<td){d=addDays(d,1);if(isWorkday(d))n++}return n}
 function overdueDaysFor(task,due,td){
@@ -913,20 +941,23 @@ function overdueDaysFor(task,due,td){
 }
 function nudgeReminderVisible(n){
   if(isHelperOff(todayStr()))return false;
-  return !overdueReminderPaused()||!(n&&n.date&&n.date<todayStr())||
-    !!(n&&TASKMAP[n.taskId]&&isKeepDailyTask(TASKMAP[n.taskId]));
+  /* d8 nudges only remind on its own rest days; on a workday the task
+     is not listed, so an old nudge must not keep reminding */
+  if(n&&TASKMAP[n.taskId]&&isKeepDailyTask(TASKMAP[n.taskId]))
+    return isKeepScheduledDay(todayStr())&&!keepOccExpired(n.date,todayStr());
+  return !overdueReminderPaused()||!(n&&n.date&&n.date<todayStr());
 }
 function taskScheduledOn(task,ds){
   /* weekly: ds is an effective date or an early executable window
      day; the task's start date is judged on the nominal date */
   if(task.cat==="weekly")return weeklyShownNominals(task,ds).length>0;
   if(task.start&&ds<task.start)return false;
-  if(isKeepDailyTask(task))return !isHelperOff(ds);
+  if(isKeepDailyTask(task))return isKeepScheduledDay(ds);
   if(task.cat==="daily")return isWorkday(ds)&&!awaySuppressedDaily(task,ds);
   return false;
 }
 function catLabel(task,lang){
-  if(isKeepDailyTask(task))return lang==="id"?"Setiap hari":"每天";
+  if(isKeepDailyTask(task))return lang==="id"?"Akhir pekan/libur":"週末／假日";
   if(task.cat==="daily")return lang==="id"?"Hari kerja":"工作日";
   if(task.cat==="weekly")return lang==="id"?"Tugas mingguan":"每週";
   if(task.interval===2)return lang==="id"?"Setiap 2 hari":"每 2 天";
@@ -934,7 +965,7 @@ function catLabel(task,lang){
   return lang==="id"?"Setiap bulan":"每月";
 }
 /* small frequency note shown beside every task name:
-   每天 (the one keep task) / 工作日 (other daily work incl. children's
+   週末／假日 (the one rest-day keep task) / 工作日 (other daily work incl. children's
    dinner; weekends and Taiwan statutory holidays excluded, makeup
    workdays included) / 每週・週四 (only weekly jobs name their weekday)
    / 每兩週 / 每月 — biweekly and monthly jobs have no fixed weekday,
@@ -949,14 +980,14 @@ function freqKey(task){
 function freqLabel(task,lang){
   var k=freqKey(task);
   if(lang==="id"){
-    if(k==="daily"&&isKeepDailyTask(task))return "Setiap hari";
+    if(k==="daily"&&isKeepDailyTask(task))return "Akhir pekan/libur";
     if(k==="daily")return "Hari kerja";
     if(k==="weekly")return "Mingguan · "+FREQ_WD_ID[task.weekday];
     if(k==="bi")return "Setiap 2 minggu";
     if(task.interval===2)return "Setiap 2 hari";
     return "Bulanan";
   }
-  if(k==="daily"&&isKeepDailyTask(task))return "每天";
+  if(k==="daily"&&isKeepDailyTask(task))return "週末／假日";
   if(k==="daily")return "工作日";
   if(k==="weekly")return "每週・"+FREQ_WD_ZH[task.weekday];
   if(k==="bi")return "每兩週";
@@ -1012,7 +1043,7 @@ function weeklyShiftTagHtml(occ){return shiftTagHtml(occ)}
 /* ===== i18n ===== */
 var I18N={
 zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",username:"用戶名",password:"密碼",
- nameOpt:"顯示名字（可不填）",roleQ:"我是…",employer:"雇主",helper:"幫手",admin:"管理員",adminTitle:"👑 管理員・安全中心（最高權限）",adminClaimTitle:"👑 設定管理員（最高權限・只限 mama／Linda）",adminClaimNote:"目前還沒有管理員。首次認領不用等批准：由 mama（Linda）本人首次登錄後，用自己的雇主帳號直接在這台裝置認領（新裝置也可以），認領後 mama 就是管理員；其他雇主不能認領。認領後只有管理員能批准第四位新使用者與新裝置、看所有人最後登錄時間、停用帳號、撤銷裝置、匯出備份，以及設定／修改共同同步碼。管理員只能有一位，之後只能由管理員本人移交給另一位雇主，不能自行再認領。",adminClaimBtn:"👑 我是 mama（Linda），認領管理員",adminClaimConfirm:"確定認領管理員嗎？認領後 mama 就是唯一最高權限：新使用者、新裝置都要你批准，共同同步碼也只有你能改，其他雇主不能再認領，只能由你移交。請確認這是 mama（Linda）本人的帳號。",adminClaimedToast:"👑 已認領管理員，最高權限生效",adminOnlyLinda:"🔒 管理員首次只能由 mama（Linda）本人的雇主帳號認領，其他雇主不能認領。請 mama 登入後到「紀錄」頁認領；認領後只能由管理員本人移交。",adminWaitClaim:"⚠️ 尚未設定管理員：首次認領不用等批准，請 mama（Linda）用雇主帳號登入後直接認領管理員（其他雇主不能認領），之後新使用者與新裝置才由管理員批准。",goClaimAdmin:"👑 去認領管理員",adminIs:"管理員",adminYou:"你就是管理員（最高權限）",securityManagedBy:"安全設定、新使用者與新裝置批准、共同同步碼修改，都只有管理員可以操作。",adminTierNote:"權限分三級：👑 管理員（Linda，最高）批准新使用者／新裝置、看所有人最後登錄、停用帳號、撤銷裝置、改共同同步碼、匯出備份；👩 雇主看工作、批准遞延／無照片申請、催促、安排休假與刪除當天這一次的待辦（每日保留項不能刪），不能改同步碼、不能批准裝置（只有管理員未認領前、或管理員本人新裝置恢復時，另一位雇主才能批准那一台）；🧕 幫手做工作、上傳照片、申請遞延／無照片說明。",allUsers:"👥 所有使用者・最後登錄時間",lastLogin:"最後登錄",lastSeen:"最後使用",neverLogin:"尚無登錄紀錄（下次登入會記錄）",loginCount:"登錄次數",approvedDevices:"已批准裝置",createdOn:"帳號建立",pendingApplicants:"🙋 等管理員批准（新使用者／新裝置）",allDevices:"📱 歷史審核記錄",noteExpand:"說明",makeEmployer:"👩 設為雇主",makeHelper:"🧕 設為幫手",transferAdmin:"👑 移交管理員給她",transferConfirm:"確定把管理員（最高權限）移交給這個雇主帳號嗎？移交後你會變成一般雇主，不能再批准裝置或修改共同同步碼。",roleChangeConfirm:"確定更改這個帳號的權限等級嗎？",roleChangedToast:"✅ 權限已更改",adminTransferredToast:"👑 管理員已移交",onlyAdminCode:"🔒 共同同步碼只有管理員 {name} 可以設定與修改，其他雇主和幫手都不可以。需要換碼時請聯絡管理員。",relNow:"剛剛",relMin:"{n} 分鐘前",relHour:"{n} 小時前",relDay:"{n} 天前",goLogin:"登入開始",goReg:"註冊並開始",rememberNote:"📱 這支手機會記住登入：下次從同一個圖示打開，不用再輸密碼。只有按「退出」，或超過 30 天沒打開，才需要重新登入。",
+ nameOpt:"顯示名字（可不填）",roleQ:"我是…",employer:"雇主",helper:"幫手",admin:"管理員",adminTitle:"👑 管理員・安全中心（最高權限）",adminClaimTitle:"👑 設定管理員（最高權限・只限 mama／Linda）",adminClaimNote:"目前還沒有管理員。首次認領不用等批准：由 mama（Linda）本人首次登錄後，用自己的雇主帳號直接在這台裝置認領（新裝置也可以），認領後 mama 就是管理員；其他雇主不能認領。認領後只有管理員能批准第四位新使用者與新裝置、看所有人最後登錄時間、停用帳號、撤銷裝置、匯出備份，以及設定／修改共同同步碼。管理員只能有一位，之後只能由管理員本人移交給另一位雇主，不能自行再認領。",adminClaimBtn:"👑 我是 mama（Linda），認領管理員",adminClaimConfirm:"確定認領管理員嗎？認領後 mama 就是唯一最高權限：新使用者、新裝置都要你批准，共同同步碼也只有你能改，其他雇主不能再認領，只能由你移交。請確認這是 mama（Linda）本人的帳號。",adminClaimedToast:"👑 已認領管理員，最高權限生效",adminOnlyLinda:"🔒 管理員首次只能由 mama（Linda）本人的雇主帳號認領，其他雇主不能認領。請 mama 登入後到「紀錄」頁認領；認領後只能由管理員本人移交。",adminWaitClaim:"⚠️ 尚未設定管理員：首次認領不用等批准，請 mama（Linda）用雇主帳號登入後直接認領管理員（其他雇主不能認領），之後新使用者與新裝置才由管理員批准。",goClaimAdmin:"👑 去認領管理員",adminIs:"管理員",adminYou:"你就是管理員（最高權限）",securityManagedBy:"安全設定、新使用者與新裝置批准、共同同步碼修改，都只有管理員可以操作。",adminTierNote:"權限分三級：👑 管理員（Linda，最高）批准新使用者／新裝置、看所有人最後登錄、停用帳號、撤銷裝置、改共同同步碼、匯出備份；👩 雇主看工作、批准遞延／無照片申請、催促、安排休假與刪除當天這一次的待辦（假日保留項不能刪），不能改同步碼、不能批准裝置（只有管理員未認領前、或管理員本人新裝置恢復時，另一位雇主才能批准那一台）；🧕 幫手做工作、上傳照片、申請遞延／無照片說明。",allUsers:"👥 所有使用者・最後登錄時間",lastLogin:"最後登錄",lastSeen:"最後使用",neverLogin:"尚無登錄紀錄（下次登入會記錄）",loginCount:"登錄次數",approvedDevices:"已批准裝置",createdOn:"帳號建立",pendingApplicants:"🙋 等管理員批准（新使用者／新裝置）",allDevices:"📱 歷史審核記錄",noteExpand:"說明",makeEmployer:"👩 設為雇主",makeHelper:"🧕 設為幫手",transferAdmin:"👑 移交管理員給她",transferConfirm:"確定把管理員（最高權限）移交給這個雇主帳號嗎？移交後你會變成一般雇主，不能再批准裝置或修改共同同步碼。",roleChangeConfirm:"確定更改這個帳號的權限等級嗎？",roleChangedToast:"✅ 權限已更改",adminTransferredToast:"👑 管理員已移交",onlyAdminCode:"🔒 共同同步碼只有管理員 {name} 可以設定與修改，其他雇主和幫手都不可以。需要換碼時請聯絡管理員。",relNow:"剛剛",relMin:"{n} 分鐘前",relHour:"{n} 小時前",relDay:"{n} 天前",goLogin:"登入開始",goReg:"註冊並開始",rememberNote:"📱 這支手機會記住登入：下次從同一個圖示打開，不用再輸密碼。只有按「退出」，或超過 30 天沒打開，才需要重新登入。",
  userPh:"例如 linda",passPh:"設定一組密碼",namePh:"例如 Linda",
  errFill:"請填用戶名和密碼",errExist:"這個用戶名已註冊，請直接登入",errNoUser:"找不到這個用戶名，請先註冊",
  errPass:"密碼不對，請再試一次",syncCode:"家戶同步碼（大家用同一組）",syncCodePh:"填目前正在用的同步碼",
@@ -1022,7 +1053,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  tabToday:"今日",tabCal:"日曆",tabTodo:"待辦",tabRec:"紀錄",tabGuide:"說明",
  guideTitle:"工作時間表",catchupTitle:"逾期補做建議順序",catchupNote:"一天補一項就好，不用同日堆疊；週二孩子換床單日只排小整理。做完勾選後，下次會自動回到錨定星期。",suggestedOn:"建議補做",noneCatchup:"目前沒有逾期定期工作 👍",next14:"未來 14 天定期工作",anchorDay:"固定",
  todayTasks:"今天的工作",dayTasks:"這天的工作",progress:"完成進度",allDone:"全部完成，辛苦了！🎉",
- dailySec:"工作日工作（週末／法定假日不排）",keepDailySec:"每日保留（每天 1 項）",weeklySec:"每週工作",bigSec:"定期大掃除",overdueSec:"逾期未完成",
+ dailySec:"工作日工作（週末／法定假日不排）",keepDailySec:"假日保留（週末／節假日 1 項）",weeklySec:"每週工作",bigSec:"定期大掃除",overdueSec:"逾期未完成",
  overdue:"逾期",deferredTag:"已遞延",skippedTag:"本次跳過",doneAt:"完成於",historyTag:"歷史紀錄",
  before:"Before 之前（可選）",after:"After 之後",mealPhoto:"晚餐照片",addPhoto:"上傳照片",photoOpt:"照片（非必填）",addPhotoOpt:"Upload 照片（非必填）",addMoreOpt:"Upload 更多照片（非必填）",
  tapUpload:"點此多選上傳",like:"讚",defer:"申請遞延",deferDirect:"改日期",nudge:"催促一下",askQ:"問問看",
@@ -1038,12 +1069,12 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  calMonth:"月",calYear:"年",legendDaily:"每日／工作日",legendWeekly:"每週",legendBig:"定期大掃除",legendDone:"已完成",legendOd:"逾期",legendHoliday:"台灣法定假日",
  addEvent:"＋ 休假／特別安排",eventTitle:"內容",eventTitlePh:"例如：休假、回鄉、家裡有客人",eventDate:"開始日期",eventEnd:"結束日期（可不填）",eventDays:"休假天數（可不填；半天填 0.5，週末 1.5 天填 1.5）",
  eventType:"類型",typeLeave:"休假",typeSpecial:"特別安排",save:"儲存",cancel:"取消",del:"刪除",
- todoTitle:"待辦與提醒",pendingSec:"待審核的申請",myReqSec:"我的申請",decidedSec:"已處理的申請",nudgeSec:"催促訊息",unfinishedSec:"未完成的工作",empTodoHint:"最上方可以逐項或一鍵刪除當天這一次的待辦（臨時假日用；只刪這一次，不刪整個任務，「整理床鋪和馬桶清洗」每天保留、不能刪）。下面是需要你審核的東西（新裝置、遞延／改日期、無照片完成申請）。",helperTodoHint:"逾期未完成會放在最上方，先補做（週末與台灣法定假日不提醒逾期，下一個工作日才提醒；補班日照工作日）；下面是提醒：雇主催促、你的申請結果、休假安排。今天的工作在「今日」分類裡做。",todoGoToday:"去「今日」做工作",todoWorkSummary:"未完成工作：逾期 {od} 項 · 今天 {td} 項",nudgeUnread:"未讀催促",nudgeFrom:"雇主催促",errReasonRequired:"請先填寫理由，雇主看理由才好審核。",requiredTag:"必填",
+ todoTitle:"待辦與提醒",pendingSec:"待審核的申請",myReqSec:"我的申請",decidedSec:"已處理的申請",nudgeSec:"催促訊息",unfinishedSec:"未完成的工作",empTodoHint:"最上方可以逐項或一鍵刪除當天這一次的待辦（臨時假日用；只刪這一次，不刪整個任務，「整理床鋪和馬桶清洗」只在週末／假日列出、平日不重複列，不能刪）。下面是需要你審核的東西（新裝置、遞延／改日期、無照片完成申請）。",helperTodoHint:"逾期未完成會放在最上方，先補做（週末與台灣法定假日不提醒逾期，下一個工作日才提醒；補班日照工作日）；下面是提醒：雇主催促、你的申請結果、休假安排。今天的工作在「今日」分類裡做。",todoGoToday:"去「今日」做工作",todoWorkSummary:"未完成工作：逾期 {od} 項 · 今天 {td} 項",nudgeUnread:"未讀催促",nudgeFrom:"雇主催促",errReasonRequired:"請先填寫理由，雇主看理由才好審核。",requiredTag:"必填",
  upcomingSec:"未來 7 天",eventsSec:"休假與特別安排",nonePending:"目前沒有待處理的申請 👍",
  leaveQuery:"休假結果查詢",leaveAll:"全部",leaveYear:"本年",leaveMonth:"本月",leaveUpcoming:"即將休假",leavePast:"已休完",leaveOngoing:"正在休假",
  leaveSummary:"共 {n} 次 · 共 {d} 天",leaveTaken:"已休 {d} 天",leaveNotYet:"還沒休 {d} 天",leaveDays:"{d} 天",
  leaveNone:"這個範圍沒有休假紀錄",leaveQueryHint:"點一筆跳到那一天；只算「休假」，特別安排不算。",goExecute:"去執行 ›",viewDay:"查看那天 ›",
- noneUnfinished:"沒有未完成的工作，太棒了 🎉",weekendNote:"週末只排 1 項「整理床鋪和馬桶清洗」（每天 1 項、不用照片、獨立勾選；Bella 休整天則連這一項也跳開）；其他每日工作只排工作日。週期性工作（每週／每兩週／每月）碰到週末、法定假日、臨時假期或 Bella 休整天，順延 3 天以內到下一個工作日，超過 3 天改提前到假前的最後工作日做，差幾天沒關係、頻率不變。週末不提醒逾期，下一個工作日才提醒補做。",errRestDay:"這項只能改到工作日，週末、法定假日、臨時假期與 Bella 休整天不能選，請改選工作日（補班日可以選；Bella 休半天可以選）。",noneUpcoming:"未來 7 天沒有定期大掃除",
+ noneUnfinished:"沒有未完成的工作，太棒了 🎉",weekendNote:"週末只排 1 項「整理床鋪和馬桶清洗」（週末／假日才列、平日工作已包含不重複列、不用照片、獨立勾選；Bella 休整天則連這一項也跳開）；其他每日工作只排工作日。週期性工作（每週／每兩週／每月）碰到週末、法定假日、臨時假期或 Bella 休整天，順延 3 天以內到下一個工作日，超過 3 天改提前到假前的最後工作日做，差幾天沒關係、頻率不變。週末不提醒逾期，下一個工作日才提醒補做。",errRestDay:"這項只能改到工作日，週末、法定假日、臨時假期與 Bella 休整天不能選，請改選工作日（補班日可以選；Bella 休半天可以選）。",noneUpcoming:"未來 7 天沒有定期大掃除",
  approve:"批准",reject:"不批准",autoApproved:"2 天未回覆，自動批准",approved:"已批准",rejected:"未批准",pending:"等待確認",
  reqDefer:"申請遞延到",reqSkip:"申請本次跳過",reason:"理由",fromDate:"原定",toDate:"改到",
  cancelReq:"取消申請",gotIt:"知道了",replyPh:"回覆（可不填）",sendReply:"回覆",
@@ -1055,7 +1086,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  sendNudge:"送出",
  recTitle:"紀錄與匯出",stat3m:"近 3 個月完成率",statDone:"已完成（近3個月）",statMiss:"未完成（近3個月）",
  exportCsv:"⬇️ 匯出清單（Excel CSV）",copyList:"📋 複製清單文字",copied:"已複製！",exportNote:"清單包含近 3 個月每項工作的日期與完成狀態。",
- periodicSec:"全部任務總覽（上次／下次／逾期）",recDaily:"工作日工作（週末／法定假日不排）",recKeep:"每日保留（每天 1 項）",recWeekly:"每週工作",recBiweekly:"每兩週工作",recMonthly:"每月工作",recExpandHint:"點開分類看細項（上次／下次／逾期）；❗是逾期＋今天到期還沒完成的數量",recOverdueN:"⚠ 逾期 {n} 項",recTodayN:"● 今天到期 {n} 項",recentSec:"最近完成的紀錄",noneRecent:"還沒有完成紀錄",
+ periodicSec:"全部任務總覽（上次／下次／逾期）",recDaily:"工作日工作（週末／法定假日不排）",recKeep:"假日保留（週末／節假日 1 項）",recWeekly:"每週工作",recBiweekly:"每兩週工作",recMonthly:"每月工作",recExpandHint:"點開分類看細項（上次／下次／逾期）；❗是逾期＋今天到期還沒完成的數量",recOverdueN:"⚠ 逾期 {n} 項",recTodayN:"● 今天到期 {n} 項",recentSec:"最近完成的紀錄",noneRecent:"還沒有完成紀錄",
  allTasks:"全部任務總覽",overviewCalHint:"全部任務的內容與頻率，點開分類看細項。",exportOverview:"⬇️ 導出任務清單（CSV）",shareOverview:"📤 分享任務清單",copyOverview:"📋 複製任務清單",shareCopied:"已複製任務清單，可貼到 LINE 分享",csvFreq:"頻率",csvDetail:"任務內容",
  cloudSec:"雲端同步設定",cloudNote:"雲端資料表已建立；下方新版 SQL 是安全強化，請雇主在 Supabase SQL Editor 執行一次，執行後按重新整理確認顯示「已同步」。要讓雲端通，請用匯出的檔案在 Chrome 開啟（在 Muse 裡面開，外部連線被擋，雲端不會通），並填好家戶同步碼（雇主和幫手用同一組）。",
  cloudStatus:"目前狀態",codeFilled:"已填同步碼（不顯示內容）",codeMissing:"尚未填同步碼，請在下面補填",saveCodeSync:"儲存同步碼並立即同步",helperCodeNote:"請向雇主確認目前正在用的同步碼，填在上面這格，再按「儲存同步碼並立即同步」。",helperSetupBanner:"尚未填同步碼，資料先存在這支手機。請向雇主確認目前同步碼，到「紀錄」頁最下方填好。",helperLockedBanner:"同步碼不對，打不開雲端資料，資料先存在這支手機。請向雇主確認目前同步碼，到「紀錄」頁最下方填好。",sqlRef:"SQL（雲端安全強化，雇主執行一次）",goFillCode:"去補填",
@@ -1103,7 +1134,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  weakCodeBanner:"目前同步碼太簡單，容易被猜到。請到「紀錄」頁下方用「更換同步碼」換成字母加數字 10 位以上；已批准裝置填新碼後不用重新審核。",
  loginFailBanner:"異常提醒：最近 24 小時有 {n} 次登入失敗，請到「紀錄」頁看操作紀錄，確認是不是陌生人在試。",
  secTitle:"🛡️ 安全與備份（只有管理員看得到）",
- secNote:"最高權限只有管理員 Linda：批准新使用者／新裝置、看所有人最後登錄、停用帳號、撤銷裝置、設定／修改共同同步碼、匯出備份、看操作紀錄。其他雇主只能處理工作申請與刪除當天這一次的待辦（每日保留項不能刪），不能改同步碼、不能批准裝置；幫手只能做工作、上傳照片、申請遞延／無照片說明與回覆訊息。登入失敗 5 次會鎖定這台裝置；照片上傳會壓縮並去除 EXIF 位置資訊。",
+ secNote:"最高權限只有管理員 Linda：批准新使用者／新裝置、看所有人最後登錄、停用帳號、撤銷裝置、設定／修改共同同步碼、匯出備份、看操作紀錄。其他雇主只能處理工作申請與刪除當天這一次的待辦（假日保留項不能刪），不能改同步碼、不能批准裝置；幫手只能做工作、上傳照片、申請遞延／無照片說明與回覆訊息。登入失敗 5 次會鎖定這台裝置；照片上傳會壓縮並去除 EXIF 位置資訊。",
  codeStrong:"✅ 同步碼強度足夠（字母加數字 10 位以上）",codeWeak:"⚠️ 同步碼太簡單，請用下方「更換同步碼」換強一點",
  backupBtn:"⬇️ 匯出完整備份（JSON）",
  backupNote:"備份含全部工作紀錄、照片與帳號資料，並已用同步碼加密，只能管理員匯出、要再輸入管理員密碼確認。請存放在安全的地方，不要傳給陌生人；還原時需要同步碼，請分開保存。",
@@ -1212,7 +1243,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  statusDone:"已完成",statusMiss:"未完成",statusSkip:"跳過",statusDefer:"遞延",
  csvDate:"日期",csvTask:"工作",csvCat:"類別",csvStatus:"狀態",csvDoneAt:"完成時間",csvNote:"備註",
  backStep:"返回",nextStep:"下一步",backTop:"回到最上面",replyForYou:"幫手回覆了你的催促",
- archiveSec:"歷史存檔（外勞註記）",archiveNote:"以中文清單為準，印尼文補充細節已併入任務說明。除螨跟換床單同步：週二孩子換床單時吸孩子床墊、每兩週成人換床單時吸成人床墊，都是先去掉舊床單再用除螨機吸床墊螨蟲、最後換上乾淨床單（另含大寶床背面與小書櫃後牆壁除霉；週四三項分開：換魚缸過濾棉每週四一次、不用照片，魚缸大清潔每兩週隔週四、After 必填，整理鞋櫃每週四一次、After 必填）。每日工作（含小朋友晚餐）只排工作日；週末與台灣法定假日每日工作只排每天 1 項「整理床鋪和馬桶清洗」（不用照片），其他每日工作不排；每週工作碰到法定假日自動順延到下一個工作日、不跳過，順延期間不算逾期、提醒暫停，補班日照工作日排；雇主可刪除臨時假日當天這一次的待辦，但每日保留項不能刪。晚餐照片必填並列入 16:30 提醒清單；16:30 是提醒時間不是截止，遲傳／補傳都可以，當天沒完成標記未完成、之後補完成會顯示補完成日期。下次到期以最後完成日加週期、再落到該項錨定星期並避開週末／法定假日推算，同日有兩項定期工作時系統自動錯開。正式啟用基準：工作日每日與每週工作 12/14（含）以前一律算已完成、不列待辦，12/15 起由幫手實際勾選／上傳更新；每兩週／每月已代入之前註記的完成日期，只認有日期記錄，依最後完成日＋週期計算下次到期，逾期未做的列入待辦並標註逾期天數。",
+ archiveSec:"歷史存檔（外勞註記）",archiveNote:"以中文清單為準，印尼文補充細節已併入任務說明。除螨跟換床單同步：週二孩子換床單時吸孩子床墊、每兩週成人換床單時吸成人床墊，都是先去掉舊床單再用除螨機吸床墊螨蟲、最後換上乾淨床單（另含大寶床背面與小書櫃後牆壁除霉；週四三項分開：換魚缸過濾棉每週四一次、不用照片，魚缸大清潔每兩週隔週四、After 必填，整理鞋櫃每週四一次、After 必填）。每日工作（含小朋友晚餐）只排工作日，平日已包含整理床鋪與馬桶清洗、不重複列假日保留項；週末與台灣法定假日每日工作只排 1 項「整理床鋪和馬桶清洗」（不用照片），其他每日工作不排；每週工作碰到法定假日自動順延到下一個工作日、不跳過，順延期間不算逾期、提醒暫停，補班日照工作日排；雇主可刪除臨時假日當天這一次的待辦，但假日保留項不能刪。晚餐照片必填並列入 16:30 提醒清單；16:30 是提醒時間不是截止，遲傳／補傳都可以，當天沒完成標記未完成、之後補完成會顯示補完成日期。下次到期以最後完成日加週期、再落到該項錨定星期並避開週末／法定假日推算，同日有兩項定期工作時系統自動錯開。正式啟用基準：工作日每日與每週工作 12/14（含）以前一律算已完成、不列待辦，12/15 起由幫手實際勾選／上傳更新；每兩週／每月已代入之前註記的完成日期，只認有日期記錄，依最後完成日＋週期計算下次到期，逾期未做的列入待辦並標註逾期天數。",
  histCount:"筆歷史完成紀錄",exportArchive:"⬇️ 匯出歷史存檔（CSV）",errDatePast:"新日期不能早於今天",
  noPhotoBtn:"📝 沒照片？寫說明申請",noPhotoBtnEmp:"📝 無照片批准完成",
  noPhotoTitle:"沒有 After 照片，不能直接完成 📸",
@@ -1231,7 +1262,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  reqNoPhoto:"申請無照片完成",approveNoPhoto:"✅ 批准並標記完成",rejectNoPhoto:"✕ 不批准，請補照片",
  photoExempt:"✅ 無照片・已批准",photoPending:"🙋 說明審核中",approvedByLabel:"批准人",decidedByLabel:"處理人",
  baselineTitle:"📌 正式啟用基準（12/14 以前已完成 · 12/15 起正式記錄）",
- baselineDaily:"每日工作只排工作日；週末與台灣法定假日比照週末規則，每日工作只排每天 1 項「整理床鋪和馬桶清洗」（不用照片），其他每日工作不排；週期性工作（每週／每兩週／每月）碰到週末、法定假日、臨時假期或 Bella 休整天不跳過：順延 3 天以內到下一個工作日（例如週五換枕頭套碰到假日，順延到週一），超過 3 天長假改提前到假前的最後工作日做，頻率不變；Bella 休整天連整理床鋪和馬桶清洗也跳開、提醒全停，Bella 休半天只標註不調整。順延期間不算逾期、提醒暫停，補班日照工作日排。12/14（含）以前一律算已完成（不列入待辦、不用補勾）；12/15 起由幫手實際勾選／上傳更新，沒勾就列未完成。",
+ baselineDaily:"每日工作只排工作日，平日已包含整理床鋪與馬桶清洗、不重複列假日保留項（不計入當天總數／未完成、不提醒、不算逾期）；週末與台灣法定假日比照週末規則，每日工作只排 1 項「整理床鋪和馬桶清洗」（不用照片），其他每日工作不排；週期性工作（每週／每兩週／每月）碰到週末、法定假日、臨時假期或 Bella 休整天不跳過：順延 3 天以內到下一個工作日（例如週五換枕頭套碰到假日，順延到週一），超過 3 天長假改提前到假前的最後工作日做，頻率不變；Bella 休整天連整理床鋪和馬桶清洗也跳開、提醒全停，Bella 休半天只標註不調整。順延期間不算逾期、提醒暫停，補班日照工作日排。12/14（含）以前一律算已完成（不列入待辦、不用補勾）；12/15 起由幫手實際勾選／上傳更新，沒勾就列未完成。",
  baselineOther:"每兩週／每月工作：已把之前註記的完成日期全部代入，只認有日期的完成記錄；依最後完成日＋週期計算下次到期，過期未做的列入待辦並標註逾期天數，幫手從今天起補做更新。",
  baselineTodo:"目前逾期未完成共 {n} 項：每週未完成 {w} 項、每兩週／每月逾期 {i} 項、12/15 起工作日每日未勾 {d} 項。逾期補做在下方「歷史遺留・逾期未完成」分類裡，今天的工作在「今天要做的工作」分類裡勾選／上傳更新。",
  presumedTag:"已標記完成（至 12/14）",presumedLine:"✅ 12/14（含）以前工作日每日／每週工作，已標記完成",
@@ -1243,7 +1274,7 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  todayCatNote:"工作按分類收好，❗是還沒完成的數量；點開分類看細項，展開後可勾選／上傳照片更新。",
  catUnfN:"❗ 未完成 {n} 項",catAllDone:"✅ 全部完成",catNoneUnf:"✅ 無未完成",photoMissingN:"❗ 還差 {n} 項",
  checkHint:"👆 點開下面的分類看細項；展開後點左邊圓圈勾選完成，標 📸 After 必填的要先上傳照片才能勾選。",
- empCheckHint:"👀 點開下面的分類看幫手的完成情況；未完成的項目可以點「催促一下」提醒幫手，或點「刪除當天這一次」清除臨時假日不需要做的待辦（「整理床鋪和馬桶清洗」每天保留、不能刪）。",empPhotoHint:"點照片可放大查看",empPhotoNone:"尚未上傳",
+ empCheckHint:"👀 點開下面的分類看幫手的完成情況；未完成的項目可以點「催促一下」提醒幫手，或點「刪除當天這一次」清除臨時假日不需要做的待辦（「整理床鋪和馬桶清洗」只在週末／假日列出、平日不重複列，不能刪）。",empPhotoHint:"點照片可放大查看",empPhotoNone:"尚未上傳",
  empNeedAfter:"⚠️ 幫手尚未上傳 After（完成後）照片；可以點下方「催促一下」提醒她補傳。",empNeedMeal:"⚠️ 幫手尚未上傳晚餐照片；可以點下方「催促一下」提醒她補傳。",
  empPhotoRemindBefore:"📸 今日 After 照片（含晚餐）上傳情況",empPhotoRemindLate:"⏰ 以下 After 照片幫手還沒上傳，可催促補傳",empPhotoRemindAll:"📸 今日 After 照片（含晚餐）都上傳好了",
  empPhotoRemindNote:"點項目跳到該項工作，未完成的可以點「催促一下」提醒幫手；遲傳／補傳都可以。",
@@ -1252,31 +1283,31 @@ zh:{appSub:"我們一起把家照顧好 🏡",login:"登入",register:"註冊",u
  eventErr:"請先填內容和開始日期。",deferErr:"請先選新日期。",
  rejectConfirm:"確定不批准這個申請嗎？",approveNoPhotoConfirm:"批准後會直接標記完成（無 After 照片），確定嗎？",
  exported:"清單已匯出 ⬇️",prevPage:"上一頁",nextPage:"下一頁",
- empTodoManageTitle:"🧹 今天待辦管理（雇主刪除）",empTodoManageNote:"臨時假日或今天不需要做時，雇主可以逐項刪除，或一鍵清除目前待辦（含逾期）。刪的是當天／該次，不刪整個任務，之後照常排；「整理床鋪和馬桶清洗」每天 1 項、不用照片，永遠保留、不能刪。刪除會同步給幫手，她那邊不用做、也不算逾期。",
+ empTodoManageTitle:"🧹 今天待辦管理（雇主刪除）",empTodoManageNote:"臨時假日或今天不需要做時，雇主可以逐項刪除，或一鍵清除目前待辦（含逾期）。刪的是當天／該次，不刪整個任務，之後照常排；「整理床鋪和馬桶清洗」只在週末／節假日／臨時假期列 1 項、不用照片，平日不重複列，列出時不能刪。刪除會同步給幫手，她那邊不用做、也不算逾期。",
  holidayCleanupTitle:"🎌 {date} {name}・假日清理",holidayAutoNote:"今天是台灣法定假日，已自動比照週末規則：每日工作只保留「整理床鋪和馬桶清洗」1 項（不用照片），其他當天每日工作不排；今天的每週工作不跳過，自動順延到下一個工作日做。不算逾期、提醒暫停，不用再逐項刪。若還有之前的逾期待辦想一併清掉，可在下面一鍵刪除（含逾期，保留該 1 項）。",
  holidayNote:"台灣法定假日：比照週末，每日工作只排「整理床鋪和馬桶清洗」1 項（不用照片），其他每日工作不排；今天的週期性工作不跳過，順延到下一個工作日 {next} 做，長假（順延超過 3 天）改提前到假前的最後工作日做。不算逾期、提醒暫停。",
- cnyWorkNote:"過年假期標註保留，春節 2/4–2/10 工作照平日安排（包括週六、週日）：每日／每週／定期工作照常排，不順延、不提前，提醒照常。例外：2/4、2/5、2/6 是外勞放假全天（Bella 休整天），這 3 天不排任何工作，定期工作順延到下一個工作日；2/7 起恢復照平日排。1/28–2/10 全家離台期間的晚餐與床鋪例外見 ✈️ 全家離台標示。",
+ cnyWorkNote:"過年假期標註保留，春節 2/4–2/10 工作照平日安排（包括週六、週日）：每日／每週／定期工作照常排，不順延、不提前，提醒照常；照平日排，所以不列週末／假日保留項「整理床鋪和馬桶清洗」（平日工作已包含）。例外：2/4、2/5、2/6 是外勞放假全天（Bella 休整天），這 3 天不排任何工作，定期工作順延到下一個工作日；2/7 起恢復照平日排。1/28–2/10 全家離台期間的晚餐與床鋪例外見 ✈️ 全家離台標示。",
   awayShort:"全家離台",awayLegend:"全家離台期間",
-  awayNote:"✈️ 全家離台期間（1/28–2/10，Bella 一人留台工作）：小朋友晚餐不排、不提醒 16:30、不算逾期，2/11 起恢復；床鋪沒人睡，不用按原規則頻繁整理——大人床鋪清理 2/7 前完成一次、小孩床鋪清理 2/10 前完成一次即可（期間任一工作日可提前做，截止日前不算逾期、不催促）；每日「整理床鋪和馬桶清洗」床鋪不用整理、只需馬桶清洗；其他工作照常（春節 2/4–2/10 照平日排）。另外 1/30、1/31、2/4、2/5、2/6 共 5 天是外勞放假全天，當天不排任何工作（包括整理床鋪和馬桶清洗），不提醒、不算逾期，定期工作順延到下一個工作日。",
+  awayNote:"✈️ 全家離台期間（1/28–2/10，Bella 一人留台工作）：小朋友晚餐不排、不提醒 16:30、不算逾期，2/11 起恢復；床鋪沒人睡，不用按原規則頻繁整理——大人床鋪清理 2/7 前完成一次、小孩床鋪清理 2/10 前完成一次即可（期間任一工作日可提前做，截止日前不算逾期、不催促）；平日不重複列「整理床鋪和馬桶清洗」；週末／假日列出這一項時床鋪不用整理、只需馬桶清洗；其他工作照常（春節 2/4–2/10 照平日排、也不列這一項）。另外 1/30、1/31、2/4、2/5、2/6 共 5 天是外勞放假全天，當天不排任何工作（包括整理床鋪和馬桶清洗），不提醒、不算逾期，定期工作順延到下一個工作日。",
   awayDeadlineTag:"✈️ 全家離台期間・{date} 前完成一次即可",
   awayKeepTag:"✈️ 全家離台期間・床鋪不用整理，只需馬桶清洗",
-  awayKeepDetail:"全家離台期間（1/28–2/10）：床鋪沒人睡、不用整理，今天只需馬桶清洗；不用照片，直接勾選。",
+  awayKeepDetail:"全家離台期間（1/28–2/10）週末／假日保留項：床鋪沒人睡、不用整理，今天只需馬桶清洗；平日不重複列這一項。不用照片，直接勾選。",
  makeupNote:"補班日：照工作日排工作，提醒照常。",makeupTag:"補班日",
- bulkDeleteToday:"🗑 一鍵刪除今天待辦（{n} 項，保留整理床鋪和馬桶清洗）",bulkDeleteOverdue:"🗑 一鍵刪除目前逾期待辦（{n} 項，保留整理床鋪和馬桶清洗）",
- bulkDeleteNone:"目前沒有可刪除的待辦，今天只保留「整理床鋪和馬桶清洗」。",deleteListSec:"逐項刪除",
- deleteOcc:"🗑 刪除當天這一次",deleteOccConfirm:"確定刪除「{name}」{date} 這一次嗎？\n只刪這一次，不刪整個任務；之後照常排，幫手不用做、也不算逾期。「整理床鋪和馬桶清洗」不會被刪。",
- bulkDeleteConfirm:"確定一鍵刪除目前 {n} 項待辦嗎？\n{list}\n只刪這些當天／該次，不刪整個任務，之後照常排；「整理床鋪和馬桶清洗」每天保留、不會被刪。刪除會同步給幫手。",
- deleteOccToast:"🗑 已刪除當天這一次，之後照常排",bulkDeleteToast:"🗑 已刪除 {n} 項待辦，只保留「整理床鋪和馬桶清洗」",
+ bulkDeleteToday:"🗑 一鍵刪除今天待辦（{n} 項）",bulkDeleteOverdue:"🗑 一鍵刪除目前逾期待辦（{n} 項，保留整理床鋪和馬桶清洗）",
+ bulkDeleteNone:"目前沒有可刪除的待辦。",deleteListSec:"逐項刪除",
+ deleteOcc:"🗑 刪除當天這一次",deleteOccConfirm:"確定刪除「{name}」{date} 這一次嗎？\n只刪這一次，不刪整個任務；之後照常排，幫手不用做、也不算逾期。週末／假日保留項「整理床鋪和馬桶清洗」不會被刪。",
+ bulkDeleteConfirm:"確定一鍵刪除目前 {n} 項待辦嗎？\n{list}\n只刪這些當天／該次，不刪整個任務，之後照常排；週末／假日保留項「整理床鋪和馬桶清洗」不會被刪。刪除會同步給幫手。",
+ deleteOccToast:"🗑 已刪除當天這一次，之後照常排",bulkDeleteToast:"🗑 已刪除 {n} 項待辦",
  deletedTodaySec:"今天已刪除的待辦（雇主可還原）",restoreOcc:"↩️ 還原這一次",restoreOccToast:"↩️ 已還原這一次待辦",
- keepDailyTag:"🔒 每天保留・不用照片",keepDailyDone:"今天已完成",keepDailyPending:"今天還沒完成（不用照片，直接勾選）",
- viewTodayKeep:"查看今天（只剩保留項）",dueTodayTag:"今天",overdueTagShort:"逾期",
- holidayGuideTitle:"🎌 台灣法定假日（2026–2027）",holidayGuideNote:"內建台灣法定休假日表（2026–2027 年，含補假；跨年含 2027/12/31 補假與 2028/1/1），不是即時同步。假日比照週末：每日工作只排「整理床鋪和馬桶清洗」1 項、不用照片，其他每日工作不排；每週工作碰到法定假日不跳過，自動順延到下一個工作日做（例如 2026/12/25 週五行憲紀念日的換枕頭套順延到 12/28 週一、2027/1/1 週五順延到 1/4 週一；長假順延撞到下週同一項時合併只做一次、不重複），順延期間不算逾期、提醒暫停。週期性工作（每週／每兩週／每月）到期日碰到週末、法定假日、雇主在日曆標記的臨時假期或 Bella 休整天，規則統一：順延 3 天以內到下一個工作日（差幾天沒關係、大概每兩週／每月的意思），順延超過 3 天的長假改提前到假前的最後工作日做（前一個工作日起就顯示可執行，卡片和日曆標示原因），頻率不變、不因順延重新計算、不重複出現，自順延／提前日未做才算逾期。雇主在日曆點選日期可標記／取消臨時假期、Bella 休整天（所有工作跳開，包括整理床鋪和馬桶清洗，提醒全停）與 Bella 休半天（只標註、不調整排程），標記同步給幫手，幫手只能看不能改。2026、2027 年台灣只補假、不補班，沒有補行上班日；若之後有補班日，程式會照工作日排。例外：2027 年春節 2/4–2/10 日曆保留過年假期標註，但全部 7 天工作照平日安排——包括 2/6 週六、2/7 週日也照一般工作日排每日／每週／定期全部工作，不按週末／假日規則，不順延、不提前。雇主另標臨時假期或 Bella 休整天仍可覆蓋。已預先標註外勞放假全天共 5 天：2027/1/30、1/31、2/4、2/5、2/6，等同 Bella 休整天——當天不排任何工作（包括整理床鋪和馬桶清洗、每日工作、定期工作與晚餐拍照），不提醒、不算逾期，定期工作依休整天規則順延／提前；其中 2/4–2/6 雖在春節照平日排期間，仍以放假為準，2/7 起恢復春節照平日排。",
+ keepDailyTag:"🔒 週末／假日保留・不用照片",keepDailyDone:"今天已完成",keepDailyPending:"今天還沒完成（不用照片，直接勾選）",
+ viewTodayKeep:"查看今天（只剩假日保留項）",dueTodayTag:"今天",overdueTagShort:"逾期",
+ holidayGuideTitle:"🎌 台灣法定假日（2026–2027）",holidayGuideNote:"內建台灣法定休假日表（2026–2027 年，含補假；跨年含 2027/12/31 補假與 2028/1/1），不是即時同步。假日比照週末：每日工作只排「整理床鋪和馬桶清洗」1 項、不用照片，其他每日工作不排；平日工作已包含整理床鋪與馬桶清洗，不重複列這一項，也不計入當天總數／未完成、不提醒、不算逾期；每週工作碰到法定假日不跳過，自動順延到下一個工作日做（例如 2026/12/25 週五行憲紀念日的換枕頭套順延到 12/28 週一、2027/1/1 週五順延到 1/4 週一；長假順延撞到下週同一項時合併只做一次、不重複），順延期間不算逾期、提醒暫停。週期性工作（每週／每兩週／每月）到期日碰到週末、法定假日、雇主在日曆標記的臨時假期或 Bella 休整天，規則統一：順延 3 天以內到下一個工作日（差幾天沒關係、大概每兩週／每月的意思），順延超過 3 天的長假改提前到假前的最後工作日做（前一個工作日起就顯示可執行，卡片和日曆標示原因），頻率不變、不因順延重新計算、不重複出現，自順延／提前日未做才算逾期。雇主在日曆點選日期可標記／取消臨時假期、Bella 休整天（所有工作跳開，包括整理床鋪和馬桶清洗，提醒全停）與 Bella 休半天（只標註、不調整排程），標記同步給幫手，幫手只能看不能改。2026、2027 年台灣只補假、不補班，沒有補行上班日；若之後有補班日，程式會照工作日排。例外：2027 年春節 2/4–2/10 日曆保留過年假期標註，但全部 7 天工作照平日安排——包括 2/6 週六、2/7 週日也照一般工作日排每日／每週／定期全部工作，不按週末／假日規則，不順延、不提前，也不列假日保留項「整理床鋪和馬桶清洗」。雇主另標臨時假期或 Bella 休整天仍可覆蓋。已預先標註外勞放假全天共 5 天：2027/1/30、1/31、2/4、2/5、2/6，等同 Bella 休整天——當天不排任何工作（包括整理床鋪和馬桶清洗、每日工作、定期工作與晚餐拍照），不提醒、不算逾期，定期工作依休整天規則順延／提前；其中 2/4–2/6 雖在春節照平日排期間，仍以放假為準，2/7 起恢復春節照平日排。",
  holidayYear:"{y} 年台灣法定假日",substituteTag:"補假",noMakeupNote:"2026–2027 年無補班日（只補假、不補班）",
  weeklyShiftTag:"🎌 {from} {name}假日順延 → {to}",weeklyShiftMerged:"與本週合併，只做一次",weeklyShiftLegend:"每週工作假日順延",weeklyShiftNote:"原定 {from}（{name}）是台灣法定假日，這項每週工作順延到下一個工作日 {to} 做，不跳過、不算逾期。",
  shiftTag:"🎌 {from} {reason}順延 → {to}",shiftEarlyTag:"🎌 {from} {reason}長假提前 → {to}（順延到 {after} 太久）",
  weekendShort:"週末",tempHolidayShort:"臨時假期",helperOffShort:"Bella 休整天",helperHalfShort:"Bella 休半天",
  shiftLegend:"順延／長假提前",earlyWindowTag:"可提前做",destackTag:"↪️ {from} 撞日錯開 → {to}",
- markTitle:"📌 這天標記（雇主設定，同步給幫手）",markHint:"點選日期後在這裡設定：臨時假期比照法定假日（每日只保留整理床鋪和馬桶清洗 1 項）；Bella 休整天所有工作都跳開、提醒全停；Bella 休半天只作標註、不調整排程。週期性工作（每週／每兩週／每月）碰到週末、法定假日、臨時假期或 Bella 休整天，順延 3 天以內到下一個工作日，超過 3 天改提前到假前的最後工作日（前一個工作日起就可做），頻率不變、不重複。",
+ markTitle:"📌 這天標記（雇主設定，同步給幫手）",markHint:"點選日期後在這裡設定：臨時假期比照法定假日（只保留整理床鋪和馬桶清洗 1 項；平日不標臨時假期就不列這一項）；Bella 休整天所有工作都跳開、提醒全停；Bella 休半天只作標註、不調整排程。週期性工作（每週／每兩週／每月）碰到週末、法定假日、臨時假期或 Bella 休整天，順延 3 天以內到下一個工作日，超過 3 天改提前到假前的最後工作日（前一個工作日起就可做），頻率不變、不重複。",
  markTemp:"🎌 臨時假期",markOff:"🌴 Bella 休整天（全部跳開）",markHalf:"🌗 Bella 休半天（不調整）",
  markOn:"已標記・點按取消",markOffBtn:"點按標記",
  markTempToast:"🎌 已標記臨時假期，排程自動調整",markTempCancelToast:"已取消臨時假期標記",
@@ -1306,7 +1337,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  tabToday:"Hari ini",tabCal:"Kalender",tabTodo:"Tugas",tabRec:"Catatan",tabGuide:"Panduan",
  guideTitle:"Jadwal pekerjaan",catchupTitle:"Urutan menyusul pekerjaan terlambat",catchupNote:"Satu pekerjaan susulan per hari saja, jangan ditumpuk di hari yang sama; hari Selasa (ganti seprai anak) hanya untuk merapikan yang ringan. Setelah dicentang selesai, jadwal berikutnya kembali ke hari tetapnya.",suggestedOn:"Disarankan dikerjakan",noneCatchup:"Tidak ada pekerjaan berkala yang terlambat 👍",next14:"Pekerjaan berkala 14 hari ke depan",anchorDay:"Tetap",
  todayTasks:"Pekerjaan hari ini",dayTasks:"Pekerjaan hari ini",progress:"Kemajuan",allDone:"Semua selesai, terima kasih! 🎉",
- dailySec:"Pekerjaan hari kerja (akhir pekan/libur resmi tidak dijadwalkan)",keepDailySec:"Tetap setiap hari (1 tugas)",weeklySec:"Tugas mingguan",bigSec:"Pembersihan berkala",overdueSec:"Terlambat, belum selesai",
+ dailySec:"Pekerjaan hari kerja (akhir pekan/libur resmi tidak dijadwalkan)",keepDailySec:"Tugas hari libur (akhir pekan/libur, 1 tugas)",weeklySec:"Tugas mingguan",bigSec:"Pembersihan berkala",overdueSec:"Terlambat, belum selesai",
  overdue:"Terlambat",deferredTag:"Ditunda",skippedTag:"Dilewati kali ini",doneAt:"Selesai pada",historyTag:"Catatan lama",
  before:"Before / Sebelum (boleh)",after:"After / Sesudah",mealPhoto:"Foto makan malam",addPhoto:"Upload foto",photoOpt:"Foto (tidak wajib)",addPhotoOpt:"Upload foto (tidak wajib)",addMoreOpt:"Upload foto lagi (tidak wajib)",
  tapUpload:"Ketuk: pilih foto",like:"Suka",defer:"Minta tunda",deferDirect:"Ubah tanggal",nudge:"Ingatkan",askQ:"Tanya",
@@ -1322,12 +1353,12 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  calMonth:"Bulan",calYear:"Tahun",legendDaily:"Harian/hari kerja",legendWeekly:"Mingguan",legendBig:"Berkala",legendDone:"Selesai",legendOd:"Terlambat",legendHoliday:"Hari libur resmi Taiwan",
  addEvent:"＋ Libur / acara khusus",eventTitle:"Isi",eventTitlePh:"mis. libur, pulang kampung, ada tamu",eventDate:"Tanggal mulai",eventEnd:"Tanggal selesai (boleh kosong)",eventDays:"Jumlah hari libur (boleh kosong; setengah hari isi 0.5)",
  eventType:"Jenis",typeLeave:"Libur",typeSpecial:"Acara khusus",save:"Simpan",cancel:"Batal",del:"Hapus",
- todoTitle:"Tugas & pengingat",pendingSec:"Permintaan menunggu persetujuan",myReqSec:"Permintaan saya",decidedSec:"Permintaan yang sudah diproses",nudgeSec:"Pesan pengingat",unfinishedSec:"Pekerjaan belum selesai",empTodoHint:"Di bagian atas majikan bisa menghapus tugas hari itu satu per satu atau sekaligus (untuk libur mendadak; hanya kali itu, bukan seluruh tugas; “Rapikan tempat tidur dan bersihkan toilet” tetap setiap hari dan tidak bisa dihapus). Di bawahnya hal yang perlu disetujui (perangkat baru, penundaan / ubah tanggal, selesai tanpa foto).",helperTodoHint:"Pekerjaan terlambat yang belum selesai ditaruh paling atas, kerjakan menyusul dulu (akhir pekan dan hari libur resmi Taiwan tidak ada pengingat terlambat; diingatkan hari kerja berikutnya; hari kerja pengganti seperti hari kerja); di bawahnya pengingat: pesan majikan, hasil permintaanmu, dan libur. Pekerjaan hari ini dikerjakan di halaman Hari ini.",todoGoToday:"Kerjakan di Hari ini",todoWorkSummary:"Belum selesai: terlambat {od} · hari ini {td}",nudgeUnread:"Belum dibaca",nudgeFrom:"Pesan majikan",errReasonRequired:"Tulis alasannya dulu ya, supaya majikan bisa menilai.",requiredTag:"wajib",
+ todoTitle:"Tugas & pengingat",pendingSec:"Permintaan menunggu persetujuan",myReqSec:"Permintaan saya",decidedSec:"Permintaan yang sudah diproses",nudgeSec:"Pesan pengingat",unfinishedSec:"Pekerjaan belum selesai",empTodoHint:"Di bagian atas majikan bisa menghapus tugas hari itu satu per satu atau sekaligus (untuk libur mendadak; hanya kali itu, bukan seluruh tugas; “Rapikan tempat tidur dan bersihkan toilet” hanya akhir pekan/libur, tidak diulang pada hari kerja, dan tidak bisa dihapus). Di bawahnya hal yang perlu disetujui (perangkat baru, penundaan / ubah tanggal, selesai tanpa foto).",helperTodoHint:"Pekerjaan terlambat yang belum selesai ditaruh paling atas, kerjakan menyusul dulu (akhir pekan dan hari libur resmi Taiwan tidak ada pengingat terlambat; diingatkan hari kerja berikutnya; hari kerja pengganti seperti hari kerja); di bawahnya pengingat: pesan majikan, hasil permintaanmu, dan libur. Pekerjaan hari ini dikerjakan di halaman Hari ini.",todoGoToday:"Kerjakan di Hari ini",todoWorkSummary:"Belum selesai: terlambat {od} · hari ini {td}",nudgeUnread:"Belum dibaca",nudgeFrom:"Pesan majikan",errReasonRequired:"Tulis alasannya dulu ya, supaya majikan bisa menilai.",requiredTag:"wajib",
  upcomingSec:"7 hari ke depan",eventsSec:"Libur & acara khusus",nonePending:"Tidak ada permintaan menunggu 👍",
  leaveQuery:"Cek hasil libur",leaveAll:"Semua",leaveYear:"Tahun ini",leaveMonth:"Bulan ini",leaveUpcoming:"Libur berikutnya",leavePast:"Sudah libur",leaveOngoing:"Sedang libur",
  leaveSummary:"Total {n} kali · {d} hari",leaveTaken:"Sudah diambil {d} hari",leaveNotYet:"Belum diambil {d} hari",leaveDays:"{d} hari",
  leaveNone:"Tidak ada catatan libur di rentang ini",leaveQueryHint:"Ketuk satu baris untuk lompat ke tanggalnya; hanya “Libur” yang dihitung, acara khusus tidak.",goExecute:"Kerjakan ›",viewDay:"Lihat tanggalnya ›",
- noneUnfinished:"Tidak ada pekerjaan tertunda, hebat 🎉",weekendNote:"Akhir pekan hanya 1 tugas: “Rapikan tempat tidur dan bersihkan toilet” (satu setiap hari, tanpa foto, dicentang tersendiri; jika Bella libur sehari penuh tugas ini juga dilewati); tugas harian lain hanya hari kerja. Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh pada akhir pekan, hari libur resmi, libur sementara, atau Bella libur sehari penuh: digeser ke hari kerja berikutnya bila 3 hari atau kurang, dimajukan ke hari kerja terakhir sebelum libur bila lebih dari 3 hari; beda beberapa hari tidak apa-apa, frekuensi tidak berubah. Akhir pekan tidak ada pengingat terlambat; diingatkan menyusul hari kerja berikutnya.",errRestDay:"Tugas ini hanya bisa dipindah ke hari kerja; akhir pekan, hari libur resmi, libur sementara, dan Bella libur sehari penuh tidak bisa dipilih, silakan pilih hari kerja (hari kerja pengganti boleh; Bella libur setengah hari boleh).",noneUpcoming:"Tidak ada pembersihan berkala dalam 7 hari",
+ noneUnfinished:"Tidak ada pekerjaan tertunda, hebat 🎉",weekendNote:"Akhir pekan hanya 1 tugas: “Rapikan tempat tidur dan bersihkan toilet” (hanya akhir pekan/libur, pekerjaan hari kerja sudah termasuk jadi tidak diulang, tanpa foto, dicentang tersendiri; jika Bella libur sehari penuh tugas ini juga dilewati); tugas harian lain hanya hari kerja. Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh pada akhir pekan, hari libur resmi, libur sementara, atau Bella libur sehari penuh: digeser ke hari kerja berikutnya bila 3 hari atau kurang, dimajukan ke hari kerja terakhir sebelum libur bila lebih dari 3 hari; beda beberapa hari tidak apa-apa, frekuensi tidak berubah. Akhir pekan tidak ada pengingat terlambat; diingatkan menyusul hari kerja berikutnya.",errRestDay:"Tugas ini hanya bisa dipindah ke hari kerja; akhir pekan, hari libur resmi, libur sementara, dan Bella libur sehari penuh tidak bisa dipilih, silakan pilih hari kerja (hari kerja pengganti boleh; Bella libur setengah hari boleh).",noneUpcoming:"Tidak ada pembersihan berkala dalam 7 hari",
  approve:"Setujui",reject:"Tidak setuju",autoApproved:"2 hari tanpa jawaban, otomatis disetujui",approved:"Disetujui",rejected:"Tidak disetujui",pending:"Menunggu",
  reqDefer:"Minta tunda ke",reqSkip:"Minta lewati kali ini",reason:"Alasan",fromDate:"Semula",toDate:"Diubah ke",
  cancelReq:"Batalkan permintaan",gotIt:"Mengerti",replyPh:"Balasan (boleh kosong)",sendReply:"Balas",
@@ -1339,7 +1370,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  sendNudge:"Kirim",
  recTitle:"Catatan & ekspor",stat3m:"Selesai 3 bulan terakhir",statDone:"Selesai (3 bln)",statMiss:"Belum selesai (3 bln)",
  exportCsv:"⬇️ Ekspor daftar (Excel CSV)",copyList:"📋 Salin daftar",copied:"Sudah disalin!",exportNote:"Daftar berisi tanggal dan status setiap pekerjaan 3 bulan terakhir.",
- periodicSec:"Ringkasan semua tugas (terakhir / berikutnya / terlambat)",recDaily:"Pekerjaan hari kerja (akhir pekan/libur resmi tidak dijadwalkan)",recKeep:"Tetap setiap hari (1 tugas)",recWeekly:"Pekerjaan mingguan",recBiweekly:"Pekerjaan setiap 2 minggu",recMonthly:"Pekerjaan bulanan",recExpandHint:"Ketuk kelompok untuk lihat detail (terakhir / berikutnya / terlambat); ❗ adalah jumlah yang terlambat + jatuh tempo hari ini dan belum selesai",recOverdueN:"⚠ Terlambat {n}",recTodayN:"● Jatuh tempo hari ini {n}",recentSec:"Terakhir selesai",noneRecent:"Belum ada catatan selesai",
+ periodicSec:"Ringkasan semua tugas (terakhir / berikutnya / terlambat)",recDaily:"Pekerjaan hari kerja (akhir pekan/libur resmi tidak dijadwalkan)",recKeep:"Tugas hari libur (akhir pekan/libur, 1 tugas)",recWeekly:"Pekerjaan mingguan",recBiweekly:"Pekerjaan setiap 2 minggu",recMonthly:"Pekerjaan bulanan",recExpandHint:"Ketuk kelompok untuk lihat detail (terakhir / berikutnya / terlambat); ❗ adalah jumlah yang terlambat + jatuh tempo hari ini dan belum selesai",recOverdueN:"⚠ Terlambat {n}",recTodayN:"● Jatuh tempo hari ini {n}",recentSec:"Terakhir selesai",noneRecent:"Belum ada catatan selesai",
  allTasks:"Ringkasan semua tugas",overviewCalHint:"Isi dan frekuensi semua tugas; ketuk kelompok untuk lihat detailnya.",exportOverview:"⬇️ Ekspor daftar tugas (CSV)",shareOverview:"📤 Bagikan daftar tugas",copyOverview:"📋 Salin daftar tugas",shareCopied:"Daftar tugas sudah disalin, bisa ditempel untuk dibagikan",csvFreq:"Frekuensi",csvDetail:"Isi tugas",
  cloudSec:"Pengaturan sinkronisasi cloud",cloudNote:"Tabel cloud sudah dibuat; SQL versi baru di bawah adalah penguatan keamanan, majikan jalankan sekali di SQL Editor Supabase, lalu muat ulang dan pastikan tampil Tersinkron. Agar cloud terhubung, buka berkas yang diekspor di Chrome (jika dibuka di dalam Muse, koneksi luar terblokir dan cloud tidak akan terhubung), lalu isi kode sinkronisasi rumah (majikan dan pembantu memakai kode yang sama).",
  cloudStatus:"Status saat ini",codeFilled:"Kode sudah diisi (tidak ditampilkan)",codeMissing:"Kode belum diisi, silakan isi di bawah",saveCodeSync:"Simpan kode & sinkronkan sekarang",helperCodeNote:"Tanyakan kode sinkronisasi yang sedang dipakai kepada majikan, isi di kotak di atas, lalu ketuk \u201cSimpan kode & sinkronkan sekarang\u201d.",helperSetupBanner:"Kode sinkronisasi belum diisi, data sementara tersimpan di HP ini. Tanyakan kode saat ini kepada majikan, lalu isi di bagian bawah halaman Catatan.",helperLockedBanner:"Kode sinkronisasi salah, data cloud tidak bisa dibuka; data sementara tersimpan di HP ini. Tanyakan kode saat ini kepada majikan, lalu isi di bagian bawah halaman Catatan.",sqlRef:"SQL (penguatan keamanan cloud, majikan jalankan sekali)",goFillCode:"Isi kode",
@@ -1496,7 +1527,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  statusDone:"Selesai",statusMiss:"Belum selesai",statusSkip:"Dilewati",statusDefer:"Ditunda",
  csvDate:"Tanggal",csvTask:"Pekerjaan",csvCat:"Kategori",csvStatus:"Status",csvDoneAt:"Waktu selesai",csvNote:"Catatan",
  backStep:"Kembali",nextStep:"Berikutnya",backTop:"Ke atas",replyForYou:"Pembantu membalas pesanmu",
- archiveSec:"Arsip lama (catatan pembantu)",archiveNote:"Daftar bahasa Mandarin jadi acuan; detail bahasa Indonesia sudah digabung ke keterangan tugas. Anti-tungau bersamaan dengan ganti seprai. Pekerjaan harian (termasuk makan malam anak) hanya hari kerja; akhir pekan dan hari libur resmi Taiwan tugas harian hanya 1 tugas setiap hari “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto), tugas harian lain tidak dijadwalkan; tugas mingguan yang jatuh pada hari libur resmi otomatis digeser ke hari kerja berikutnya, tidak dilewati, selama digeser tidak dihitung terlambat dan pengingat berhenti; hari kerja pengganti seperti hari kerja. Majikan bisa menghapus tugas kali itu pada libur mendadak, tetapi tugas tetap setiap hari tidak bisa dihapus. Foto makan malam wajib dan masuk pengingat 16:30; pukul 16:30 adalah pengingat, bukan batas akhir. Patokan mulai resmi: tugas harian hari kerja dan mingguan sampai 14/12 dihitung selesai; mulai 15/12 pembantu mencentang / upload sendiri. Tugas setiap 2 minggu / bulanan dimasukkan dari tanggal selesai yang dicatat.",
+ archiveSec:"Arsip lama (catatan pembantu)",archiveNote:"Daftar bahasa Mandarin jadi acuan; detail bahasa Indonesia sudah digabung ke keterangan tugas. Anti-tungau bersamaan dengan ganti seprai. Pekerjaan harian (termasuk makan malam anak) hanya hari kerja; pekerjaan hari kerja sudah termasuk rapikan tempat tidur dan bersihkan toilet, jadi tugas hari libur itu tidak diulang pada hari kerja. Akhir pekan dan hari libur resmi Taiwan tugas harian hanya 1 tugas “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto), tugas harian lain tidak dijadwalkan; tugas mingguan yang jatuh pada hari libur resmi otomatis digeser ke hari kerja berikutnya, tidak dilewati, selama digeser tidak dihitung terlambat dan pengingat berhenti; hari kerja pengganti seperti hari kerja. Majikan bisa menghapus tugas kali itu pada libur mendadak, tetapi tugas hari libur itu tidak bisa dihapus. Foto makan malam wajib dan masuk pengingat 16:30; pukul 16:30 adalah pengingat, bukan batas akhir. Patokan mulai resmi: tugas harian hari kerja dan mingguan sampai 14/12 dihitung selesai; mulai 15/12 pembantu mencentang / upload sendiri. Tugas setiap 2 minggu / bulanan dimasukkan dari tanggal selesai yang dicatat.",
  histCount:"catatan selesai lama",exportArchive:"⬇️ Ekspor arsip lama (CSV)",errDatePast:"Tanggal baru tidak boleh sebelum hari ini",
  noPhotoBtn:"📝 Tanpa foto? Tulis alasan & minta izin",noPhotoBtnEmp:"📝 Setujui selesai tanpa foto",
  noPhotoTitle:"Tanpa foto After, belum bisa langsung selesai 📸",
@@ -1515,7 +1546,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  reqNoPhoto:"Minta selesai tanpa foto",approveNoPhoto:"✅ Setujui & tandai selesai",rejectNoPhoto:"✕ Tidak setuju, upload foto",
  photoExempt:"✅ Disetujui",photoPending:"🙋 Alasan ditinjau",approvedByLabel:"Disetujui oleh",decidedByLabel:"Diputuskan oleh",
  baselineTitle:"📌 Patokan mulai resmi (sampai 14/12 selesai · mulai 15/12 dicatat resmi)",
- baselineDaily:"Tugas harian hanya hari kerja; akhir pekan dan hari libur resmi Taiwan seperti akhir pekan: tugas harian hanya 1 tugas setiap hari “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto), tugas harian lain tidak dijadwalkan; pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh pada akhir pekan, hari libur resmi, libur sementara, atau Bella libur sehari penuh tidak dilewati: digeser ke hari kerja berikutnya bila 3 hari atau kurang (mis. ganti sarung bantal hari Jumat yang libur digeser ke Senin), dimajukan ke hari kerja terakhir sebelum libur bila liburnya panjang lebih dari 3 hari, frekuensi tidak berubah; Bella libur sehari penuh juga melewati rapikan tempat tidur & toilet dan semua pengingat berhenti, Bella libur setengah hari hanya tanda dan jadwal tetap. Selama digeser tidak dihitung terlambat dan pengingat berhenti; hari kerja pengganti seperti hari kerja. Sampai 14/12 semuanya dihitung selesai; mulai 15/12 pembantu mencentang / upload sendiri.",
+ baselineDaily:"Tugas harian hanya hari kerja; pekerjaan hari kerja sudah termasuk rapikan tempat tidur dan bersihkan toilet, jadi tugas hari libur itu tidak diulang pada hari kerja (tidak masuk total/belum selesai hari itu, tidak diingatkan, tidak terlambat). Akhir pekan dan hari libur resmi Taiwan seperti akhir pekan: tugas harian hanya 1 tugas “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto), tugas harian lain tidak dijadwalkan; pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh pada akhir pekan, hari libur resmi, libur sementara, atau Bella libur sehari penuh tidak dilewati: digeser ke hari kerja berikutnya bila 3 hari atau kurang (mis. ganti sarung bantal hari Jumat yang libur digeser ke Senin), dimajukan ke hari kerja terakhir sebelum libur bila liburnya panjang lebih dari 3 hari, frekuensi tidak berubah; Bella libur sehari penuh juga melewati rapikan tempat tidur & toilet dan semua pengingat berhenti, Bella libur setengah hari hanya tanda dan jadwal tetap. Selama digeser tidak dihitung terlambat dan pengingat berhenti; hari kerja pengganti seperti hari kerja. Sampai 14/12 semuanya dihitung selesai; mulai 15/12 pembantu mencentang / upload sendiri.",
  baselineOther:"Tugas setiap 2 minggu / bulanan: semua tanggal selesai yang dicatat sebelumnya sudah dimasukkan; hanya catatan selesai bertanggal yang diakui. Jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode; yang sudah lewat dan belum dikerjakan masuk daftar tertunda dengan jumlah hari terlambatnya, dan pembantu mengerjakannya menyusul mulai hari ini.",
  baselineTodo:"Tugas terlambat belum selesai saat ini ada {n}: mingguan belum selesai {w}, setiap 2 minggu / bulanan terlambat {i}, harian hari kerja mulai 15/12 belum dicentang {d}. Pekerjaan terlambat dikerjakan menyusul di kelompok “Pekerjaan lama yang terlambat” di bawah, dan pekerjaan hari ini dicentang / diupload di kelompok “Pekerjaan hari ini”.",
  presumedTag:"Ditandai selesai (sampai 14/12)",presumedLine:"✅ Tugas harian hari kerja/mingguan sampai 14/12 (termasuk) sudah ditandai selesai",
@@ -1527,7 +1558,7 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  todayCatNote:"Pekerjaan dikelompokkan dan dilipat; ❗ adalah jumlah yang belum selesai. Ketuk kelompok untuk lihat detail, lalu centang / upload foto untuk memperbarui.",
  catUnfN:"❗ Belum selesai {n}",catAllDone:"✅ Semua selesai",catNoneUnf:"✅ Tidak ada yang tertunda",photoMissingN:"❗ Kurang {n}",
  checkHint:"👆 Ketuk kelompok di bawah untuk lihat detail; setelah dibuka, ketuk lingkaran di kiri untuk mencentang selesai. Yang bertanda 📸 After wajib harus upload foto dulu.",
- empCheckHint:"👀 Ketuk kelompok di bawah untuk melihat penyelesaian pembantu; pekerjaan yang belum selesai bisa diingatkan, atau majikan bisa menghapus kali itu untuk libur mendadak (“Rapikan tempat tidur dan bersihkan toilet” tetap setiap hari dan tidak bisa dihapus).",empPhotoHint:"Ketuk foto untuk memperbesar",empPhotoNone:"Belum diupload",
+ empCheckHint:"👀 Ketuk kelompok di bawah untuk melihat penyelesaian pembantu; pekerjaan yang belum selesai bisa diingatkan, atau majikan bisa menghapus kali itu untuk libur mendadak (“Rapikan tempat tidur dan bersihkan toilet” hanya akhir pekan/libur, tidak diulang pada hari kerja, dan tidak bisa dihapus).",empPhotoHint:"Ketuk foto untuk memperbesar",empPhotoNone:"Belum diupload",
  empNeedAfter:"⚠️ Pembantu belum mengupload foto After; ketuk \u201cIngatkan\u201d di bawah untuk mengingatkannya.",empNeedMeal:"⚠️ Pembantu belum mengupload foto makan malam; ketuk \u201cIngatkan\u201d di bawah untuk mengingatkannya.",
  empPhotoRemindBefore:"📸 Status upload foto After hari ini (termasuk makan malam)",empPhotoRemindLate:"⏰ Foto After berikut belum diupload pembantu; bisa diingatkan",empPhotoRemindAll:"📸 Semua foto After hari ini (termasuk makan malam) sudah diupload",
  empPhotoRemindNote:"Ketuk item untuk membuka tugasnya; yang belum selesai bisa diingatkan. Upload terlambat / menyusul boleh.",
@@ -1536,31 +1567,31 @@ id:{appSub:"Mari rawat rumah bersama 🏡",login:"Masuk",register:"Daftar",usern
  eventErr:"Isi isi acara dan tanggal mulai dulu ya.",deferErr:"Pilih tanggal baru dulu ya.",
  rejectConfirm:"Yakin tidak menyetujui permintaan ini?",approveNoPhotoConfirm:"Setelah disetujui, pekerjaan langsung ditandai selesai (tanpa foto After). Yakin?",
  exported:"Daftar sudah diekspor ⬇️",prevPage:"Halaman sebelumnya",nextPage:"Halaman berikutnya",
- empTodoManageTitle:"🧹 Kelola tugas hari ini (majikan menghapus)",empTodoManageNote:"Saat libur mendadak atau hari ini tidak perlu dikerjakan, majikan bisa menghapus satu per satu atau membersihkan semua tugas saat ini sekaligus (termasuk yang terlambat). Yang dihapus hanya hari/kali itu, bukan seluruh tugas; jadwal berikutnya tetap. “Rapikan tempat tidur dan bersihkan toilet” satu setiap hari, tanpa foto, selalu tetap dan tidak bisa dihapus. Penghapusan tersinkron ke pembantu: dia tidak perlu mengerjakan dan tidak dihitung terlambat.",
+ empTodoManageTitle:"🧹 Kelola tugas hari ini (majikan menghapus)",empTodoManageNote:"Saat libur mendadak atau hari ini tidak perlu dikerjakan, majikan bisa menghapus satu per satu atau membersihkan semua tugas saat ini sekaligus (termasuk yang terlambat). Yang dihapus hanya hari/kali itu, bukan seluruh tugas; jadwal berikutnya tetap. “Rapikan tempat tidur dan bersihkan toilet” hanya 1 tugas pada akhir pekan / libur resmi / libur sementara, tanpa foto, tidak diulang pada hari kerja, dan saat ditampilkan tidak bisa dihapus. Penghapusan tersinkron ke pembantu: dia tidak perlu mengerjakan dan tidak dihitung terlambat.",
  holidayCleanupTitle:"🎌 {date} {name}・Pembersihan hari libur",holidayAutoNote:"Hari ini hari libur resmi Taiwan dan sudah otomatis seperti akhir pekan: tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas (tanpa foto), tugas harian lain hari ini tidak dijadwalkan; tugas mingguan hari ini tidak dilewati, otomatis digeser ke hari kerja berikutnya. Tidak dihitung terlambat, pengingat berhenti, tidak perlu dihapus satu per satu. Jika masih ada tugas terlambat sebelumnya yang ingin dibersihkan, hapus sekaligus di bawah (termasuk terlambat, tugas tetap dipertahankan).",
  holidayNote:"Hari libur resmi Taiwan: seperti akhir pekan, tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas (tanpa foto), tugas harian lain tidak dijadwalkan; pekerjaan berkala hari ini tidak dilewati, digeser ke hari kerja berikutnya {next}, atau dimajukan ke hari kerja terakhir sebelum libur bila liburnya panjang (geser lebih dari 3 hari). Tidak dihitung terlambat, pengingat berhenti.",
- cnyWorkNote:"Label libur Imlek tetap ditampilkan, dan selama Imlek 4–10/2 pekerjaan dijadwalkan seperti hari kerja biasa (termasuk Sabtu dan Minggu): tugas harian / mingguan / berkala tetap seperti biasa, tidak digeser dan tidak dimajukan, pengingat seperti biasa. Pengecualian: 4/2, 5/2, 6/2 adalah hari libur sehari penuh pekerja (Bella libur sehari penuh), ketiga hari itu tidak ada pekerjaan apa pun dan pekerjaan berkala digeser ke hari kerja berikutnya; mulai 7/2 kembali seperti hari kerja biasa. Pengecualian makan malam dan tempat tidur selama keluarga di luar negeri 28/1–10/2 lihat tanda ✈️ Keluarga di luar negeri.",
+ cnyWorkNote:"Label libur Imlek tetap ditampilkan, dan selama Imlek 4–10/2 pekerjaan dijadwalkan seperti hari kerja biasa (termasuk Sabtu dan Minggu): tugas harian / mingguan / berkala tetap seperti biasa, tidak digeser dan tidak dimajukan, pengingat seperti biasa; karena seperti hari kerja, tugas akhir pekan/libur “rapikan tempat tidur dan bersihkan toilet” tidak ditampilkan (sudah termasuk pekerjaan hari kerja). Pengecualian: 4/2, 5/2, 6/2 adalah hari libur sehari penuh pekerja (Bella libur sehari penuh), ketiga hari itu tidak ada pekerjaan apa pun dan pekerjaan berkala digeser ke hari kerja berikutnya; mulai 7/2 kembali seperti hari kerja biasa. Pengecualian makan malam dan tempat tidur selama keluarga di luar negeri 28/1–10/2 lihat tanda ✈️ Keluarga di luar negeri.",
   awayShort:"Keluarga di luar negeri",awayLegend:"Keluarga di luar negeri",
-  awayNote:"✈️ Keluarga di luar negeri (28/1–10/2, Bella bekerja sendiri di Taiwan): makan malam anak tidak dijadwalkan, tidak ada pengingat 16:30, tidak dihitung terlambat, mulai lagi 11/2; tempat tidur tidak dipakai, tidak perlu dirapikan sesering biasanya — pembersihan tempat tidur dewasa cukup sekali sebelum 7/2 dan tempat tidur anak cukup sekali sebelum 10/2 (boleh dikerjakan lebih awal pada hari kerja mana pun dalam periode ini; sebelum batas waktu tidak dihitung terlambat dan tidak diingatkan); tugas harian “rapikan tempat tidur dan bersihkan toilet” — tempat tidur tidak perlu dirapikan, cukup bersihkan toilet; pekerjaan lain tetap seperti biasa (Imlek 4–10/2 seperti hari kerja). Selain itu 30/1, 31/1, 4/2, 5/2, 6/2 (total 5 hari) adalah hari libur sehari penuh pekerja: hari itu tidak ada pekerjaan apa pun (termasuk rapikan tempat tidur & bersihkan toilet), tidak ada pengingat, tidak dihitung terlambat, dan pekerjaan berkala digeser ke hari kerja berikutnya.",
+  awayNote:"✈️ Keluarga di luar negeri (28/1–10/2, Bella bekerja sendiri di Taiwan): makan malam anak tidak dijadwalkan, tidak ada pengingat 16:30, tidak dihitung terlambat, mulai lagi 11/2; tempat tidur tidak dipakai, tidak perlu dirapikan sesering biasanya — pembersihan tempat tidur dewasa cukup sekali sebelum 7/2 dan tempat tidur anak cukup sekali sebelum 10/2 (boleh dikerjakan lebih awal pada hari kerja mana pun dalam periode ini; sebelum batas waktu tidak dihitung terlambat dan tidak diingatkan); pada hari kerja “rapikan tempat tidur dan bersihkan toilet” tidak diulang; saat ditampilkan pada akhir pekan/libur, tempat tidur tidak perlu dirapikan, cukup bersihkan toilet; pekerjaan lain tetap seperti biasa (Imlek 4–10/2 seperti hari kerja, tugas itu juga tidak ditampilkan). Selain itu 30/1, 31/1, 4/2, 5/2, 6/2 (total 5 hari) adalah hari libur sehari penuh pekerja: hari itu tidak ada pekerjaan apa pun (termasuk rapikan tempat tidur & bersihkan toilet), tidak ada pengingat, tidak dihitung terlambat, dan pekerjaan berkala digeser ke hari kerja berikutnya.",
   awayDeadlineTag:"✈️ Keluarga di luar negeri · cukup sekali sebelum {date}",
   awayKeepTag:"✈️ Keluarga di luar negeri · tempat tidur tidak perlu dirapikan, cukup bersihkan toilet",
-  awayKeepDetail:"Selama keluarga di luar negeri (28/1–10/2): tempat tidur tidak dipakai dan tidak perlu dirapikan; hari ini cukup bersihkan toilet. Tanpa foto, langsung centang.",
+  awayKeepDetail:"Selama keluarga di luar negeri (28/1–10/2), tugas akhir pekan/libur: tempat tidur tidak dipakai dan tidak perlu dirapikan; hari ini cukup bersihkan toilet. Hari kerja tugas ini tidak diulang. Tanpa foto, langsung centang.",
  makeupNote:"Hari kerja pengganti: dijadwalkan seperti hari kerja, pengingat seperti biasa.",makeupTag:"Hari kerja pengganti",
- bulkDeleteToday:"🗑 Hapus semua tugas hari ini ({n}, pertahankan rapikan tempat tidur & toilet)",bulkDeleteOverdue:"🗑 Hapus semua tugas terlambat saat ini ({n}, pertahankan rapikan tempat tidur & toilet)",
- bulkDeleteNone:"Saat ini tidak ada tugas yang bisa dihapus; hari ini hanya “Rapikan tempat tidur dan bersihkan toilet”.",deleteListSec:"Hapus satu per satu",
- deleteOcc:"🗑 Hapus kali ini",deleteOccConfirm:"Yakin menghapus “{name}” pada {date} kali ini?\nHanya kali ini, bukan seluruh tugas; jadwal berikutnya tetap, pembantu tidak perlu mengerjakan dan tidak dihitung terlambat. “Rapikan tempat tidur dan bersihkan toilet” tidak akan dihapus.",
- bulkDeleteConfirm:"Yakin menghapus {n} tugas saat ini sekaligus?\n{list}\nHanya hari/kali itu, bukan seluruh tugas; jadwal berikutnya tetap. “Rapikan tempat tidur dan bersihkan toilet” tetap setiap hari dan tidak akan dihapus. Penghapusan tersinkron ke pembantu.",
- deleteOccToast:"🗑 Kali ini sudah dihapus, jadwal berikutnya tetap",bulkDeleteToast:"🗑 {n} tugas sudah dihapus, hanya “Rapikan tempat tidur dan bersihkan toilet” yang dipertahankan",
+ bulkDeleteToday:"🗑 Hapus semua tugas hari ini ({n})",bulkDeleteOverdue:"🗑 Hapus semua tugas terlambat saat ini ({n}, pertahankan rapikan tempat tidur & toilet)",
+ bulkDeleteNone:"Saat ini tidak ada tugas yang bisa dihapus.",deleteListSec:"Hapus satu per satu",
+ deleteOcc:"🗑 Hapus kali ini",deleteOccConfirm:"Yakin menghapus “{name}” pada {date} kali ini?\nHanya kali ini, bukan seluruh tugas; jadwal berikutnya tetap, pembantu tidak perlu mengerjakan dan tidak dihitung terlambat. Tugas akhir pekan/libur “Rapikan tempat tidur dan bersihkan toilet” tidak akan dihapus.",
+ bulkDeleteConfirm:"Yakin menghapus {n} tugas saat ini sekaligus?\n{list}\nHanya hari/kali itu, bukan seluruh tugas; jadwal berikutnya tetap. Tugas akhir pekan/libur “Rapikan tempat tidur dan bersihkan toilet” tidak akan dihapus. Penghapusan tersinkron ke pembantu.",
+ deleteOccToast:"🗑 Kali ini sudah dihapus, jadwal berikutnya tetap",bulkDeleteToast:"🗑 {n} tugas sudah dihapus",
  deletedTodaySec:"Tugas yang dihapus hari ini (majikan bisa memulihkan)",restoreOcc:"↩️ Pulihkan kali ini",restoreOccToast:"↩️ Tugas kali ini sudah dipulihkan",
- keepDailyTag:"🔒 Tetap setiap hari・tanpa foto",keepDailyDone:"Hari ini sudah selesai",keepDailyPending:"Hari ini belum selesai (tanpa foto, langsung centang)",
- viewTodayKeep:"Lihat hari ini (hanya tugas tetap)",dueTodayTag:"Hari ini",overdueTagShort:"Terlambat",
- holidayGuideTitle:"🎌 Hari libur resmi Taiwan (2026–2027)",holidayGuideNote:"Tabel hari libur resmi Taiwan bawaan (2026–2027, termasuk libur pengganti; lintas tahun termasuk pengganti 31/12/2027 dan 1/1/2028), bukan sinkronisasi langsung. Hari libur seperti akhir pekan: tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas tanpa foto, tugas harian lain tidak dijadwalkan; tugas mingguan yang jatuh pada hari libur resmi tidak dilewati, otomatis digeser ke hari kerja berikutnya (mis. ganti sarung bantal Jumat 25/12/2026 Hari Konstitusi digeser ke Senin 28/12, Jumat 1/1/2027 digeser ke Senin 4/1; jika libur panjang membuat geseran bertabrakan dengan tugas yang sama minggu berikutnya, digabung dan dikerjakan sekali, tidak dobel), selama digeser tidak dihitung terlambat dan pengingat berhenti. Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh tempo pada akhir pekan, hari libur resmi, libur sementara yang ditandai majikan di kalender, atau Bella libur sehari penuh memakai aturan yang sama: digeser ke hari kerja berikutnya bila gesernya 3 hari atau kurang (beda beberapa hari tidak apa-apa, maksudnya kira-kira setiap 2 minggu / setiap bulan); bila liburnya panjang dan gesernya lebih dari 3 hari, dimajukan ke hari kerja terakhir sebelum libur (ditampilkan boleh dikerjakan mulai hari kerja sebelumnya, kartu dan kalender menandai alasannya); frekuensi tidak berubah, tidak dihitung ulang karena geseran, tidak dobel, dan baru dihitung terlambat jika belum dikerjakan sejak tanggal geser/maju itu. Majikan memilih tanggal di kalender untuk menandai/membatalkan libur sementara, Bella libur sehari penuh (semua pekerjaan dilewati termasuk rapikan tempat tidur & toilet, semua pengingat berhenti), dan Bella libur setengah hari (hanya tanda, jadwal tidak berubah); tanda tersinkron ke pembantu dan pembantu hanya bisa melihat. Tahun 2026 dan 2027 Taiwan hanya libur pengganti, tanpa hari kerja pengganti; jika nanti ada hari kerja pengganti, program menjadwalkannya seperti hari kerja. Pengecualian: Imlek 2027 tanggal 4–10/2 label libur tetap ditampilkan di kalender, tetapi ketujuh hari dijadwalkan seperti hari biasa — termasuk Sabtu 6/2 dan Minggu 7/2 juga seperti hari kerja biasa (semua tugas harian / mingguan / berkala, tidak mengikuti aturan akhir pekan/libur, tidak digeser dan tidak dimajukan). Tanda libur sementara atau Bella libur sehari penuh dari majikan tetap bisa menimpa aturan ini. Hari libur sehari penuh pekerja sudah ditandai di muka, total 5 hari: 30/1, 31/1, 4/2, 5/2, 6/2/2027, sama seperti Bella libur sehari penuh — hari itu tidak ada pekerjaan apa pun (termasuk rapikan tempat tidur & bersihkan toilet, tugas harian, pekerjaan berkala, dan foto makan malam), tidak ada pengingat, tidak dihitung terlambat, dan pekerjaan berkala digeser/dimajukan menurut aturan libur sehari penuh; 4–6/2 tetap libur walaupun berada dalam masa Imlek seperti hari kerja, dan mulai 7/2 kembali seperti hari kerja biasa.",
+ keepDailyTag:"🔒 Akhir pekan/libur・tanpa foto",keepDailyDone:"Hari ini sudah selesai",keepDailyPending:"Hari ini belum selesai (tanpa foto, langsung centang)",
+ viewTodayKeep:"Lihat hari ini (hanya tugas hari libur)",dueTodayTag:"Hari ini",overdueTagShort:"Terlambat",
+ holidayGuideTitle:"🎌 Hari libur resmi Taiwan (2026–2027)",holidayGuideNote:"Tabel hari libur resmi Taiwan bawaan (2026–2027, termasuk libur pengganti; lintas tahun termasuk pengganti 31/12/2027 dan 1/1/2028), bukan sinkronisasi langsung. Hari libur seperti akhir pekan: tugas harian hanya “Rapikan tempat tidur dan bersihkan toilet” 1 tugas tanpa foto, tugas harian lain tidak dijadwalkan; pekerjaan hari kerja sudah termasuk rapikan tempat tidur dan bersihkan toilet, jadi tugas itu tidak diulang pada hari kerja, tidak masuk total/belum selesai hari itu, tidak diingatkan, dan tidak terlambat; tugas mingguan yang jatuh pada hari libur resmi tidak dilewati, otomatis digeser ke hari kerja berikutnya (mis. ganti sarung bantal Jumat 25/12/2026 Hari Konstitusi digeser ke Senin 28/12, Jumat 1/1/2027 digeser ke Senin 4/1; jika libur panjang membuat geseran bertabrakan dengan tugas yang sama minggu berikutnya, digabung dan dikerjakan sekali, tidak dobel), selama digeser tidak dihitung terlambat dan pengingat berhenti. Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh tempo pada akhir pekan, hari libur resmi, libur sementara yang ditandai majikan di kalender, atau Bella libur sehari penuh memakai aturan yang sama: digeser ke hari kerja berikutnya bila gesernya 3 hari atau kurang (beda beberapa hari tidak apa-apa, maksudnya kira-kira setiap 2 minggu / setiap bulan); bila liburnya panjang dan gesernya lebih dari 3 hari, dimajukan ke hari kerja terakhir sebelum libur (ditampilkan boleh dikerjakan mulai hari kerja sebelumnya, kartu dan kalender menandai alasannya); frekuensi tidak berubah, tidak dihitung ulang karena geseran, tidak dobel, dan baru dihitung terlambat jika belum dikerjakan sejak tanggal geser/maju itu. Majikan memilih tanggal di kalender untuk menandai/membatalkan libur sementara, Bella libur sehari penuh (semua pekerjaan dilewati termasuk rapikan tempat tidur & toilet, semua pengingat berhenti), dan Bella libur setengah hari (hanya tanda, jadwal tidak berubah); tanda tersinkron ke pembantu dan pembantu hanya bisa melihat. Tahun 2026 dan 2027 Taiwan hanya libur pengganti, tanpa hari kerja pengganti; jika nanti ada hari kerja pengganti, program menjadwalkannya seperti hari kerja. Pengecualian: Imlek 2027 tanggal 4–10/2 label libur tetap ditampilkan di kalender, tetapi ketujuh hari dijadwalkan seperti hari biasa — termasuk Sabtu 6/2 dan Minggu 7/2 juga seperti hari kerja biasa (semua tugas harian / mingguan / berkala, tidak mengikuti aturan akhir pekan/libur, tidak digeser dan tidak dimajukan, dan tugas hari libur “rapikan tempat tidur dan bersihkan toilet” juga tidak ditampilkan). Tanda libur sementara atau Bella libur sehari penuh dari majikan tetap bisa menimpa aturan ini. Hari libur sehari penuh pekerja sudah ditandai di muka, total 5 hari: 30/1, 31/1, 4/2, 5/2, 6/2/2027, sama seperti Bella libur sehari penuh — hari itu tidak ada pekerjaan apa pun (termasuk rapikan tempat tidur & bersihkan toilet, tugas harian, pekerjaan berkala, dan foto makan malam), tidak ada pengingat, tidak dihitung terlambat, dan pekerjaan berkala digeser/dimajukan menurut aturan libur sehari penuh; 4–6/2 tetap libur walaupun berada dalam masa Imlek seperti hari kerja, dan mulai 7/2 kembali seperti hari kerja biasa.",
  holidayYear:"Hari libur resmi Taiwan {y}",substituteTag:"Libur pengganti",noMakeupNote:"2026–2027 tidak ada hari kerja pengganti (hanya libur pengganti)",
  weeklyShiftTag:"🎌 Digeser dari {from} ({name}) → {to}",weeklyShiftMerged:"digabung dengan minggu ini, dikerjakan sekali",weeklyShiftLegend:"Tugas mingguan digeser dari hari libur",weeklyShiftNote:"Semula {from} ({name}) adalah hari libur resmi Taiwan, jadi tugas mingguan ini digeser ke hari kerja berikutnya {to}; tidak dilewati dan tidak dihitung terlambat.",
  shiftTag:"🎌 Digeser dari {from} ({reason}) → {to}",shiftEarlyTag:"🎌 Dimajukan dari {from} ({reason}, libur panjang) → {to} (digeser ke {after} terlalu lama)",
  weekendShort:"akhir pekan",tempHolidayShort:"libur sementara",helperOffShort:"Bella libur sehari penuh",helperHalfShort:"Bella libur setengah hari",
  shiftLegend:"Digeser / dimajukan (libur panjang)",earlyWindowTag:"Boleh dikerjakan lebih awal",destackTag:"↪️ Digeser dari {from} karena bertabrakan → {to}",
- markTitle:"📌 Tanda hari ini (diatur majikan, tersinkron ke pembantu)",markHint:"Pilih tanggal lalu atur di sini: libur sementara seperti hari libur resmi (tugas harian hanya rapikan tempat tidur & toilet 1 tugas); Bella libur sehari penuh semua pekerjaan dilewati dan pengingat berhenti; Bella libur setengah hari hanya tanda, jadwal tidak berubah. Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh pada akhir pekan, hari libur resmi, libur sementara, atau Bella libur sehari penuh: digeser ke hari kerja berikutnya bila gesernya 3 hari atau kurang; bila lebih dari 3 hari dimajukan ke hari kerja terakhir sebelum libur (boleh dikerjakan mulai hari kerja sebelumnya), frekuensi tidak berubah dan tidak dobel.",
+ markTitle:"📌 Tanda hari ini (diatur majikan, tersinkron ke pembantu)",markHint:"Pilih tanggal lalu atur di sini: libur sementara seperti hari libur resmi (hanya rapikan tempat tidur & toilet 1 tugas; hari kerja tanpa tanda libur sementara tugas itu tidak ditampilkan); Bella libur sehari penuh semua pekerjaan dilewati dan pengingat berhenti; Bella libur setengah hari hanya tanda, jadwal tidak berubah. Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh pada akhir pekan, hari libur resmi, libur sementara, atau Bella libur sehari penuh: digeser ke hari kerja berikutnya bila gesernya 3 hari atau kurang; bila lebih dari 3 hari dimajukan ke hari kerja terakhir sebelum libur (boleh dikerjakan mulai hari kerja sebelumnya), frekuensi tidak berubah dan tidak dobel.",
  markTemp:"🎌 Libur sementara",markOff:"🌴 Bella libur sehari penuh (semua dilewati)",markHalf:"🌗 Bella libur setengah hari (jadwal tetap)",
  markOn:"Sudah ditandai · ketuk untuk batal",markOffBtn:"Ketuk untuk menandai",
  markTempToast:"🎌 Libur sementara ditandai, jadwal menyesuaikan otomatis",markTempCancelToast:"Tanda libur sementara dibatalkan",
@@ -1632,7 +1663,7 @@ var USER_DICT=[
 ["這週","minggu ini"],["下週","minggu depan"],["上週","minggu lalu"],
 ["這個月","bulan ini"],["下個月","bulan depan"],["上個月","bulan lalu"],
 ["每兩週","setiap 2 minggu"],["每週","setiap minggu"],["每月","setiap bulan"],["每天","setiap hari"],
-["整理床鋪和馬桶清洗","rapikan tempat tidur dan bersihkan toilet"],["整理床鋪","rapikan tempat tidur"],["馬桶清洗","bersihkan toilet"],["週末","akhir pekan"],["工作日","hari kerja"],["平日","hari kerja"],
+["整理床鋪和馬桶清洗","rapikan tempat tidur dan bersihkan toilet"],["整理床鋪","rapikan tempat tidur"],["馬桶清洗","bersihkan toilet"],["週末／假日","akhir pekan/libur"],["假日保留","tugas hari libur"],["週末","akhir pekan"],["工作日","hari kerja"],["平日","hari kerja"],
 ["星期一","Senin"],["星期二","Selasa"],["星期三","Rabu"],["星期四","Kamis"],["星期五","Jumat"],["星期六","Sabtu"],["星期日","Minggu"],["星期天","Minggu"],
 ["週一","Senin"],["週二","Selasa"],["週三","Rabu"],["週四","Kamis"],["週五","Jumat"],["週六","Sabtu"],["週日","Minggu"],["週天","Minggu"],
 ["時間不夠","waktunya tidak cukup"],["沒時間","tidak ada waktu"],["時間","waktu"],["不夠","tidak cukup"],
@@ -3509,6 +3540,9 @@ function unfinishedDailyAfterBaseline(){
   if(from<=PRESUMED_THROUGH)from=addDays(PRESUMED_THROUGH,1);
   for(var ds=from;ds<td;ds=addDays(ds,1)){
     occsForDate(ds,false).forEach(function(o){
+      /* missed weekend/holiday keep task expires at the next workday:
+         not unfinished, not overdue, not reminded on a workday */
+      if(isKeepDailyTask(o.task)&&keepOccExpired(o.dueDate,td))return;
       if(o.task.cat==="daily"&&!o.done&&!o.skipped&&!o.deleted&&
          !out.some(function(x){return x.occId===o.occId}))out.push(o);
     });
@@ -3517,9 +3551,10 @@ function unfinishedDailyAfterBaseline(){
 }
 function unfinishedAll(){
   /* Rest days: other overdue work pauses and resumes on the next
-     workday, but the daily keep task is due every day, so its
-     unfinished past occurrences still show — except Bella's full
-     day off, when everything stops. Makeup workdays are normal. */
+     workday, but the weekend/holiday keep task is due that day, so
+     its unfinished occurrence from earlier in the same rest stretch
+     still shows — except Bella's full day off, when everything
+     stops. On workdays it is not listed and never carries over. */
   if(isHelperOff(todayStr()))return [];
   if(overdueReminderPaused())
     return unfinishedDailyAfterBaseline().filter(function(o){
@@ -3556,7 +3591,15 @@ function occsForDate(dateStr,includeOverdue){
   TASKS.forEach(function(task){
     var fixedRec=state.records[task.id+"@"+dateStr];
     var fixedDoneOnRest=!!(isRestDay(dateStr)&&fixedRec&&fixedRec.doneDate&&!fixedRec.skipped);
-    if(taskScheduledOn(task,dateStr)||fixedDoneOnRest){
+    /* keep task completed on a past workday (before the 2026-12-28
+       rest-day-only rule, or checked early) stays in that day's
+       history; a workday today/future never lists it, done or not,
+       so it cannot duplicate weekday work or inflate today's total.
+       Its completion record itself is always kept (records page). */
+    var fixedKeepDoneHistory=!!(isKeepDailyTask(task)&&fixedRec&&
+      fixedRec.doneDate&&!fixedRec.skipped&&
+      (dateStr<todayStr()||isHelperOff(dateStr)));
+    if(taskScheduledOn(task,dateStr)||fixedDoneOnRest||fixedKeepDoneHistory){
       /* weekly occId is keyed to the effective date even when shown
          on its early executable window day, so it never duplicates;
          one shown day can carry two cycles (this week's own job
@@ -3636,7 +3679,7 @@ function occsForDate(dateStr,includeOverdue){
     if(o.awayDeadline&&o.done&&dateStr!==o.dueDate&&
        !(o.record&&o.record.doneDate===dateStr))return false;
     /* Bella full day off: nothing scheduled at all (done history
-       still shows); other rest days keep only the daily keep task */
+       still shows); other rest days keep only the rest-day keep task */
     if(isHelperOff(dateStr)&&!o.done&&!o.presumedDone)return false;
     if(isRestDay(dateStr)&&!isKeepDailyTask(o.task)&&!o.done&&!o.presumedDone)return false;
     return true;
@@ -3747,8 +3790,13 @@ function nextDueDate(task){
   }else{ /* daily */
     var start=BASELINE_DATE<td?BASELINE_DATE:td;
     for(var d=start;d<=td;d=addDays(d,1))
-      if(taskScheduledOn(task,d)&&!occResolved(task,d))cands.push(occEffective(task,d));
-    for(var j=1;j<=21;j++){
+      if(taskScheduledOn(task,d)&&!occResolved(task,d)&&
+         !(isKeepDailyTask(task)&&keepOccExpired(d,td)))
+        cands.push(occEffective(task,d));
+    /* keep task next due is its next rest day, which can be further
+       out over a work-as-usual / full-day-off stretch */
+    var ahead=isKeepDailyTask(task)?70:21;
+    for(var j=1;j<=ahead;j++){
       var fd=addDays(td,j);
       if(taskScheduledOn(task,fd)&&!occResolved(task,fd))cands.push(occEffective(task,fd));
     }
@@ -4606,8 +4654,8 @@ function occById(occId){
    itself stays and is scheduled again next time. The record is kept
    as skipped + employerDeleted so sync/merging cannot resurrect it,
    interval cycles advance from that date, and the employer can still
-   restore a mistaken deletion from Todo on the same day. The daily
-   keep task (整理床鋪和馬桶清洗) can never be deleted. */
+   restore a mistaken deletion from Todo on the same day. The
+   weekend/holiday keep task (整理床鋪和馬桶清洗) can never be deleted. */
 function canEmployerDeleteOcc(occ){
   return !!(occ&&myRole()==="employer"&&!isKeepDailyTask(occ.task)&&
     !occ.done&&!occ.skipped&&!occ.deleted&&!occ.superseded&&
@@ -5357,8 +5405,8 @@ function todoHtml(){
   var isEmp=myRole()==="employer";
   var h=stepNavHtml("topstep")+'<h2 class="sec" style="font-size:19px">🔔 '+t("todoTitle")+'</h2>';
   /* Employer todo starts with today's occurrence management (delete
-     one occurrence / bulk-clear a temporary holiday, keep task always
-     retained), then the review queue (new devices, defer/date-change
+     one occurrence / bulk-clear a temporary holiday; the rest-day
+     keep task is never deletable), then the review queue (new devices, defer/date-change
      and no-photo requests, nudge replies). On the helper's own todo,
      the overdue items (the same
      unfinishedAll set as Today's 歷史遺留・逾期未完成, e.g. the 4
@@ -5539,19 +5587,19 @@ function guideHtml(){
     '" data-act="guidebi">'+t("guideBiBtn")+(view.guideBi?" ✓":"")+'</button></div>';
   /* principles */
   h+='<h2 class="sec">🧭 '+(view.guideBi?"排程原則 · Prinsip jadwal":lang==="id"?"Prinsip jadwal":"排程原則")+'</h2><div class="list">';
-  h+=biRow("📌 12/15","正式啟用基準：工作日每日與每週工作 12/14（含）以前一律算已完成（不列待辦、不用補勾），12/15 起由幫手實際勾選／上傳更新今天及往後的工作；每兩週／每月已代入之前註記的完成日期，只認有日期的完成記錄，依最後完成日＋週期計算下次到期，逾期未做的列入待辦並標註逾期天數（只算工作日，週末與台灣法定假日不提醒逾期，下一個工作日才提醒補做；補班日照工作日）；僱主待辦最上方可以逐項或一鍵刪除當天這一次的待辦（臨時假日用，只刪這一次、不刪整個任務，「整理床鋪和馬桶清洗」每天保留、不能刪），下面列需要審核的申請（新裝置、遞延／改日期、無照片完成）。",
-    "Patokan mulai resmi: tugas harian hari kerja dan mingguan sampai 14/12 (termasuk) semuanya dihitung selesai (tidak masuk daftar tertunda, tidak perlu dicentang menyusul), mulai 15/12 pembantu mencentang / upload sendiri pekerjaan hari ini dan seterusnya; tugas setiap 2 minggu / bulanan sudah dimasukkan dari tanggal selesai yang dicatat sebelumnya, hanya catatan bertanggal yang diakui, jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, dan yang terlambat masuk daftar tertunda dengan jumlah hari terlambatnya (hanya hari kerja; akhir pekan dan hari libur resmi Taiwan tidak ada pengingat terlambat, diingatkan menyusul hari kerja berikutnya; hari kerja pengganti seperti hari kerja); di bagian atas halaman Tugas majikan bisa menghapus tugas hari itu satu per satu atau sekaligus (untuk libur mendadak, hanya kali itu, bukan seluruh tugas; “Rapikan tempat tidur dan bersihkan toilet” tetap setiap hari dan tidak bisa dihapus), di bawahnya permintaan yang perlu disetujui (perangkat baru, penundaan / ubah tanggal, selesai tanpa foto).");
+  h+=biRow("📌 12/15","正式啟用基準：工作日每日與每週工作 12/14（含）以前一律算已完成（不列待辦、不用補勾），12/15 起由幫手實際勾選／上傳更新今天及往後的工作；每兩週／每月已代入之前註記的完成日期，只認有日期的完成記錄，依最後完成日＋週期計算下次到期，逾期未做的列入待辦並標註逾期天數（只算工作日，週末與台灣法定假日不提醒逾期，下一個工作日才提醒補做；補班日照工作日）；僱主待辦最上方可以逐項或一鍵刪除當天這一次的待辦（臨時假日用，只刪這一次、不刪整個任務，「整理床鋪和馬桶清洗」只在週末／假日列出、平日不重複列，不能刪），下面列需要審核的申請（新裝置、遞延／改日期、無照片完成）。",
+    "Patokan mulai resmi: tugas harian hari kerja dan mingguan sampai 14/12 (termasuk) semuanya dihitung selesai (tidak masuk daftar tertunda, tidak perlu dicentang menyusul), mulai 15/12 pembantu mencentang / upload sendiri pekerjaan hari ini dan seterusnya; tugas setiap 2 minggu / bulanan sudah dimasukkan dari tanggal selesai yang dicatat sebelumnya, hanya catatan bertanggal yang diakui, jatuh tempo berikutnya dihitung dari tanggal selesai terakhir ditambah periode, dan yang terlambat masuk daftar tertunda dengan jumlah hari terlambatnya (hanya hari kerja; akhir pekan dan hari libur resmi Taiwan tidak ada pengingat terlambat, diingatkan menyusul hari kerja berikutnya; hari kerja pengganti seperti hari kerja); di bagian atas halaman Tugas majikan bisa menghapus tugas hari itu satu per satu atau sekaligus (untuk libur mendadak, hanya kali itu, bukan seluruh tugas; “Rapikan tempat tidur dan bersihkan toilet” hanya akhir pekan/libur, tidak diulang pada hari kerja, dan tidak bisa dihapus), di bawahnya permintaan yang perlu disetujui (perangkat baru, penundaan / ubah tanggal, selesai tanpa foto).");
   h+=biRow("✓ → ⚠","每項任務都有三個色標：✓ 綠＝上次完成日期，→ 藍＝下次應完成日期，第三個是狀態——● 黃＝今天／明天到期，⚠ 橘紅＝已逾期（越紅逾時越久，數字是逾時天數），○ 灰＝還沒到期（數字是還剩幾天）。工作日每日與每週工作 12/14（含）以前算已完成會標 📌，上次完成顯示基準日期；每兩週／每月上次完成顯示註記日期，逾期會顯示逾期天數。",
     "Setiap tugas punya tiga label warna: ✓ hijau = tanggal terakhir selesai, → biru = tanggal berikutnya harus selesai, label ketiga adalah status — ● kuning = jatuh tempo hari ini/besok, ⚠ oranye-merah = sudah terlambat (semakin merah semakin lama, angka = hari terlambat), ○ abu-abu = belum jatuh tempo (angka = sisa hari). Tugas harian hari kerja dan mingguan sampai 14/12 (termasuk) yang dihitung selesai diberi tanda 📌 dan tanggal terakhir selesainya adalah tanggal patokan itu; tugas setiap 2 minggu / bulanan menampilkan tanggal catatan terakhir, dan jika terlambat menampilkan jumlah hari terlambatnya.");
-  h+=biRow("🏷️","每個任務名稱旁邊都有週期小備註，用顏色分：藍＝每天／工作日（「整理床鋪和馬桶清洗」每天 1 項、不用照片，標「每天」；其他 7 項含小朋友晚餐只排工作日，週末與台灣法定假日不排、補班日照排，標「工作日」）、紫＝每週・週幾（只有每週專有任務才標星期）、粉＝每兩週、黃＝每月。每兩週和每月的工作沒有固定日期，所以不標週幾。今日、待辦、日曆、紀錄和這份說明裡都一樣，看顏色和字就知道多久做一次。",
-    "Di samping nama setiap tugas ada catatan kecil frekuensinya, dibedakan dengan warna: biru = setiap hari / hari kerja (“Rapikan tempat tidur dan bersihkan toilet” satu setiap hari tanpa foto, ditandai “Setiap hari”; 7 tugas lain termasuk makan malam anak hanya hari kerja, akhir pekan dan hari libur resmi Taiwan tidak dijadwalkan, hari kerja pengganti dijadwalkan, ditandai “Hari kerja”), ungu = setiap minggu · harinya (hanya tugas mingguan yang mencantumkan hari), merah muda = setiap 2 minggu, kuning = setiap bulan. Tugas setiap 2 minggu dan bulanan tidak punya tanggal tetap, jadi harinya tidak dicantumkan. Sama di halaman Hari ini, Tugas, Kalender, Catatan, dan panduan ini — lihat warna dan tulisannya untuk tahu seberapa sering tugas itu dikerjakan.");
-  h+=biRow("✈️ 1/28–2/10","全家離台期間（2027/1/28–2/10，全家人和小朋友離開台灣，Bella 一人留台工作）：小朋友晚餐拍照任務取消——不排、不提醒 16:30、不算逾期，2/11 起恢復正常；床鋪沒人睡，不用按原規則頻繁清理——每日「整理所有床鋪」與每週五「給小朋友換枕頭套」期間不排，大人床鋪清理（成人換床單與被套＋除螨）只要在 2/7 前完成一次、小孩床鋪清理（孩子換床單＋除螨、換大人枕頭套）只要在 2/10 前完成一次，期間任一工作日可提前做，截止日前不算逾期、不催促、不重複排，卡片與日曆以中印雙語標示全家離台期間；每日保留項「整理床鋪和馬桶清洗」期間床鋪不用整理、只需馬桶清洗。其他工作照常，包括春節 2/4–2/10 照平日排。",
-    "Selama keluarga di luar negeri (28/1–10/2/2027, seluruh keluarga dan anak-anak pergi dari Taiwan, Bella bekerja sendiri di Taiwan): tugas foto makan malam anak dibatalkan — tidak dijadwalkan, tidak ada pengingat 16:30, tidak dihitung terlambat, mulai lagi seperti biasa 11/2; tempat tidur tidak dipakai, tidak perlu dibersihkan sesering aturan biasa — tugas harian “rapikan semua tempat tidur” dan tugas Jumat “ganti sarung bantal anak-anak” tidak dijadwalkan selama periode ini, pembersihan tempat tidur dewasa (ganti seprai & sarung selimut dewasa + anti-tungau) cukup sekali sebelum 7/2 dan pembersihan tempat tidur anak (ganti seprai anak + anti-tungau, ganti sarung bantal dewasa) cukup sekali sebelum 10/2, boleh dikerjakan lebih awal pada hari kerja mana pun dalam periode ini, sebelum batas waktu tidak dihitung terlambat, tidak diingatkan, dan tidak dobel; kartu dan kalender menandai periode keluarga di luar negeri dalam dua bahasa; tugas tetap harian “rapikan tempat tidur dan bersihkan toilet” selama periode ini tempat tidurnya tidak perlu dirapikan, cukup bersihkan toilet. Pekerjaan lain tetap seperti biasa, termasuk Imlek 4–10/2 seperti hari kerja.");
+  h+=biRow("🏷️","每個任務名稱旁邊都有週期小備註，用顏色分：藍＝週末／假日／工作日（「整理床鋪和馬桶清洗」只在週末、法定假日與臨時假期列 1 項、不用照片，標「週末／假日」，平日工作已包含不重複列；其他 7 項含小朋友晚餐只排工作日，週末與台灣法定假日不排、補班日照排，標「工作日」）、紫＝每週・週幾（只有每週專有任務才標星期）、粉＝每兩週、黃＝每月。每兩週和每月的工作沒有固定日期，所以不標週幾。今日、待辦、日曆、紀錄和這份說明裡都一樣，看顏色和字就知道多久做一次。",
+    "Di samping nama setiap tugas ada catatan kecil frekuensinya, dibedakan dengan warna: biru = akhir pekan/libur / hari kerja (“Rapikan tempat tidur dan bersihkan toilet” hanya 1 tugas pada akhir pekan, libur resmi, dan libur sementara, tanpa foto, ditandai “Akhir pekan/libur”, tidak diulang pada hari kerja karena sudah termasuk pekerjaan hari kerja; 7 tugas lain termasuk makan malam anak hanya hari kerja, akhir pekan dan hari libur resmi Taiwan tidak dijadwalkan, hari kerja pengganti dijadwalkan, ditandai “Hari kerja”), ungu = setiap minggu · harinya (hanya tugas mingguan yang mencantumkan hari), merah muda = setiap 2 minggu, kuning = setiap bulan. Tugas setiap 2 minggu dan bulanan tidak punya tanggal tetap, jadi harinya tidak dicantumkan. Sama di halaman Hari ini, Tugas, Kalender, Catatan, dan panduan ini — lihat warna dan tulisannya untuk tahu seberapa sering tugas itu dikerjakan.");
+  h+=biRow("✈️ 1/28–2/10","全家離台期間（2027/1/28–2/10，全家人和小朋友離開台灣，Bella 一人留台工作）：小朋友晚餐拍照任務取消——不排、不提醒 16:30、不算逾期，2/11 起恢復正常；床鋪沒人睡，不用按原規則頻繁清理——每日「整理所有床鋪」與每週五「給小朋友換枕頭套」期間不排，大人床鋪清理（成人換床單與被套＋除螨）只要在 2/7 前完成一次、小孩床鋪清理（孩子換床單＋除螨、換大人枕頭套）只要在 2/10 前完成一次，期間任一工作日可提前做，截止日前不算逾期、不催促、不重複排，卡片與日曆以中印雙語標示全家離台期間；「整理床鋪和馬桶清洗」平日不重複列；週末／假日列出時床鋪不用整理、只需馬桶清洗。其他工作照常，包括春節 2/4–2/10 照平日排（也不列這一項）。",
+    "Selama keluarga di luar negeri (28/1–10/2/2027, seluruh keluarga dan anak-anak pergi dari Taiwan, Bella bekerja sendiri di Taiwan): tugas foto makan malam anak dibatalkan — tidak dijadwalkan, tidak ada pengingat 16:30, tidak dihitung terlambat, mulai lagi seperti biasa 11/2; tempat tidur tidak dipakai, tidak perlu dibersihkan sesering aturan biasa — tugas harian “rapikan semua tempat tidur” dan tugas Jumat “ganti sarung bantal anak-anak” tidak dijadwalkan selama periode ini, pembersihan tempat tidur dewasa (ganti seprai & sarung selimut dewasa + anti-tungau) cukup sekali sebelum 7/2 dan pembersihan tempat tidur anak (ganti seprai anak + anti-tungau, ganti sarung bantal dewasa) cukup sekali sebelum 10/2, boleh dikerjakan lebih awal pada hari kerja mana pun dalam periode ini, sebelum batas waktu tidak dihitung terlambat, tidak diingatkan, dan tidak dobel; kartu dan kalender menandai periode keluarga di luar negeri dalam dua bahasa; “rapikan tempat tidur dan bersihkan toilet” tidak diulang pada hari kerja; saat ditampilkan pada akhir pekan/libur selama periode ini, tempat tidurnya tidak perlu dirapikan, cukup bersihkan toilet. Pekerjaan lain tetap seperti biasa, termasuk Imlek 4–10/2 seperti hari kerja (tugas itu juga tidak ditampilkan).");
   h+=biRow("✏️🌐","自己寫的內容（休假／特別安排、無照片說明、遞延理由、催促訊息和回覆）可用中文或印尼文寫，對方切換語言就會看到翻譯版：家事常用詞彙（休假、半天、看醫生、買菜、晚餐、魚缸、床單、除螨、廚房、浴室、陽台、鞋櫃、照片、今天、明天、上午、下午等）會自動翻譯，數字和時間保留；翻不了的字會保留原文並標示「原文」。例如「休假半天 10-15:00」切到印尼文是「Libur setengah hari 10-15:00」，日曆格裡也會翻譯。",
     "Tulisan sendiri (libur / acara khusus, alasan tanpa foto, alasan penundaan, pesan pengingat dan balasannya) boleh ditulis dalam bahasa Indonesia atau Mandarin; pihak lain akan melihat terjemahannya saat mengganti bahasa: kosakata rumah tangga umum (libur, setengah hari, periksa ke dokter, belanja bahan makanan, makan malam, akuarium, seprai, anti-tungau, dapur, kamar mandi, balkon, lemari sepatu, foto, hari ini, besok, pagi, sore, dan lain-lain) diterjemahkan otomatis, angka dan jam tetap; kata yang tidak bisa diterjemahkan tetap ditampilkan dan ditandai “Teks asli”. Contohnya tulisan libur setengah hari pukul 10-15:00 akan tampil sama jelasnya dalam bahasa Indonesia, termasuk di kotak kalender.");
   h+=biRow("☁️","雲端同步：資料表已建好；新版安全強化 SQL 請雇主在 Supabase 執行一次（在「紀錄」頁最下方），執行後重新整理確認「已同步」。要讓雲端通，請用匯出的檔案在 Chrome 開啟並填家戶同步碼（雇主和幫手同一組）；在 Muse 裡面開，外部連線被擋，雲端不會通，畫面會顯示「連不上雲端」——那不是資料表沒建好。沒填同步碼會顯示「未填同步碼」，可到「紀錄」頁最下方補填；同步碼填錯會顯示「同步碼不對」。新使用者（第四個人）或新裝置填對同步碼後，還要等管理員 Linda 在「待辦」或「紀錄」管理員安全中心核對裝置碼批准才能進入，其他雇主不能批准；只有管理員尚未認領前，既有雇主帳號的新裝置不用批准，可直接進入認領管理員（不會卡在等一個還不存在的管理員批准），新註冊帳號與幫手仍要批准。已批准裝置不用重複審核，管理員換同步碼後填新碼也不用。管理員可在「紀錄」頁看所有人最後登錄時間、撤銷已批准的裝置。",
     "Sinkronisasi cloud: tabel sudah dibuat; SQL penguatan keamanan versi baru dijalankan majikan sekali di Supabase (di bagian bawah halaman Catatan), lalu muat ulang dan pastikan tampil Tersinkron. Agar cloud terhubung, buka berkas yang diekspor di Chrome dan isi kode sinkronisasi rumah (majikan dan pembantu memakai kode yang sama); jika dibuka di dalam Muse, koneksi luar terblokir dan cloud tidak akan terhubung, layar akan menampilkan “Cloud terputus” — itu bukan karena tabel belum dibuat. Jika kode belum diisi akan tampil “Kode belum diisi” dan bisa diisi di bagian bawah halaman Catatan; jika kode salah akan tampil “Kode salah”. Perangkat baru atau akun baru, setelah kode benar, tetap harus menunggu majikan menyetujui di peninjauan perangkat baru pada halaman Tugas setelah mencocokkan kode perangkat; perangkat yang sudah disetujui tidak perlu ditinjau ulang, juga setelah ganti kode. Majikan bisa mencabut perangkat yang sudah disetujui di halaman Catatan.");
-  h+=biRow("🛡️","安全・權限分三級：👑 管理員 Linda 最高權限——批准新使用者／新裝置、看所有人（雇主與幫手）最後登錄時間、停用帳號、撤銷裝置、匯出完整備份、看操作紀錄，而且只有管理員可以設定／修改共同同步碼；👩 其他雇主只能處理工作申請與刪除當天這一次的待辦（每日保留項不能刪），不能改同步碼、不能批准裝置；🧕 幫手做工作與上傳照片。不認識的申請管理員不要批准。同步碼請用字母加數字 10 位以上（可按「產生強同步碼」），登入失敗 5 次會鎖定該裝置，批准裝置與匯出備份要再輸入雇主密碼；最近登入失敗太多或同步碼太簡單，雇主畫面會跳異常提醒。幫手離職時管理員停用帳號、撤銷全部裝置並更換同步碼。照片只收 JPG／PNG／WebP／GIF／HEIC，上傳時壓縮並去除 EXIF 位置資訊；程序不載入外部腳本，只連家戶的 Supabase，雲端只存加密資料，明文假資料會被拒絕。GitHub 與 Supabase 帳號只屬於管理員 Linda，請開雙重驗證、不要告訴任何人。",
+  h+=biRow("🛡️","安全・權限分三級：👑 管理員 Linda 最高權限——批准新使用者／新裝置、看所有人（雇主與幫手）最後登錄時間、停用帳號、撤銷裝置、匯出完整備份、看操作紀錄，而且只有管理員可以設定／修改共同同步碼；👩 其他雇主只能處理工作申請與刪除當天這一次的待辦（假日保留項不能刪），不能改同步碼、不能批准裝置；🧕 幫手做工作與上傳照片。不認識的申請管理員不要批准。同步碼請用字母加數字 10 位以上（可按「產生強同步碼」），登入失敗 5 次會鎖定該裝置，批准裝置與匯出備份要再輸入雇主密碼；最近登入失敗太多或同步碼太簡單，雇主畫面會跳異常提醒。幫手離職時管理員停用帳號、撤銷全部裝置並更換同步碼。照片只收 JPG／PNG／WebP／GIF／HEIC，上傳時壓縮並去除 EXIF 位置資訊；程序不載入外部腳本，只連家戶的 Supabase，雲端只存加密資料，明文假資料會被拒絕。GitHub 與 Supabase 帳號只屬於管理員 Linda，請開雙重驗證、不要告訴任何人。",
     "Keamanan: perangkat baru atau akun baru harus disetujui majikan di halaman Tugas setelah mencocokkan kode perangkat; jangan setujui permohonan yang tidak dikenal. Majikan bisa mencabut perangkat, melihat catatan operasi, dan mengekspor cadangan lengkap di halaman Catatan; pembantu tidak bisa mengganti kode, menyetujui perangkat, atau mengekspor data. Kode sinkronisasi sebaiknya huruf + angka 10 karakter atau lebih (bisa memakai tombol buat kode kuat); gagal masuk 5 kali mengunci perangkat itu, dan menyetujui perangkat / ekspor cadangan harus memasukkan lagi kata sandi majikan. Jika banyak gagal masuk atau kode terlalu sederhana, layar majikan menampilkan peringatan. Jika pembantu berhenti, majikan bisa menonaktifkan akun, mencabut semua perangkat, dan mengganti kode. Foto hanya JPG/PNG/WebP/GIF/HEIC, dikompres dan info lokasi EXIF dihapus; program tidak memuat skrip luar, hanya terhubung ke Supabase rumah ini, cloud hanya menyimpan data terenkripsi dan data palsu terbuka ditolak. Akun GitHub & Supabase hanya milik majikan, aktifkan verifikasi dua langkah dan jangan beri tahu siapa pun.");
   h+=biRow("","除螨跟換床單同步：去掉舊床單 → 用除螨機在床墊上吸螨蟲 → 換上乾淨床單，不要隔著床單吸。",
     "Anti-tungau bersamaan dengan ganti seprai: lepas seprai lama → vakum tungau di kasur dengan mesin anti-tungau → pasang seprai bersih. Jangan vakum di atas seprai.");
@@ -5564,22 +5612,22 @@ function guideHtml(){
   function mdId(s){return s?(+s.slice(8,10))+"/"+(+s.slice(5,7)):"—"}
   h+=biRow("","週四三項分開勾選、不要合併：①換魚缸過濾棉，每週四一次，不用照片；②魚缸大清潔，每兩週一次、隔週四（上次完成 "+mdZh(b2last)+"，下次 "+mdZh(b2next)+" 週四"+(b2od?"，已逾期 "+b2od+" 天":"")+"），After 照片必填；③整理鞋櫃除臭、擦拭，每週四一次，After 照片必填。",
     "Tiga tugas hari Kamis dicentang terpisah, jangan digabung: ① ganti kapas filter akuarium, setiap Kamis seminggu sekali, tidak perlu foto; ② pembersihan akuarium menyeluruh, setiap 2 minggu pada hari Kamis bergantian (terakhir selesai "+mdId(b2last)+", berikutnya Kamis "+mdId(b2next)+(b2od?", sudah terlambat "+b2od+" hari":"")+"), foto After wajib; ③ rapikan lemari sepatu (hilangkan bau & lap), setiap Kamis seminggu sekali, foto After wajib.");
-  h+=biRow("","定期大掃除同日最多一項，撞日系統自動往後錯開（長假提前的工作可與其他提前工作同日，提前窗口兩天內做完即可）。週期性工作（每週／每兩週／每月）到期日碰到週末、台灣法定假日、雇主標記的臨時假期或 Bella 休整天，規則統一、頻率不變：順延 3 天以內到下一個工作日（例如 2026/12/25 週五行憲紀念日、2027/1/1 週五的週五工作，分別順延到 12/28 週一、1/4 週一），順延超過 3 天的長假改提前到假前的最後工作日做，前一個工作日起就顯示可執行（最後 1–2 個工作日可完成）；卡片和日曆標示順延／提前原因，不重複出現，自順延／提前日未做才算逾期。每日工作只排工作日；週末、法定假日與臨時假期每日工作只排每天 1 項「整理床鋪和馬桶清洗」（不用照片、獨立勾選），不排其他每日工作（晚餐也一樣）；Bella 休整天所有工作都跳開、連這一項也不排、提醒全停；Bella 休半天／幾小時只作標註，當天工作照常排、不用調整。雇主在日曆點選日期設定／取消這三種標記，同步給幫手，幫手只能看。休息日不提醒逾期，下一個工作日才提醒補做；補班日照工作日排。",
-    "Pembersihan berkala maksimal satu per hari; jika bertabrakan, sistem otomatis menggesernya (pekerjaan yang dimajukan karena libur panjang boleh sehari dengan pekerjaan maju lain, selesaikan dalam jendela dua hari itu). Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh tempo pada akhir pekan, hari libur resmi Taiwan, libur sementara yang ditandai majikan, atau Bella libur sehari penuh memakai aturan yang sama dan frekuensinya tidak berubah: digeser ke hari kerja berikutnya bila 3 hari atau kurang (mis. tugas hari Jumat pada Jumat 25/12/2026 Hari Konstitusi dan Jumat 1/1/2027 digeser ke Senin 28/12 dan Senin 4/1); bila liburnya panjang dan gesernya lebih dari 3 hari, dimajukan ke hari kerja terakhir sebelum libur dan ditampilkan boleh dikerjakan mulai hari kerja sebelumnya (boleh selesai pada 1–2 hari kerja terakhir sebelum libur); kartu dan kalender menandai alasan geser/majunya, tidak dobel, dan baru terlambat jika belum dikerjakan sejak tanggal itu. Tugas harian hanya hari kerja; akhir pekan, hari libur resmi, dan libur sementara tugas harian hanya 1 tugas setiap hari “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto, dicentang tersendiri), tidak ada tugas harian lain (termasuk makan malam); Bella libur sehari penuh semua pekerjaan dilewati termasuk tugas itu dan semua pengingat berhenti; Bella libur setengah hari / beberapa jam hanya tanda, pekerjaan hari itu tetap seperti biasa. Majikan memilih tanggal di kalender untuk mengatur/membatalkan ketiga tanda ini, tersinkron ke pembantu dan pembantu hanya bisa melihat. Hari istirahat tidak ada pengingat terlambat; diingatkan menyusul hari kerja berikutnya. Hari kerja pengganti dijadwalkan seperti hari kerja.");
+  h+=biRow("","定期大掃除同日最多一項，撞日系統自動往後錯開（長假提前的工作可與其他提前工作同日，提前窗口兩天內做完即可）。週期性工作（每週／每兩週／每月）到期日碰到週末、台灣法定假日、雇主標記的臨時假期或 Bella 休整天，規則統一、頻率不變：順延 3 天以內到下一個工作日（例如 2026/12/25 週五行憲紀念日、2027/1/1 週五的週五工作，分別順延到 12/28 週一、1/4 週一），順延超過 3 天的長假改提前到假前的最後工作日做，前一個工作日起就顯示可執行（最後 1–2 個工作日可完成）；卡片和日曆標示順延／提前原因，不重複出現，自順延／提前日未做才算逾期。每日工作只排工作日，平日已包含整理床鋪與馬桶清洗、不重複列假日保留項；週末、法定假日與臨時假期每日工作只排 1 項「整理床鋪和馬桶清洗」（不用照片、獨立勾選），不排其他每日工作（晚餐也一樣）；春節 2/4–2/10 照平日排、也不列這一項；Bella 休整天所有工作都跳開、連這一項也不排、提醒全停；Bella 休半天／幾小時只作標註，當天工作照常排、不用調整。雇主在日曆點選日期設定／取消這三種標記，同步給幫手，幫手只能看。休息日不提醒逾期，下一個工作日才提醒補做；補班日照工作日排。",
+    "Pembersihan berkala maksimal satu per hari; jika bertabrakan, sistem otomatis menggesernya (pekerjaan yang dimajukan karena libur panjang boleh sehari dengan pekerjaan maju lain, selesaikan dalam jendela dua hari itu). Pekerjaan berkala (mingguan / setiap 2 minggu / bulanan) yang jatuh tempo pada akhir pekan, hari libur resmi Taiwan, libur sementara yang ditandai majikan, atau Bella libur sehari penuh memakai aturan yang sama dan frekuensinya tidak berubah: digeser ke hari kerja berikutnya bila 3 hari atau kurang (mis. tugas hari Jumat pada Jumat 25/12/2026 Hari Konstitusi dan Jumat 1/1/2027 digeser ke Senin 28/12 dan Senin 4/1); bila liburnya panjang dan gesernya lebih dari 3 hari, dimajukan ke hari kerja terakhir sebelum libur dan ditampilkan boleh dikerjakan mulai hari kerja sebelumnya (boleh selesai pada 1–2 hari kerja terakhir sebelum libur); kartu dan kalender menandai alasan geser/majunya, tidak dobel, dan baru terlambat jika belum dikerjakan sejak tanggal itu. Tugas harian hanya hari kerja; pekerjaan hari kerja sudah termasuk rapikan tempat tidur dan bersihkan toilet, jadi tugas hari libur itu tidak diulang pada hari kerja. Akhir pekan, hari libur resmi, dan libur sementara tugas harian hanya 1 tugas “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto, dicentang tersendiri), tidak ada tugas harian lain (termasuk makan malam); Imlek 4–10/2 seperti hari kerja, tugas itu juga tidak ditampilkan; Bella libur sehari penuh semua pekerjaan dilewati termasuk tugas itu dan semua pengingat berhenti; Bella libur setengah hari / beberapa jam hanya tanda, pekerjaan hari itu tetap seperti biasa. Majikan memilih tanggal di kalender untuk mengatur/membatalkan ketiga tanda ini, tersinkron ke pembantu dan pembantu hanya bisa melihat. Hari istirahat tidak ada pengingat terlambat; diingatkan menyusul hari kerja berikutnya. Hari kerja pengganti dijadwalkan seperti hari kerja.");
   h+=biRow("","每月 5 項錨定不同星期分散做；下次日期＝完成日＋週期，再落到錨定星期（過渡期可能晚幾天）。",
     "5 tugas bulanan tersebar di hari tetap yang berbeda; tanggal berikutnya = tanggal selesai + periode, lalu digeser ke hari tetapnya (masa peralihan bisa mundur beberapa hari).");
   h+=biRow("","逾期一天補一項，按下面建議順序，不用同日趕完。",
     "Pekerjaan terlambat disusul satu per hari sesuai urutan saran di bawah, tidak perlu dikejar selesai di hari yang sama.");
   h+=biRow("","勾選完成前會跳出確認框，請確認真的做完再按「確認完成」，避免誤觸。",
     "Sebelum mencentang selesai akan muncul kotak konfirmasi; pastikan benar-benar selesai lalu tekan “Konfirmasi selesai” agar tidak salah tekan.");
-  h+=biRow("📸 16:30","必須上傳 After（完成後）照片的工作，沒上傳不能勾選完成（不只晚餐）：①工作日固定「給小朋友做晚餐」（週末與台灣法定假日不排，晚餐照片必填）；②每週工作（碰到台灣法定假日不跳過，自動順延到下一個工作日做，順延期間不算逾期）——週一清潔廚房、微波爐、冰箱與地板，週二孩子換床單＋除螨吸床墊、換大人枕頭套、清潔液拖地，週三清潔陽台與洗衣機外面，週四整理鞋櫃除臭擦拭（週四換魚缸過濾棉是分開的一項，不用照片），週五清潔小浴室與大浴室、給小朋友換枕頭套（除螨跟著大人、孩子換床單的節奏同步做）；③每兩週 4 項——成人換床單與被套＋除螨、魚缸大清潔（隔週四，與換過濾棉分開勾選）、整理兒童文具／藥品／電池電線櫃、整理小浴室化妝品與櫃子；④每月 4 項——清潔外窗與紗窗、大寶床背面與小書櫃後牆壁除霉（大床背後牆壁一年一次）、清洗地墊、清潔廚房與浴室櫃子抽屜並檢查保質期。Before 照片可選；工作日其他 6 項（晚餐以外）照片非必填，每項有一個小小的「Upload 照片（非必填）」按鈕，想傳可以傳、最多 5 張，一樣自動壓縮、保留 3 個月後自動清理（雇主 ⭐ 收藏不刪），沒傳也能勾選完成、不列入 16:30 提醒；每天 1 項「整理床鋪和馬桶清洗」不用照片，幫手直接勾選完成；週四換魚缸過濾棉不用上傳照片；每月清洗洗衣機（放洗衣球）也不用上傳照片，幫手可以直接點完成、不列入 16:30 提醒。16:30 是提醒時間、不是截止：今日頁與幫手待辦會列出當天需上傳清單（工作日包含晚餐照片；週末與台灣法定假日不提醒逾期照片，下一個工作日再提醒；未上傳清單在今日頁看），16:30 一到，未上傳的會醒目提醒、幫手還會收到一次提醒；沒趕上 16:30 也可以遲傳／補傳（當天晚上或之後都可以，不會被擋）。但當天沒完成的工作就是未完成狀態，會列在今日頁與幫手待辦「未完成的工作」（僱主在今日／日曆／紀錄看），過了當天繼續列為未完成／逾期，直到補完成（週末與台灣法定假日不提醒逾期，下一個工作日才提醒）；補完成會標明補完成日期，不會假裝當天已完成。特殊情況真的沒辦法上傳 After 照片時，不能直接勾完成：幫手必須在該項工作裡寫下說明／備註，送給雇主批准；雇主批准後系統才標記完成並保留說明，未批准或被退回時必須補上傳照片，此申請不會自動批准。照片可以一次點選多張同時上傳（Before、After、晚餐每格最多 6 張），系統會自動壓縮成小檔，手機上看得清楚又省流量與同步時間。",
-    "Pekerjaan yang wajib upload foto After (sesudah), tanpa foto tidak bisa dicentang selesai (bukan hanya makan malam): ① memasak makan malam anak, tetap hari kerja (akhir pekan dan hari libur resmi Taiwan tidak dijadwalkan, foto makan malam wajib); ② tugas mingguan (jika jatuh pada hari libur resmi Taiwan tidak dilewati, otomatis digeser ke hari kerja berikutnya dan selama digeser tidak dihitung terlambat) — Senin dapur, microwave, kulkas & lantai; Selasa ganti seprai anak + vakum anti-tungau di kasur, ganti sarung bantal dewasa, pel dengan cairan pembersih; Rabu balkon & luar mesin cuci; Kamis rapikan lemari sepatu (hilangkan bau & lap; ganti kapas filter akuarium hari Kamis adalah tugas terpisah dan tidak perlu foto); Jumat kamar mandi kecil & besar dan ganti sarung bantal anak-anak (anti-tungau mengikuti jadwal ganti seprai anak dan dewasa); ③ 4 tugas setiap 2 minggu — seprai & sarung selimut dewasa + anti-tungau, pembersihan akuarium menyeluruh (Kamis bergantian, dicentang terpisah dari ganti kapas filter), lemari alat tulis/obat/baterai-kabel, kosmetik kamar mandi kecil & lemari; ④ 4 tugas bulanan — jendela luar & kasa, sandaran tempat tidur Dabao & dinding belakang lemari buku kecil anti-jamur (dinding belakang tempat tidur besar setahun sekali), cuci keset, lemari/laci dapur & kamar mandi + periksa kedaluwarsa. Foto Before boleh saja; foto untuk 6 tugas hari kerja lainnya (selain makan malam) tidak wajib — tiap tugas ada tombol kecil “Upload foto (tidak wajib)”, boleh upload maksimal 5 foto, sama-sama dikompres otomatis dan dibersihkan otomatis setelah 3 bulan (yang diberi ⭐ oleh majikan tidak dihapus), tanpa foto tetap bisa dicentang selesai dan tidak masuk pengingat 16:30; 1 tugas setiap hari “Rapikan tempat tidur dan bersihkan toilet” tidak perlu foto, langsung centang selesai; ganti kapas filter akuarium hari Kamis tidak perlu foto; bersihkan mesin cuci bulanan (bola deterjen) juga tidak perlu upload foto — langsung centang selesai dan tidak masuk pengingat 16:30. Pukul 16:30 adalah waktu pengingat, bukan batas akhir: halaman Hari ini dan Tugas pembantu menampilkan daftar foto hari itu (hari kerja termasuk foto makan malam; akhir pekan dan hari libur resmi Taiwan tidak ada pengingat foto terlambat, diingatkan lagi hari kerja berikutnya; daftar yang belum diupload dilihat di Hari ini); tepat pukul 16:30, yang belum diupload akan diingatkan dengan jelas dan pembantu menerima satu pengingat. Jika terlewat dari 16:30, tetap boleh upload terlambat / menyusul (malam itu atau sesudahnya, tidak diblokir). Tetapi pekerjaan yang tidak selesai hari itu statusnya belum selesai: ditampilkan di halaman Hari ini dan di “Pekerjaan belum selesai” pada halaman Tugas pembantu (majikan melihatnya di Hari ini / Kalender / Catatan), dan setelah hari itu lewat tetap ditandai belum selesai / terlambat sampai diselesaikan menyusul (akhir pekan dan hari libur resmi Taiwan tidak ada pengingat terlambat; diingatkan hari kerja berikutnya); penyelesaian menyusul akan menampilkan tanggal menyusulnya, tidak berpura-pura sudah selesai hari itu. Jika benar-benar tidak bisa upload foto After, tidak boleh langsung dicentang selesai: pembantu harus menulis alasan/catatan pada pekerjaan itu dan mengirimnya untuk persetujuan majikan; setelah disetujui, sistem baru menandai selesai dan menyimpan alasannya. Jika belum atau tidak disetujui, foto harus dilengkapi; permintaan ini tidak pernah disetujui otomatis. Foto bisa dipilih banyak sekaligus untuk diupload bersamaan (Before, After, dan makan malam masing-masing maksimal 6 foto); sistem otomatis mengompresnya jadi file kecil, tetap jelas di HP dan hemat kuota serta waktu sinkronisasi.");
+  h+=biRow("📸 16:30","必須上傳 After（完成後）照片的工作，沒上傳不能勾選完成（不只晚餐）：①工作日固定「給小朋友做晚餐」（週末與台灣法定假日不排，晚餐照片必填）；②每週工作（碰到台灣法定假日不跳過，自動順延到下一個工作日做，順延期間不算逾期）——週一清潔廚房、微波爐、冰箱與地板，週二孩子換床單＋除螨吸床墊、換大人枕頭套、清潔液拖地，週三清潔陽台與洗衣機外面，週四整理鞋櫃除臭擦拭（週四換魚缸過濾棉是分開的一項，不用照片），週五清潔小浴室與大浴室、給小朋友換枕頭套（除螨跟著大人、孩子換床單的節奏同步做）；③每兩週 4 項——成人換床單與被套＋除螨、魚缸大清潔（隔週四，與換過濾棉分開勾選）、整理兒童文具／藥品／電池電線櫃、整理小浴室化妝品與櫃子；④每月 4 項——清潔外窗與紗窗、大寶床背面與小書櫃後牆壁除霉（大床背後牆壁一年一次）、清洗地墊、清潔廚房與浴室櫃子抽屜並檢查保質期。Before 照片可選；工作日其他 6 項（晚餐以外）照片非必填，每項有一個小小的「Upload 照片（非必填）」按鈕，想傳可以傳、最多 5 張，一樣自動壓縮、保留 3 個月後自動清理（雇主 ⭐ 收藏不刪），沒傳也能勾選完成、不列入 16:30 提醒；週末／假日 1 項「整理床鋪和馬桶清洗」不用照片，幫手直接勾選完成，平日不重複列；週四換魚缸過濾棉不用上傳照片；每月清洗洗衣機（放洗衣球）也不用上傳照片，幫手可以直接點完成、不列入 16:30 提醒。16:30 是提醒時間、不是截止：今日頁與幫手待辦會列出當天需上傳清單（工作日包含晚餐照片；週末與台灣法定假日不提醒逾期照片，下一個工作日再提醒；未上傳清單在今日頁看），16:30 一到，未上傳的會醒目提醒、幫手還會收到一次提醒；沒趕上 16:30 也可以遲傳／補傳（當天晚上或之後都可以，不會被擋）。但當天沒完成的工作就是未完成狀態，會列在今日頁與幫手待辦「未完成的工作」（僱主在今日／日曆／紀錄看），過了當天繼續列為未完成／逾期，直到補完成（週末與台灣法定假日不提醒逾期，下一個工作日才提醒）；補完成會標明補完成日期，不會假裝當天已完成。特殊情況真的沒辦法上傳 After 照片時，不能直接勾完成：幫手必須在該項工作裡寫下說明／備註，送給雇主批准；雇主批准後系統才標記完成並保留說明，未批准或被退回時必須補上傳照片，此申請不會自動批准。照片可以一次點選多張同時上傳（Before、After、晚餐每格最多 6 張），系統會自動壓縮成小檔，手機上看得清楚又省流量與同步時間。",
+    "Pekerjaan yang wajib upload foto After (sesudah), tanpa foto tidak bisa dicentang selesai (bukan hanya makan malam): ① memasak makan malam anak, tetap hari kerja (akhir pekan dan hari libur resmi Taiwan tidak dijadwalkan, foto makan malam wajib); ② tugas mingguan (jika jatuh pada hari libur resmi Taiwan tidak dilewati, otomatis digeser ke hari kerja berikutnya dan selama digeser tidak dihitung terlambat) — Senin dapur, microwave, kulkas & lantai; Selasa ganti seprai anak + vakum anti-tungau di kasur, ganti sarung bantal dewasa, pel dengan cairan pembersih; Rabu balkon & luar mesin cuci; Kamis rapikan lemari sepatu (hilangkan bau & lap; ganti kapas filter akuarium hari Kamis adalah tugas terpisah dan tidak perlu foto); Jumat kamar mandi kecil & besar dan ganti sarung bantal anak-anak (anti-tungau mengikuti jadwal ganti seprai anak dan dewasa); ③ 4 tugas setiap 2 minggu — seprai & sarung selimut dewasa + anti-tungau, pembersihan akuarium menyeluruh (Kamis bergantian, dicentang terpisah dari ganti kapas filter), lemari alat tulis/obat/baterai-kabel, kosmetik kamar mandi kecil & lemari; ④ 4 tugas bulanan — jendela luar & kasa, sandaran tempat tidur Dabao & dinding belakang lemari buku kecil anti-jamur (dinding belakang tempat tidur besar setahun sekali), cuci keset, lemari/laci dapur & kamar mandi + periksa kedaluwarsa. Foto Before boleh saja; foto untuk 6 tugas hari kerja lainnya (selain makan malam) tidak wajib — tiap tugas ada tombol kecil “Upload foto (tidak wajib)”, boleh upload maksimal 5 foto, sama-sama dikompres otomatis dan dibersihkan otomatis setelah 3 bulan (yang diberi ⭐ oleh majikan tidak dihapus), tanpa foto tetap bisa dicentang selesai dan tidak masuk pengingat 16:30; 1 tugas akhir pekan/libur “Rapikan tempat tidur dan bersihkan toilet” tidak perlu foto, langsung centang selesai, dan tidak diulang pada hari kerja; ganti kapas filter akuarium hari Kamis tidak perlu foto; bersihkan mesin cuci bulanan (bola deterjen) juga tidak perlu upload foto — langsung centang selesai dan tidak masuk pengingat 16:30. Pukul 16:30 adalah waktu pengingat, bukan batas akhir: halaman Hari ini dan Tugas pembantu menampilkan daftar foto hari itu (hari kerja termasuk foto makan malam; akhir pekan dan hari libur resmi Taiwan tidak ada pengingat foto terlambat, diingatkan lagi hari kerja berikutnya; daftar yang belum diupload dilihat di Hari ini); tepat pukul 16:30, yang belum diupload akan diingatkan dengan jelas dan pembantu menerima satu pengingat. Jika terlewat dari 16:30, tetap boleh upload terlambat / menyusul (malam itu atau sesudahnya, tidak diblokir). Tetapi pekerjaan yang tidak selesai hari itu statusnya belum selesai: ditampilkan di halaman Hari ini dan di “Pekerjaan belum selesai” pada halaman Tugas pembantu (majikan melihatnya di Hari ini / Kalender / Catatan), dan setelah hari itu lewat tetap ditandai belum selesai / terlambat sampai diselesaikan menyusul (akhir pekan dan hari libur resmi Taiwan tidak ada pengingat terlambat; diingatkan hari kerja berikutnya); penyelesaian menyusul akan menampilkan tanggal menyusulnya, tidak berpura-pura sudah selesai hari itu. Jika benar-benar tidak bisa upload foto After, tidak boleh langsung dicentang selesai: pembantu harus menulis alasan/catatan pada pekerjaan itu dan mengirimnya untuk persetujuan majikan; setelah disetujui, sistem baru menandai selesai dan menyimpan alasannya. Jika belum atau tidak disetujui, foto harus dilengkapi; permintaan ini tidak pernah disetujui otomatis. Foto bisa dipilih banyak sekaligus untuk diupload bersamaan (Before, After, dan makan malam masing-masing maksimal 6 foto); sistem otomatis mengompresnya jadi file kecil, tetap jelas di HP dan hemat kuota serta waktu sinkronisasi.");
   h+=biRow("🔄","照片傳錯不用怕：上傳後每一張都可以刪除或修改——縮圖右上角 ✕ 刪除、右下角 🔄 換一張，點照片放大後也有「換一張／刪除這張」按鈕。換照片不會取消完成勾選（已完成的工作也可以直接換）；刪除前會跳出確認，刪除已完成工作的最後一張 After 照片會同時取消勾選。幫手和雇主都可以操作，刪除／更換會同步給所有人。",
     "Salah upload foto tidak masalah: setiap foto yang sudah terupload bisa dihapus atau diubah — ✕ di kanan atas untuk menghapus, 🔄 di kanan bawah untuk mengganti, dan setelah foto diketuk untuk diperbesar juga ada tombol Ganti foto / Hapus foto ini. Mengganti foto tidak membatalkan tanda selesai (pekerjaan yang sudah selesai pun bisa langsung diganti fotonya); sebelum menghapus akan ada konfirmasi, dan menghapus foto After terakhir dari pekerjaan yang sudah selesai akan membatalkan tanda selesai. Pembantu dan majikan sama-sama bisa melakukannya, dan penghapusan / penggantian tersinkron ke semua orang.");
   h+=biRow("📸⭐","照片保留規則：🍱 晚餐照片永久保留、永不自動清理。其他照片（Before／After）保留 3 個月，超過就自動清理刪除（工作完成紀錄不會被刪，清理在連上雲端同步後自動執行並同步給所有人）。重要照片雇主點縮圖左上角 ☆ 收藏（變 ⭐），收藏的照片不會被自動刪除，幫手也不能刪除或更換收藏照片；雇主取消收藏後，超過 3 個月才會被清理。紀錄頁有照片保留統計（晚餐／收藏／其他各幾張、累計清理幾張）。",
     "Aturan penyimpanan foto: 🍱 foto makan malam disimpan selamanya, tidak pernah dibersihkan otomatis. Foto lain (Before/After) disimpan 3 bulan, lewat itu dibersihkan otomatis (catatan selesai tidak ikut terhapus; pembersihan berjalan setelah tersinkron ke cloud dan tersinkron ke semua orang). Foto penting diberi ⭐ oleh majikan di kiri atas gambar kecil; foto tersimpan tidak dihapus otomatis dan pembantu tidak bisa menghapus/menggantinya. Setelah majikan membatalkan simpanan, foto lewat 3 bulan baru dibersihkan. Statistiknya ada di halaman Catatan.");
-  h+=biRow(view.guideBi?"🍱 工作日":lang==="id"?"🍱 Hari kerja":"🍱 工作日","每日工作（含小朋友晚餐）只排工作日；週末與台灣法定假日每日工作只排每天 1 項「整理床鋪和馬桶清洗」（不用照片、獨立勾選），每週工作碰到法定假日順延到下一個工作日，補班日照工作日排。晚餐照片必填，工作日會列入 16:30 提醒清單；16:30 提醒上傳，遲傳也可以（沒趕上不會被擋，之後補傳即可）。當天沒做完／沒上傳照片勾選完成，就是未完成狀態，會留在未完成清單直到補完成（週末與法定假日不提醒逾期，下一個工作日才提醒）。雇主遇到臨時假日，可在「待辦」逐項或一鍵刪除當天這一次的待辦，只刪這一次、不刪整個任務，每日保留項不能刪。",
-    "Tugas harian (termasuk makan malam anak) hanya hari kerja; akhir pekan dan hari libur resmi Taiwan tugas harian hanya 1 tugas setiap hari “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto, dicentang tersendiri), tugas mingguan yang jatuh pada hari libur resmi digeser ke hari kerja berikutnya; hari kerja pengganti dijadwalkan seperti hari kerja. Foto makan malam wajib dan pada hari kerja masuk daftar pengingat 16:30; pengingat upload pukul 16:30, boleh upload terlambat. Jika hari itu tidak selesai / foto belum diupload, statusnya belum selesai dan tetap ada di daftar belum selesai sampai diselesaikan menyusul (akhir pekan dan hari libur resmi tidak ada pengingat terlambat; diingatkan hari kerja berikutnya). Saat libur mendadak, majikan bisa menghapus tugas hari itu satu per satu atau sekaligus di halaman Tugas; hanya kali itu, bukan seluruh tugas, dan tugas tetap setiap hari tidak bisa dihapus.");
+  h+=biRow(view.guideBi?"🍱 工作日":lang==="id"?"🍱 Hari kerja":"🍱 工作日","每日工作（含小朋友晚餐）只排工作日，平日已包含整理床鋪與馬桶清洗、不重複列假日保留項；週末與台灣法定假日每日工作只排 1 項「整理床鋪和馬桶清洗」（不用照片、獨立勾選），每週工作碰到法定假日順延到下一個工作日，補班日照工作日排。晚餐照片必填，工作日會列入 16:30 提醒清單；16:30 提醒上傳，遲傳也可以（沒趕上不會被擋，之後補傳即可）。當天沒做完／沒上傳照片勾選完成，就是未完成狀態，會留在未完成清單直到補完成（週末與法定假日不提醒逾期，下一個工作日才提醒）。雇主遇到臨時假日，可在「待辦」逐項或一鍵刪除當天這一次的待辦，只刪這一次、不刪整個任務，假日保留項不能刪。",
+    "Tugas harian (termasuk makan malam anak) hanya hari kerja; pekerjaan hari kerja sudah termasuk rapikan tempat tidur dan bersihkan toilet, jadi tugas hari libur itu tidak diulang pada hari kerja. Akhir pekan dan hari libur resmi Taiwan tugas harian hanya 1 tugas “Rapikan tempat tidur dan bersihkan toilet” (tanpa foto, dicentang tersendiri), tugas mingguan yang jatuh pada hari libur resmi digeser ke hari kerja berikutnya; hari kerja pengganti dijadwalkan seperti hari kerja. Foto makan malam wajib dan pada hari kerja masuk daftar pengingat 16:30; pengingat upload pukul 16:30, boleh upload terlambat. Jika hari itu tidak selesai / foto belum diupload, statusnya belum selesai dan tetap ada di daftar belum selesai sampai diselesaikan menyusul (akhir pekan dan hari libur resmi tidak ada pengingat terlambat; diingatkan hari kerja berikutnya). Saat libur mendadak, majikan bisa menghapus tugas hari itu satu per satu atau sekaligus di halaman Tugas; hanya kali itu, bukan seluruh tugas, dan tugas hari libur itu tidak bisa dihapus.");
   h+='</div>';
   h+=holidayGuideHtml();
   /* daily */
@@ -5589,10 +5637,10 @@ function guideHtml(){
       schedChipsHtml(task)+guideAfterTag(task));
   });
   h+='</div>';
-  /* daily keep task: one every day, no photo, cannot be deleted */
-  h+='<h2 class="sec">🛏️ '+(view.guideBi?"每日保留 1 項（每天、不用照片；Bella 休整天跳開）· Tetap setiap hari 1 tugas (tanpa foto; dilewati saat Bella libur sehari penuh)":lang==="id"?"Tetap setiap hari 1 tugas (tanpa foto)":"每日保留 1 項（每天、不用照片）")+'</h2><div class="list">';
+  /* rest-day keep task: weekends/holidays only, no photo, cannot be deleted */
+  h+='<h2 class="sec">🛏️ '+(view.guideBi?"假日保留 1 項（週末／節假日／臨時假期、不用照片；平日不重複列，Bella 休整天跳開）· Tugas hari libur 1 tugas (akhir pekan/libur resmi/libur sementara, tanpa foto; tidak diulang pada hari kerja, dilewati saat Bella libur sehari penuh)":lang==="id"?"Tugas hari libur 1 tugas (akhir pekan/libur, tanpa foto)":"假日保留 1 項（週末／節假日、不用照片）")+'</h2><div class="list">';
   TASKS.filter(function(x){return isKeepDailyTask(x)}).forEach(function(task){
-    h+=biRow(view.guideBi?"每天<small>Setiap hari</small>":lang==="id"?"Setiap hari":"每天",
+    h+=biRow(view.guideBi?"週末／假日<small>Akhir pekan/libur</small>":lang==="id"?"Akhir pekan/libur":"週末／假日",
       task.icon+" "+esc(task.zh)+guideFreqTag(task),esc(task.idn),
       schedChipsHtml(task)+guideAfterTag(task));
   });
@@ -5679,6 +5727,17 @@ function last3MonthsRows(){
   /* overdue interval + most recent weekly occurrence not yet done */
   overdueInterval().concat(unfinishedWeekly()).forEach(function(o){
     if(!rows.some(function(r){return r.occ.occId===o.occId}))rows.push({date:o.dueDate,occ:o});
+  });
+  /* a keep-task completion recorded on a workday (e.g. checked before
+     the rest-day-only rule) is history: keep it in stats/export even
+     though a workday today no longer lists the task */
+  Object.keys(state.records).forEach(function(k){
+    var rec=state.records[k],task=TASKMAP[rec.taskId];
+    if(!task||!isKeepDailyTask(task)||!rec.doneDate||rec.skipped)return;
+    var ds=k.split("@")[1];
+    if(!ds||ds<start||ds>td||ds<appStart)return;
+    if(!rows.some(function(r){return r.occ.occId===k}))
+      rows.push({date:ds,occ:makeOcc(task,k,ds,ds,{shownDate:ds})});
   });
   rows.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
   return rows;
@@ -5867,7 +5926,9 @@ function recHtml(){
   var rows=last3MonthsRows();
   var done=rows.filter(function(r){return r.occ.done}).length;
   /* A non-keep miss enters the stats only once a later workday has
-     begun; the daily keep task counts by calendar days. Employer-
+     begun; a missed weekend/holiday keep task counts by calendar
+     days in these history stats, but never as a workday todo.
+     Employer-
      deleted occurrences are skipped records and never count as misses. */
   var miss=rows.filter(function(r){return !r.occ.done&&!r.occ.skipped&&
     overdueDaysFor(r.occ.task,r.occ.dueDate||r.date,todayStr())>0}).length;
